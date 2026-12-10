@@ -41,7 +41,9 @@ export default function WhatsAppWidget() {
   // Jangan mengganggu antarmuka operasional admin
   if (isAdminRoute) return null;
 
-  const waDigits = normalizeAdminWa(process.env.NEXT_PUBLIC_ADMIN_WHATSAPP);
+  const waDigits = normalizeAdminWa(
+    process.env.NEXT_PUBLIC_ADMIN_WHATSAPP || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
+  );
   const message = encodeURIComponent(
     "Halo Admin Apiao Boost! Saya ingin konsultasi / bertanya mengenai layanan joki Wuthering Waves.",
   );

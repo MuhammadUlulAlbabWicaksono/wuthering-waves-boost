@@ -21,7 +21,7 @@ git push origin main
 2. Framework Preset: **Next.js** (otomatis terdeteksi).
 3. Build Command: `npm run build` (otomatis menjalankan `prisma generate` jika sudah di `package.json`, atau pastikan `npx prisma generate --config prisma7.config.ts && next build`).
 4. Masuk ke **Settings → Environment Variables** dan masukkan semua variabel dari [.env.example](../.env.example):
-   - **Wajib**: `DATABASE_URL`, `NEXTAUTH_URL` (`https://<domain-anda>`), `NEXTAUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAILS`, `MIDTRANS_IS_PRODUCTION`, `MIDTRANS_MERCHANT_ID`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_SERVER_KEY`, `NEXT_PUBLIC_SITE_URL` (`https://<domain-anda>`), `NEXT_PUBLIC_WHATSAPP_NUMBER` (`628...`).
+   - **Wajib**: `DATABASE_URL`, `NEXTAUTH_URL` (`https://<domain-anda>`), `NEXTAUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `ADMIN_EMAILS`, `MIDTRANS_IS_PRODUCTION`, `MIDTRANS_MERCHANT_ID`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_SERVER_KEY`, `NEXT_PUBLIC_SITE_URL` (`https://<domain-anda>`), `NEXT_PUBLIC_ADMIN_WHATSAPP` (`628...`).
    - **Opsional (disarankan)**: `DISCORD_WEBHOOK_URL`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`.
 5. Klik **Deploy**.
 

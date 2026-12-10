@@ -409,6 +409,11 @@ function ResonatorSearch({ characters, value, onChange }: {
    MAIN COMPONENT
    ───────────────────────────────────── */
 
+const deserializeBuildConfig = (s: string): BuildConfig => ({
+  ...DEFAULT_CONFIG,
+  ...JSON.parse(s),
+});
+
 export default function BuildCatalog({ characters, onProductChange, priceOverrides }: {
   characters: ResonatorOption[];
   onProductChange: (p: BuildProduct | null) => void;
@@ -419,7 +424,7 @@ export default function BuildCatalog({ characters, onProductChange, priceOverrid
     DEFAULT_CONFIG,
     "joki_build_config_v2",
     JSON.stringify,
-    (s) => ({ ...DEFAULT_CONFIG, ...JSON.parse(s) }),
+    deserializeBuildConfig,
   );
   const set = <K extends keyof BuildConfig>(key: K, value: BuildConfig[K]) =>
     setConfig((prev) => ({ ...prev, [key]: value }));

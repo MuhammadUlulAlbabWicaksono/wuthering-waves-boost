@@ -89,6 +89,7 @@ function formatRupiah(price: number) {
   }).format(price);
 }
 
+const EMPTY_ID_LIST: string[] = [];
 const serializeIdList = (ids: string[]) => JSON.stringify(ids);
 const deserializeIdList = (str: string): string[] => {
   const parsed = JSON.parse(str);
@@ -217,7 +218,7 @@ export default function QuestCatalogUI({
   const [searchQuery, setSearchQuery] = useState("");
 
   const [selectedIdList, setSelectedIdList] = useStickyState<string[]>(
-    [],
+    EMPTY_ID_LIST,
     `joki_${storageKeyPrefix}_selection_v2`,
     serializeIdList,
     deserializeIdList

@@ -1,6 +1,7 @@
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
 const STICKY_CHANGE_EVENT = 'apiao-sticky-state-change';
+const getServerSnapshot = () => null;
 
 /**
  * Menyinkronkan state React dengan window.localStorage tanpa memanggil setState di dalam useEffect
@@ -42,17 +43,17 @@ export function useStickyState<T>(
     }
   }, [key]);
 
-  const raw = useSyncExternalStore(subscribe, getRawSnapshot, () => null);
+  const raw = useSyncExternalStore(subscribe, getRawSnapshot, getServerSnapshot);
 
-  let value: T = defaultValue;
-  if (raw !== null) {
+  const value = useMemo<T>(() => {
+    if (raw === null) return defaultValue;
     try {
-      value = deserialize(raw);
+      return deserialize(raw);
     } catch (e) {
       console.error(`Gagal melakukan parse localStorage untuk key "${key}":`, e);
-      value = defaultValue;
+      return defaultValue;
     }
-  }
+  }, [raw, defaultValue, key, deserialize]);
 
   const setValue = useCallback(
     (next: T | ((prev: T) => T)) => {
