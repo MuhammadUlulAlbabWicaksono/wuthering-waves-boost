@@ -6,8 +6,7 @@ import prisma from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
 import { calculatePromoDiscount, MIN_PAYABLE_AMOUNT } from '@/lib/pricing';
 import { checkRateLimit, getClientIpFromHeaders } from '@/lib/rate-limit';
-
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { UUID_REGEX } from '@/lib/validators';
 
 export type PromoPreviewResult =
   | {

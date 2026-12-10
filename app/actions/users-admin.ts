@@ -4,9 +4,8 @@ import { revalidatePath } from 'next/cache';
 import prisma from '@/lib/prisma';
 import type { UserRole } from '@/generated/prisma/client';
 import { getAdminSession, isAdminEmail } from '@/lib/auth';
+import { EMAIL_REGEX, UUID_REGEX } from '@/lib/validators';
 
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const VALID_ROLES = new Set<string>(['CUSTOMER', 'BOOSTER', 'ADMIN']);
 
 export type UserAdminActionResult =

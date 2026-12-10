@@ -1,4 +1,5 @@
 import { extractServiceItemsFromOrder } from "@/lib/order-summary";
+import { formatRupiah } from "@/lib/format";
 
 export interface EmailPaidOrderPayload {
   id: string;
@@ -9,14 +10,6 @@ export interface EmailPaidOrderPayload {
   gameServer: string;
   metadata: unknown;
   items: { priceAtTimeOfOrder: number; quest: { name: string; region?: string | null } }[];
-}
-
-function formatRupiah(value: number): string {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
 }
 
 function escapeHtml(text: string): string {
@@ -43,7 +36,10 @@ export async function sendOrderPaidEmail(order: EmailPaidOrderPayload): Promise<
     return;
   }
 
-  const from = process.env.EMAIL_FROM?.trim() || "Apiao Boost <onboarding@resend.dev>";
+  const from =
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    process.env.EMAIL_FROM?.trim() ||
+    "Apiao Boost <onboarding@resend.dev>";
   const baseUrl = (
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.NEXTAUTH_URL ||

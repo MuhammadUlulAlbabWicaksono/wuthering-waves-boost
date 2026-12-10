@@ -8,6 +8,7 @@ import {
   updateQuestPriceOverrideAdmin,
   updateServicePriceConfigAdmin,
 } from "@/app/actions/pricing-admin";
+import { formatRupiah } from "@/lib/format";
 
 export interface AdminServicePriceRow {
   key: string;
@@ -25,14 +26,6 @@ export interface AdminQuestPriceRow {
   categoryName: string;
   flatPrice: number;
   priceOverride: number | null;
-}
-
-function formatRupiah(value: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
 }
 
 function ServicePriceItem({ row }: { row: AdminServicePriceRow }) {

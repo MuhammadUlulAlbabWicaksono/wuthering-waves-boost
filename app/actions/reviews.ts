@@ -4,21 +4,11 @@ import { revalidatePath } from 'next/cache';
 import prisma from '@/lib/prisma';
 import { getAdminSession, getAuthenticatedUser } from '@/lib/auth';
 import { verifyReviewToken } from '@/lib/review-token';
-
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { UUID_REGEX, isValidHttpsProofUrl } from '@/lib/validators';
 
 export type ReviewActionResult =
   | { success: true; message?: string }
   | { success: false; message: string };
-
-function isValidHttpsProofUrl(raw: string): boolean {
-  try {
-    const parsed = new URL(raw);
-    return parsed.protocol === 'https:' && Boolean(parsed.hostname);
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Server Action khusus Admin untuk menyimpan/menghapus URL bukti penyelesaian (`proofImageUrl`).

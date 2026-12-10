@@ -3,23 +3,14 @@
 import { revalidatePath } from 'next/cache';
 import prisma from '@/lib/prisma';
 import { getBoosterSession } from '@/lib/auth';
+import { UUID_REGEX, isValidHttpsProofUrl } from '@/lib/validators';
 
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ALLOWED_BOOSTER_STATUSES = new Set(['PROCESSING', 'COMPLETED']);
 const ALLOWED_CURRENT_STATUSES = new Set(['PAID', 'PROCESSING', 'COMPLETED']);
 
 export type BoosterActionResult =
   | { success: true; message?: string }
   | { success: false; message: string };
-
-function isValidHttpsProofUrl(raw: string): boolean {
-  try {
-    const parsed = new URL(raw);
-    return parsed.protocol === 'https:' && Boolean(parsed.hostname);
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Server Action khusus Booster untuk memperbarui progres (`0-100%`), status (`PROCESSING` | `COMPLETED`),

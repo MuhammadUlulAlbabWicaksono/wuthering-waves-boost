@@ -18,14 +18,7 @@ import { useCart } from "@/context/CartContext";
 import { clearStickyKeys } from "@/hooks/useStickyState";
 import { processCheckout } from "@/app/actions/checkout";
 import { validatePromoCodePreview } from "@/app/actions/promo";
-
-function formatRupiah(value: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
-}
+import { formatRupiah } from "@/lib/format";
 
 const KIND_BADGE: Record<string, string> = {
   QUEST_BUNDLE: "Quest / Map",

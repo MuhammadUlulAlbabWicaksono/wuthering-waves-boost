@@ -119,8 +119,15 @@ export async function POST(req: Request) {
 
     let transitionedToPaid = false;
 
-    if (orderStatus !== 'PENDING' && orderStatus !== order.status) {
-      if (orderStatus === 'EXPIRED' && order.status === 'PENDING' && order.promoCodeId) {
+    if (orderStatus === 'PAID') {
+      // Atomic compare-and-swap: cegah notifikasi Discord/Resend ganda bila 2 webhook masuk bersamaan
+      const updated = await prisma.order.updateMany({
+        where: { id: order.id, status: { notIn: ['PAID', 'PROCESSING', 'COMPLETED'] } },
+        data: { status: 'PAID' },
+      });
+      transitionedToPaid = updated.count === 1;
+    } else if (orderStatus === 'EXPIRED' && order.status === 'PENDING') {
+      if (order.promoCodeId) {
         // Lepaskan kuota promo secara atomik ketika tagihan PENDING kedaluwarsa sebelum dibayar
         await prisma.$transaction(async (tx) => {
           const updated = await tx.order.updateMany({
@@ -135,12 +142,11 @@ export async function POST(req: Request) {
           }
         });
       } else {
-        await prisma.order.update({
-          where: { id: order.id },
-          data: { status: orderStatus },
+        await prisma.order.updateMany({
+          where: { id: order.id, status: 'PENDING' },
+          data: { status: 'EXPIRED' },
         });
       }
-      transitionedToPaid = orderStatus === 'PAID';
     }
 
     if (transitionedToPaid) {

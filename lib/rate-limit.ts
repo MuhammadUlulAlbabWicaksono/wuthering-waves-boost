@@ -125,16 +125,25 @@ async function checkUpstashRateLimit(
 
 /**
  * Mengekstrak alamat IP klien dari Web Headers (`next/headers` atau `req.headers`).
- * Mengambil entri pertama dari `x-forwarded-for`, fallback ke `x-real-ip`, lalu `'unknown'`.
+ * Memprioritaskan header yang disuntikkan reverse proxy terpercaya (Vercel/Cloudflare/Nginx)
+ * sebelum jatuh ke `x-forwarded-for` agar tidak mudah di-spoof.
  */
 export function getClientIpFromHeaders(headerList: Headers): string {
+  const vercelIp = headerList.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+  if (vercelIp) return vercelIp;
+
+  const cfIp = headerList.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+
+  const realIp = headerList.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
   const xff = headerList.get("x-forwarded-for");
   if (xff) {
     const first = xff.split(",")[0]?.trim();
     if (first) return first;
   }
-  const realIp = headerList.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
+
   return "unknown";
 }
 

@@ -13,6 +13,7 @@ import {
   type MaintenancePackageId,
   type PriceOverrideMap,
 } from "@/lib/pricing";
+import { formatRupiah } from "@/lib/format";
 
 export interface MaintenanceProduct {
   name: string;
@@ -40,14 +41,6 @@ const deserializeMaintenance = (s: string): StoredMaintenanceState => ({
   ...DEFAULT_STATE,
   ...(JSON.parse(s) as Partial<StoredMaintenanceState>),
 });
-
-function formatRupiah(value: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
-}
 
 export default function MaintenanceCatalog({
   onProductChange,

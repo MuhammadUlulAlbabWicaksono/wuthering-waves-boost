@@ -1,4 +1,5 @@
 import { ENDGAME_MODE_LABELS, isEndgameMode } from "@/lib/pricing";
+import { formatRupiah } from "@/lib/format";
 
 export interface DiscordOrderPayload {
   id: string;
@@ -11,14 +12,6 @@ export interface DiscordOrderPayload {
   customerNote: string | null;
   metadata: unknown;
   items: { priceAtTimeOfOrder: number; quest: { name: string } }[];
-}
-
-function formatRupiah(value: number): string {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
 }
 
 /** Mengubah nomor WA (mis. 0812xxx / +62812xxx) menjadi format tautan wa.me/62812xxx */

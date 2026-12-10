@@ -7,8 +7,7 @@ import { getAdminSession } from '@/lib/auth';
 import { isOrderStatus, type OrderStatus } from '@/lib/pricing';
 import { extractServiceItemsFromOrder, type TrackedServiceItem } from '@/lib/order-summary';
 import { checkRateLimit, getClientIpFromHeaders } from '@/lib/rate-limit';
-
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { UUID_REGEX } from '@/lib/validators';
 
 export interface TrackedOrderDTO {
   id: string;

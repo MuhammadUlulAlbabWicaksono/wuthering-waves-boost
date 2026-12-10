@@ -25,13 +25,13 @@ import {
 } from '@/lib/pricing';
 import { CHARACTERS } from '@/lib/data/characters';
 import { HOLOGRAM_BOSSES } from '@/lib/data/bosses';
+import { EMAIL_REGEX } from '@/lib/validators';
 
 /** Batas wajar untuk mencegah payload raksasa dari klien. */
 const MAX_QUESTS_PER_ORDER = 500;
 const MAX_CART_ITEMS = 20;
 const MAX_ENDGAME_TEAMS = 20;
 const MAX_TEAM_SIZE = 3;
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type CheckoutPayload = {
   questIds?: string[];

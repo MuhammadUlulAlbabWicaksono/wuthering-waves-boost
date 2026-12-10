@@ -9,6 +9,7 @@ import {
   togglePromoCodeAdmin,
   upsertPromoCodeAdmin,
 } from "@/app/actions/promo";
+import { formatRupiah } from "@/lib/format";
 
 export interface AdminPromoRow {
   id: string;
@@ -22,14 +23,6 @@ export interface AdminPromoRow {
   usedCount: number;
   validUntilIso: string | null;
   isActive: boolean;
-}
-
-function formatRupiah(value: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
 }
 
 export default function AdminPromosClient({

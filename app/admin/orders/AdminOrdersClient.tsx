@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import AdminNav from "@/components/admin/AdminNav";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/pricing";
+import { formatDateId as formatDate, formatRupiah } from "@/lib/format";
 import { assignBoosterAdmin, updateOrderStatusAdmin, upsertBoosterAdmin } from "@/app/actions/orders";
 import { updateOrderProofAdmin } from "@/app/actions/reviews";
 import type { TrackedServiceItem } from "@/lib/order-summary";
@@ -54,24 +55,6 @@ export interface AdminOrderRow {
   assignedBoosterId: string | null;
   createdAtIso: string;
   serviceItems: TrackedServiceItem[];
-}
-
-function formatRupiah(value: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
-}
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleString("id-ID", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 }
 
 function statusPillClass(status: string): string {

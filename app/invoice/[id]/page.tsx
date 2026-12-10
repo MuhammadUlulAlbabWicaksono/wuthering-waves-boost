@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import prisma from '@/lib/prisma';
 import { getAuthenticatedUser, isAdminEmail } from '@/lib/auth';
+import { formatRupiah } from '@/lib/format';
+import { isValidUuid } from '@/lib/validators';
 import { createReviewToken } from '@/lib/review-token';
 import InvoiceReviewForm from '@/components/InvoiceReviewForm';
 import InvoiceRestrictedView from '@/components/InvoiceRestrictedView';
@@ -227,16 +229,9 @@ function maskPhone(phone: string): string {
   return `${digits.slice(0, 4)}****${digits.slice(-3)}`;
 }
 
-function formatRupiah(value: number) {
-  return new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency: 'IDR',
-    minimumFractionDigits: 0,
-  }).format(value);
-}
-
 function formatDate(date: Date): string {
   return date.toLocaleString('id-ID', {
+    timeZone: 'Asia/Jakarta',
     day: '2-digit',
     month: 'long',
     year: 'numeric',
@@ -349,8 +344,7 @@ export default async function InvoicePage({
 }) {
   const { id } = await params;
 
-  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-  if (!uuidRegex.test(id)) {
+  if (!isValidUuid(id)) {
     notFound();
   }
 

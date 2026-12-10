@@ -17,6 +17,7 @@ import {
   type BuildConfig,
   type PriceOverrideMap,
 } from "@/lib/pricing";
+import { formatRupiah } from "@/lib/format";
 
 /* ─────────────────────────────────────
    TYPES & HELPERS
@@ -56,12 +57,6 @@ const DEFAULT_CONFIG: BuildConfig = {
   forte: [],
   echoBuild: false,
 };
-
-function formatRupiah(value: number) {
-  return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(value);
-}
-
-
 
 /* ─────────────────────────────────────
    UI PRIMITIVES

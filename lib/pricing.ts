@@ -78,31 +78,6 @@ export function calculateFlatPrice(quest: {
   }
 }
 
-/**
- * Backward-compatible wrapper — dipakai oleh app/actions/side-quests.ts
- * yang hanya mengirim { priceOverride, astriteReward }.
- */
-export function calculateQuestPrice(quest: {
-  priceOverride: number | null;
-  astriteReward: number;
-}): number {
-  return calculateFlatPrice({
-    name: '',
-    categoryType: 'SIDE',
-    astriteReward: quest.astriteReward,
-    priceOverride: quest.priceOverride,
-  });
-}
-
-/**
- * Menghitung total harga dari array quest menggunakan calculateQuestPrice.
- */
-export function calculateSeriesPrice(
-  quests: { priceOverride: number | null; astriteReward: number }[]
-): number {
-  return quests.reduce((sum, q) => sum + calculateQuestPrice(q), 0);
-}
-
 export interface PricedQuestInput {
   id: string;
   name: string;

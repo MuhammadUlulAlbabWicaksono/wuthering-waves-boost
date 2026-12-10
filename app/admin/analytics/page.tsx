@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import { getAdminPageGuard } from "@/lib/auth";
+import { formatRupiah } from "@/lib/format";
 import { AdminUnauthorizedView } from "@/app/admin/orders/AdminOrdersClient";
 import AdminNav from "@/components/admin/AdminNav";
 
@@ -12,13 +13,10 @@ export const metadata: Metadata = {
 };
 
 const PAID_STATUSES = ["PAID", "PROCESSING", "COMPLETED"];
+const WIB_DATE_FMT = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" });
 
-function formatRupiah(value: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
+function toWibYmd(date: Date): string {
+  return WIB_DATE_FMT.format(date);
 }
 
 function classifyOrderCategory(metadata: unknown): string {
@@ -41,17 +39,38 @@ export default async function AdminAnalyticsPage() {
   const email = guard.user.email;
 
   const now = new Date();
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-  const fourteenDaysAgo = new Date(startOfToday.getTime() - 13 * 24 * 60 * 60 * 1000);
+  const todayWibYmd = toWibYmd(now);
+  const [curYear, curMonth] = todayWibYmd.split("-").map(Number);
+  const startOfTodayWib = new Date(`${todayWibYmd}T00:00:00+07:00`);
+  const startOfMonthWib = new Date(
+    `${curYear}-${String(curMonth).padStart(2, "0")}-01T00:00:00+07:00`,
+  );
+  const fourteenDaysAgoWib = new Date(startOfTodayWib.getTime() - 13 * 24 * 60 * 60 * 1000);
+  const sixMonthDate = new Date(Date.UTC(curYear, curMonth - 1 - 5, 1));
+  const sixMonthsStartWib = new Date(
+    `${sixMonthDate.getUTCFullYear()}-${String(sixMonthDate.getUTCMonth() + 1).padStart(2, "0")}-01T00:00:00+07:00`,
+  );
 
-  const [paidOrders, promos, boosters] = await Promise.all([
-    prisma.order.findMany({
+  // KPI lifetime/harian/bulanan dihitung langsung di PostgreSQL; rincian grafik dibatasi 6 bulan terakhir (WIB)
+  const [lifetimeAgg, todayAgg, monthAgg, recentOrders, promos, boosters] = await Promise.all([
+    prisma.order.aggregate({
       where: { status: { in: PAID_STATUSES } },
+      _sum: { totalAmount: true, discountAmount: true },
+      _count: { _all: true },
+    }),
+    prisma.order.aggregate({
+      where: { status: { in: PAID_STATUSES }, createdAt: { gte: startOfTodayWib } },
+      _sum: { totalAmount: true },
+    }),
+    prisma.order.aggregate({
+      where: { status: { in: PAID_STATUSES }, createdAt: { gte: startOfMonthWib } },
+      _sum: { totalAmount: true },
+    }),
+    prisma.order.findMany({
+      where: { status: { in: PAID_STATUSES }, createdAt: { gte: sixMonthsStartWib } },
       select: {
         id: true,
         totalAmount: true,
-        discountAmount: true,
         status: true,
         createdAt: true,
         metadata: true,
@@ -69,17 +88,18 @@ export default async function AdminAnalyticsPage() {
     }),
   ]);
 
-  let totalRevenue = 0;
-  let todayRevenue = 0;
-  let monthRevenue = 0;
-  let totalDiscount = 0;
+  const totalRevenue = lifetimeAgg._sum.totalAmount ?? 0;
+  const totalDiscount = lifetimeAgg._sum.discountAmount ?? 0;
+  const paidCount = lifetimeAgg._count._all;
+  const todayRevenue = todayAgg._sum.totalAmount ?? 0;
+  const monthRevenue = monthAgg._sum.totalAmount ?? 0;
 
   const dailyMap = new Map<string, { label: string; revenue: number; count: number }>();
   for (let i = 13; i >= 0; i--) {
-    const d = new Date(startOfToday.getTime() - i * 24 * 60 * 60 * 1000);
-    const key = d.toISOString().slice(0, 10);
+    const d = new Date(startOfTodayWib.getTime() - i * 24 * 60 * 60 * 1000);
+    const key = toWibYmd(d);
     dailyMap.set(key, {
-      label: d.toLocaleDateString("id-ID", { day: "2-digit", month: "short" }),
+      label: d.toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "2-digit", month: "short" }),
       revenue: 0,
       count: 0,
     });
@@ -87,10 +107,10 @@ export default async function AdminAnalyticsPage() {
 
   const monthlyMap = new Map<string, { label: string; revenue: number; count: number }>();
   for (let i = 5; i >= 0; i--) {
-    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const d = new Date(Date.UTC(curYear, curMonth - 1 - i, 1));
+    const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
     monthlyMap.set(key, {
-      label: d.toLocaleDateString("id-ID", { month: "short", year: "numeric" }),
+      label: d.toLocaleDateString("id-ID", { timeZone: "UTC", month: "short", year: "numeric" }),
       revenue: 0,
       count: 0,
     });
@@ -103,22 +123,18 @@ export default async function AdminAnalyticsPage() {
     boosterLoadMap.set(b.id, { name: b.name, active: 0, completed: 0, revenue: 0 });
   }
 
-  for (const o of paidOrders) {
-    totalRevenue += o.totalAmount;
-    totalDiscount += o.discountAmount;
-    if (o.createdAt >= startOfToday) todayRevenue += o.totalAmount;
-    if (o.createdAt >= startOfMonth) monthRevenue += o.totalAmount;
+  for (const o of recentOrders) {
+    const orderWibYmd = toWibYmd(o.createdAt);
 
-    if (o.createdAt >= fourteenDaysAgo) {
-      const dKey = o.createdAt.toISOString().slice(0, 10);
-      const entry = dailyMap.get(dKey);
+    if (o.createdAt >= fourteenDaysAgoWib) {
+      const entry = dailyMap.get(orderWibYmd);
       if (entry) {
         entry.revenue += o.totalAmount;
         entry.count += 1;
       }
     }
 
-    const mKey = `${o.createdAt.getFullYear()}-${String(o.createdAt.getMonth() + 1).padStart(2, "0")}`;
+    const mKey = orderWibYmd.slice(0, 7);
     const mEntry = monthlyMap.get(mKey);
     if (mEntry) {
       mEntry.revenue += o.totalAmount;
@@ -144,7 +160,6 @@ export default async function AdminAnalyticsPage() {
     boosterLoadMap.set(bKey, bEntry);
   }
 
-  const paidCount = paidOrders.length;
   const aov = paidCount > 0 ? Math.round(totalRevenue / paidCount) : 0;
   const dailyRows = Array.from(dailyMap.values());
   const maxDailyRev = Math.max(1, ...dailyRows.map((d) => d.revenue));

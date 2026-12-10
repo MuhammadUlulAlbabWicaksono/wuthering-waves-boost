@@ -14,6 +14,7 @@ import {
 import { useStickyState } from "@/hooks/useStickyState";
 import { SUB_REGION_CONFIG, formatRegionName } from "@/lib/data/sub-regions";
 import { calculateQuestOrderTotals, type PricedQuestInput } from "@/lib/pricing";
+import { formatRupiah } from "@/lib/format";
 import Image from "next/image";
 
 // ─── Types ───
@@ -80,15 +81,6 @@ interface QuestCatalogUIProps {
 }
 
 // ─── Helpers ───
-function formatRupiah(price: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(price);
-}
-
 const EMPTY_ID_LIST: string[] = [];
 const serializeIdList = (ids: string[]) => JSON.stringify(ids);
 const deserializeIdList = (str: string): string[] => {

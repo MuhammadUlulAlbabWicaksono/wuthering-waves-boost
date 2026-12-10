@@ -4,6 +4,7 @@ import { CreditCard, ExternalLink, PackageCheck, ShoppingBag } from "lucide-reac
 import prisma from "@/lib/prisma";
 import { getAuthenticatedUser } from "@/lib/auth";
 import { extractServiceItemsFromOrder } from "@/lib/order-summary";
+import { formatDateId, formatRupiah, statusPillClass } from "@/lib/format";
 import { PesananSayaLoginPrompt } from "./PesananSayaLoginPrompt";
 
 export const dynamic = "force-dynamic";
@@ -13,41 +14,6 @@ export const metadata: Metadata = {
   description: "Riwayat pesanan dan progres joki Apiao Boost untuk akun Google Anda.",
   robots: { index: false, follow: false },
 };
-
-function formatRupiah(value: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    minimumFractionDigits: 0,
-  }).format(value);
-}
-
-function formatDate(date: Date) {
-  return date.toLocaleString("id-ID", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-function statusPillClass(status: string): string {
-  switch (status) {
-    case "PAID":
-      return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
-    case "PROCESSING":
-      return "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
-    case "COMPLETED":
-      return "bg-blue-500/15 text-blue-300 border-blue-500/30";
-    case "EXPIRED":
-    case "FAILED":
-      return "bg-red-500/15 text-red-300 border-red-500/30";
-    case "PENDING":
-    default:
-      return "bg-amber-500/15 text-amber-300 border-amber-500/30";
-  }
-}
 
 export default async function PesananSayaPage() {
   const authUser = await getAuthenticatedUser();
@@ -134,7 +100,7 @@ export default async function PesananSayaPage() {
                           {order.status === "PROCESSING" ? ` · ${progress}%` : ""}
                         </span>
                         <span className="text-xs text-slate-400">
-                          {formatDate(order.createdAt)} · Server {order.gameServer || "-"}
+                          {formatDateId(order.createdAt)} · Server {order.gameServer || "-"}
                         </span>
                       </div>
                       <p className="font-mono text-xs text-slate-300 mt-1.5 break-all">{order.id}</p>
