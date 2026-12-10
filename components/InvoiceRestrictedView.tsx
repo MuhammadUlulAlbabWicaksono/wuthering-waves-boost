@@ -14,20 +14,17 @@ export default function InvoiceRestrictedView({
   signedInEmail?: string | null;
 }) {
   return (
-    <div className="min-h-screen bg-slate-950 px-4 pt-28 pb-16 flex items-center justify-center">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-6 sm:p-8 text-center space-y-5 shadow-2xl">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">
+    <div className="min-h-screen bg-[#090B10] px-4 pt-28 pb-16 flex items-center justify-center">
+      <div className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#11151E] p-6 sm:p-8 text-center space-y-5 shadow-2xl">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#E5B95C]/30 bg-[#E5B95C]/10 text-[#E5B95C]">
           <Lock className="h-6 w-6" />
         </div>
 
         <div className="space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-400">
-            Perlindungan Privasi Apiao Boost
-          </p>
-          <h1 className="text-xl font-bold text-white">
+          <h1 className="text-xl font-semibold tracking-tight text-[#F4F2EC]">
             {mode === "unauthenticated" ? "Masuk untuk Membuka Invoice" : "Akses Invoice Dibatasi"}
           </h1>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-[#9CA6BA] leading-relaxed">
             {mode === "unauthenticated"
               ? "Invoice ini terikat pada akun pelanggan untuk menjaga keamanan link pembayaran dan privasi data akun game. Silakan masuk dengan akun Google yang digunakan saat memesan."
               : `Akun Google Anda (${signedInEmail || "-"}) bukan pemilik invoice ini. Hanya pemilik pesanan, Admin, atau Booster yang ditugaskan yang dapat membuka rincian invoice.`}
@@ -39,7 +36,7 @@ export default function InvoiceRestrictedView({
             <button
               type="button"
               onClick={() => signIn("google", { callbackUrl: `/invoice/${orderId}` })}
-              className="w-full rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-bold py-3 px-4 text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-md"
+              className="w-full min-h-[44px] rounded-xl bg-[#E5B95C] hover:bg-[#EED08B] text-[#090B10] font-semibold py-3 px-4 text-sm inline-flex items-center justify-center gap-2 transition-colors"
             >
               <LogIn className="h-4 w-4" />
               Masuk dengan Google
@@ -48,7 +45,7 @@ export default function InvoiceRestrictedView({
             <>
               <Link
                 href="/pesanan-saya"
-                className="w-full rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold py-2.5 px-4 text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                className="w-full min-h-[44px] rounded-xl bg-[#E5B95C] hover:bg-[#EED08B] text-[#090B10] font-semibold py-2.5 px-4 text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" />
                 Ke Pesanan Saya
@@ -56,7 +53,7 @@ export default function InvoiceRestrictedView({
               <button
                 type="button"
                 onClick={() => signOut({ callbackUrl: `/invoice/${orderId}` })}
-                className="w-full rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2 transition-colors"
+                className="w-full min-h-[44px] rounded-xl border border-white/10 bg-[#181E2B] hover:border-white/20 text-[#F4F2EC] font-medium py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Ganti Akun Google
@@ -66,9 +63,9 @@ export default function InvoiceRestrictedView({
 
           <Link
             href={`/lacak-pesanan?id=${orderId}`}
-            className="w-full rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800/80 text-slate-300 font-semibold py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[44px] rounded-xl border border-white/[0.08] bg-[#090B10] hover:border-white/20 text-[#9CA6BA] hover:text-[#F4F2EC] font-medium py-2.5 px-4 text-xs inline-flex items-center justify-center gap-2 transition-colors"
           >
-            <FileText className="h-3.5 w-3.5 text-cyan-400" />
+            <FileText className="h-3.5 w-3.5 text-[#2DD4BF]" />
             Pantau Status Publik di Lacak Pesanan
           </Link>
         </div>

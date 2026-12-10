@@ -111,11 +111,11 @@ export default function MaintenanceCatalog({
       {/* Header & Reset */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-white flex items-center gap-2">
-            <Calendar className="h-5 w-5 text-cyan-400" />
+          <h3 className="text-lg font-semibold tracking-tight text-[#F4F2EC] flex items-center gap-2">
+            <Calendar className="h-5 w-5 text-[#E5B95C]" />
             Paket Maintenance Akun
           </h3>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#9CA6BA] mt-1">
             Pilih durasi rawat akun rutin agar Daily Activity, Waveplate, dan misi mingguan tidak pernah terlewat.
           </p>
         </div>
@@ -123,7 +123,7 @@ export default function MaintenanceCatalog({
           <button
             type="button"
             onClick={() => setState(DEFAULT_STATE)}
-            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-[#9CA6BA] hover:bg-white/[0.04] hover:text-[#F4F2EC] transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset Pilihan
@@ -140,43 +140,43 @@ export default function MaintenanceCatalog({
               key={pkg.id}
               type="button"
               onClick={() => setState((prev) => ({ ...prev, packageId: pkg.id }))}
-              className={`text-left rounded-2xl border p-5 flex flex-col justify-between transition-all duration-200 ${
+              className={`text-left rounded-2xl border p-5 flex flex-col justify-between transition-colors duration-200 ${
                 isSelected
-                  ? "border-cyan-400 bg-cyan-950/30 shadow-[0_0_20px_rgba(6,182,212,0.18)]"
-                  : "border-slate-700/60 bg-slate-900/60 hover:border-slate-500 hover:bg-slate-800/60"
+                  ? "border-[#E5B95C]/70 bg-[#E5B95C]/[0.07]"
+                  : "border-white/[0.08] bg-[#11151E] hover:border-white/20 hover:bg-[#181E2B]"
               }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div>
-                    <span className="inline-block rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300 mb-2">
+                    <span className="inline-block rounded-md border border-white/10 bg-[#181E2B] px-2.5 py-0.5 text-[11px] font-medium text-[#E5B95C] mb-2">
                       {pkg.durationDays} Hari
                     </span>
-                    <h4 className="text-base font-bold text-white leading-snug">{pkg.name}</h4>
+                    <h4 className="text-base font-semibold text-[#F4F2EC] leading-snug">{pkg.name}</h4>
                   </div>
                   <div
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                       isSelected
-                        ? "border-cyan-400 bg-cyan-400 text-slate-950"
-                        : "border-slate-600"
+                        ? "border-[#E5B95C] bg-[#E5B95C] text-[#090B10]"
+                        : "border-white/20"
                     }`}
                   >
                     {isSelected && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
                   </div>
                 </div>
-                <p className="text-xs text-slate-400 mb-4 leading-relaxed">{pkg.description}</p>
+                <p className="text-xs text-[#9CA6BA] mb-4 leading-relaxed">{pkg.description}</p>
                 <ul className="space-y-1.5 mb-5">
                   {pkg.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2 text-xs text-slate-300">
-                      <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <li key={feat} className="flex items-start gap-2 text-xs text-[#F4F2EC]/85">
+                      <Check className="h-3.5 w-3.5 text-[#2DD4BF] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="pt-3 border-t border-white/10 flex items-baseline justify-between">
-                <span className="text-[11px] text-slate-400">Mulai dari</span>
-                <span className="text-lg font-extrabold text-amber-400 tabular-nums">
+              <div className="pt-3 border-t border-white/[0.08] flex items-baseline justify-between">
+                <span className="text-[11px] text-[#9CA6BA]">Mulai dari</span>
+                <span className="text-lg font-bold font-mono text-[#E5B95C] tabular-nums">
                   {formatRupiah(getEffectivePrice(`maintenance.${pkg.id}`, pkg.price, priceOverrides))}
                 </span>
               </div>
@@ -189,9 +189,9 @@ export default function MaintenanceCatalog({
       {selectedPkg && breakdown && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2">
           {/* Durasi / Kuantitas & Catatan */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-700/60 bg-slate-900/60 p-5 space-y-4">
+          <div className="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#11151E] p-5 space-y-4">
             <div>
-              <span className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+              <span className="block text-xs font-semibold text-[#9CA6BA] mb-2">
                 Jumlah Paket ({selectedPkg.durationDays * breakdown.quantity} Hari Total)
               </span>
               <div className="flex items-center gap-3">
@@ -200,11 +200,11 @@ export default function MaintenanceCatalog({
                   aria-label="Kurangi jumlah paket"
                   onClick={() => adjustQuantity(-1)}
                   disabled={breakdown.quantity <= 1}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-white hover:bg-slate-700 disabled:opacity-40 transition-colors"
+                  className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#181E2B] text-[#F4F2EC] hover:border-white/25 disabled:opacity-40 transition-colors"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="min-w-[3rem] text-center text-lg font-extrabold text-white tabular-nums">
+                <span className="min-w-[3rem] text-center text-lg font-bold font-mono text-[#F4F2EC] tabular-nums">
                   {breakdown.quantity}
                 </span>
                 <button
@@ -212,11 +212,11 @@ export default function MaintenanceCatalog({
                   aria-label="Tambah jumlah paket"
                   onClick={() => adjustQuantity(1)}
                   disabled={breakdown.quantity >= 12}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-white hover:bg-slate-700 disabled:opacity-40 transition-colors"
+                  className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#181E2B] text-[#F4F2EC] hover:border-white/25 disabled:opacity-40 transition-colors"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
-                <span className="ml-auto text-sm font-bold text-cyan-300 tabular-nums">
+                <span className="ml-auto text-sm font-semibold font-mono text-[#E5B95C] tabular-nums">
                   {formatRupiah(breakdown.packageSubtotal)}
                 </span>
               </div>
@@ -225,9 +225,9 @@ export default function MaintenanceCatalog({
             <div>
               <label
                 htmlFor="maint-schedule-note"
-                className="block text-xs font-semibold text-slate-300 mb-1.5"
+                className="block text-xs font-semibold text-[#F4F2EC] mb-1.5"
               >
-                Catatan Target Material / Jam Main <span className="text-slate-500 font-normal">(Opsional)</span>
+                Catatan Target Material / Jam Main <span className="text-[#667085] font-normal">(Opsional)</span>
               </label>
               <input
                 id="maint-schedule-note"
@@ -236,19 +236,19 @@ export default function MaintenanceCatalog({
                 value={state.serverTimeNote}
                 onChange={(e) => setState((prev) => ({ ...prev, serverTimeNote: e.target.value }))}
                 placeholder="Contoh: Fokus farming material Jinhsi, jangan login jam 20:00–22:00"
-                className="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
+                className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2.5 text-xs text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#E5B95C]"
               />
             </div>
           </div>
 
           {/* Add-ons */}
-          <div className="lg:col-span-7 rounded-2xl border border-slate-700/60 bg-slate-900/60 p-5 space-y-3">
+          <div className="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#11151E] p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4 text-amber-400" />
+              <span className="text-xs font-semibold text-[#F4F2EC] flex items-center gap-1.5">
+                <Sparkles className="h-4 w-4 text-[#E5B95C]" />
                 Add-on Opsional
               </span>
-              <span className="text-xs font-bold text-cyan-300 tabular-nums">
+              <span className="text-xs font-semibold font-mono text-[#E5B95C] tabular-nums">
                 {breakdown.addonsTotal > 0 ? `+${formatRupiah(breakdown.addonsTotal)}` : "—"}
               </span>
             </div>
@@ -262,8 +262,8 @@ export default function MaintenanceCatalog({
                     htmlFor={`maint-addon-${addon.id}`}
                     className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${
                       checked
-                        ? "border-blue-500/50 bg-blue-600/15 text-white"
-                        : "border-white/5 bg-white/[0.02] text-slate-300 hover:border-white/15 hover:bg-white/5"
+                        ? "border-[#E5B95C]/50 bg-[#E5B95C]/10 text-[#F4F2EC]"
+                        : "border-white/[0.06] bg-[#090B10]/60 text-[#9CA6BA] hover:border-white/15 hover:text-[#F4F2EC]"
                     }`}
                   >
                     <input
@@ -276,17 +276,17 @@ export default function MaintenanceCatalog({
                     <span className="flex items-start gap-2.5 min-w-0">
                       <span
                         className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
-                          checked ? "border-blue-500 bg-blue-600" : "border-slate-500"
+                          checked ? "border-[#E5B95C] bg-[#E5B95C]" : "border-white/25"
                         }`}
                       >
-                        {checked && <Check className="h-3 w-3 text-white" strokeWidth={3} />}
+                        {checked && <Check className="h-3 w-3 text-[#090B10]" strokeWidth={3} />}
                       </span>
                       <span className="min-w-0">
-                        <span className="block text-sm font-medium leading-tight">{addon.name}</span>
-                        <span className="block text-[11px] text-slate-400 mt-0.5">{addon.description}</span>
+                        <span className="block text-sm font-medium text-[#F4F2EC] leading-tight">{addon.name}</span>
+                        <span className="block text-[11px] text-[#9CA6BA] mt-0.5">{addon.description}</span>
                       </span>
                     </span>
-                    <span className="shrink-0 text-xs font-bold text-amber-400 tabular-nums">
+                    <span className="shrink-0 text-xs font-semibold font-mono text-[#E5B95C] tabular-nums">
                       +{formatRupiah(getEffectivePrice(`maintenance.addon.${addon.id}`, addon.price, priceOverrides))}
                     </span>
                   </label>

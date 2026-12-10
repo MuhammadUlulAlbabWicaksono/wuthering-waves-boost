@@ -135,13 +135,13 @@ function LacakPesananContent() {
   const badge = order ? statusBadgeConfig(order.status) : null;
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center pt-32 pb-16 px-4 sm:px-6 lg:px-8 selection:bg-emerald-500/30">
-      <div className="w-full max-w-2xl mx-auto text-center space-y-6 mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
+    <div className="min-h-screen bg-[#090B10] flex flex-col items-center pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-2xl mx-auto text-center space-y-5 mb-12">
+        <h1 className="text-4xl md:text-5xl font-bold text-[#F4F2EC] tracking-[-0.03em]">
           Lacak Progres Pesanan
         </h1>
-        <p className="text-slate-400 text-base sm:text-lg">
-          Masukkan <span className="text-slate-200 font-medium">No Invoice</span> dari halaman tagihan Anda untuk melihat status pembayaran dan progres pengerjaan secara real-time.
+        <p className="text-[#9CA6BA] text-base sm:text-lg">
+          Masukkan <span className="text-[#F4F2EC] font-medium">No Invoice</span> dari halaman tagihan Anda untuk melihat status pembayaran dan progres pengerjaan secara real-time.
         </p>
 
         <form onSubmit={handleSearch} className="relative mt-8 max-w-xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -150,7 +150,7 @@ function LacakPesananContent() {
               No Invoice Pesanan
             </label>
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <Search className="h-5 w-5 text-slate-500" />
+              <Search className="h-5 w-5 text-[#667085]" />
             </div>
             <input
               id="track-invoice-id"
@@ -158,14 +158,14 @@ function LacakPesananContent() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Contoh: 550e8400-e29b-41d4-a716-446655440000"
-              className="w-full pl-11 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-all font-mono text-sm"
+              className="w-full pl-11 pr-4 py-4 bg-[#11151E] border border-white/[0.1] rounded-xl text-[#F4F2EC] placeholder-[#667085] focus:outline-none focus:border-[#E5B95C] transition-colors font-mono text-sm"
               required
             />
           </div>
           <button
             type="submit"
             disabled={isSearching}
-            className="px-8 py-4 bg-white text-slate-950 font-semibold rounded-xl hover:bg-slate-200 transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 shrink-0"
+            className="px-8 py-4 bg-[#E5B95C] hover:bg-[#EFC974] text-[#090B10] font-bold rounded-xl transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 shrink-0 cursor-pointer"
           >
             {isSearching ? <Loader2 className="h-5 w-5 animate-spin" /> : "Lacak"}
           </button>

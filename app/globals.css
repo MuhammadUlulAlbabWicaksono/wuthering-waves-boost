@@ -1,252 +1,168 @@
 @import "tailwindcss";
 
 /* ===================================================
-   WUTHERING WAVES BOOSTING SERVICE
-   Design System: Dark Blue Sci-Fi / Futuristic Gaming
+   APIAO BOOST — OBSIDIAN RESONANCE DESIGN SYSTEM
+   Dark Editorial Luxury · 100% Original Visual System
    =================================================== */
 
-/* --- Design Tokens via Tailwind v4 @theme --- */
 @theme inline {
-  /* Primary palette */
-  --color-bg-primary: #0A0F1C;
-  --color-bg-secondary: #0B132B;
-  --color-bg-tertiary: #111A33;
-  --color-bg-card: #0D1528;
-  --color-bg-card-hover: #111D3A;
+  /* Core surfaces */
+  --color-obsidian: #090B10;
+  --color-surface: #11151E;
+  --color-elevated: #181E2B;
+  --color-surface-subtle: #0D1119;
 
-  /* Accent / Neon colors */
-  --color-accent-cyan: #00F0FF;
-  --color-accent-blue: #3B82F6;
-  --color-accent-purple: #8B5CF6;
-  --color-accent-cyan-dim: #00F0FF33;
-  --color-accent-blue-dim: #3B82F633;
+  /* Legacy aliases mapped cleanly to Obsidian Resonance */
+  --color-bg-primary: #090B10;
+  --color-bg-secondary: #11151E;
+  --color-bg-tertiary: #181E2B;
+  --color-bg-card: #11151E;
+  --color-bg-card-hover: #181E2B;
 
-  /* Text colors */
-  --color-text-primary: #F0F4FF;
-  --color-text-secondary: #94A3C8;
-  --color-text-muted: #5A6A8A;
+  /* Brand accents */
+  --color-gold: #E5B95C;
+  --color-gold-hover: #EFC974;
+  --color-teal: #2DD4BF;
+  --color-danger: #F87171;
 
-  /* Border colors */
-  --color-border-subtle: #1E2A4A;
-  --color-border-glow: #00F0FF40;
+  /* Ink & borders */
+  --color-ink: #F4F2EC;
+  --color-ink-muted: #9CA6BA;
+  --color-ink-subtle: #667085;
+  --color-border-hairline: rgba(255, 255, 255, 0.08);
+  --color-border-gold: rgba(229, 185, 92, 0.35);
 
-  /* Fonts */
-  --font-sans: var(--font-geist-sans), "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), "JetBrains Mono", monospace;
+  /* Self-hosted fonts (next/font/local) */
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-/* --- Base Styles --- */
 :root {
-  --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 60px rgba(0, 240, 255, 0.1);
-  --glow-blue: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 60px rgba(59, 130, 246, 0.1);
-  --glow-strong: 0 0 30px rgba(0, 240, 255, 0.5), 0 0 80px rgba(0, 240, 255, 0.2);
+  color-scheme: dark;
 }
 
+/* Browser surfaces themed to Obsidian Resonance */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #1E2A4A #0A0F1C;
+  scrollbar-color: #252C3D #090B10;
 }
 
 *::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 *::-webkit-scrollbar-track {
-  background: #0A0F1C;
+  background: #090B10;
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #1E2A4A;
+  background: #252C3D;
   border-radius: 3px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: #2E3A5A;
+  background: #3A445C;
 }
 
 body {
-  background-color: #0A0F1C;
-  color: #F0F4FF;
+  background-color: #090B10;
+  color: #F4F2EC;
   font-family: var(--font-sans);
+  caret-color: #E5B95C;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* --- Utility Classes --- */
-
-/* Glass morphism effect for cards and overlays */
-.glass-effect {
-  background: rgba(11, 19, 43, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(30, 42, 74, 0.5);
-}
-
-.glass-effect-strong {
-  background: rgba(11, 19, 43, 0.8);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(0, 240, 255, 0.15);
-}
-
-/* Neon glow text effect */
-.text-glow {
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 30px rgba(0, 240, 255, 0.2);
-}
-
-.text-glow-blue {
-  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 30px rgba(59, 130, 246, 0.2);
-}
-
-/* Box glow effects */
-.box-glow {
-  box-shadow: var(--glow-cyan);
-}
-
-.box-glow-blue {
-  box-shadow: var(--glow-blue);
-}
-
-.box-glow-strong {
-  box-shadow: var(--glow-strong);
-}
-
-/* Animated gradient border */
-.gradient-border {
-  position: relative;
-}
-
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, #00F0FF, #3B82F6, #8B5CF6);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  pointer-events: none;
-}
-
-/* Subtle pulse animation for accents */
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
-  }
-  50% {
-    opacity: 0.8;
-    box-shadow: 0 0 40px rgba(0, 240, 255, 0.5);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-/* Floating animation */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* Shimmer / scan-line effect */
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 240, 255, 0.08) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 3s linear infinite;
-}
-
-/* Horizontal line with glow */
-.divider-glow {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 240, 255, 0.4),
-    transparent
-  );
-}
-
-/* Selection styling */
 ::selection {
-  background: rgba(0, 240, 255, 0.25);
-  color: #F0F4FF;
+  background: rgba(229, 185, 92, 0.28);
+  color: #F4F2EC;
 }
 
-/* Hide scrollbar for carousel containers */
+:focus-visible {
+  outline: 2px solid #E5B95C;
+  outline-offset: 3px;
+}
+
+/* Suppress native OS select arrow whenever custom chevron is used */
+select.appearance-none {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
+/* Original atmospheric obsidian surface (0 KB image replacement for copyrighted wallpapers) */
+.obsidian-atmosphere {
+  background-color: #090B10;
+  background-image:
+    radial-gradient(62% 48% at 78% 12%, rgba(229, 185, 92, 0.085), transparent 68%),
+    radial-gradient(50% 42% at 14% 78%, rgba(45, 212, 191, 0.065), transparent 70%),
+    linear-gradient(180deg, #090B10 0%, #0C1018 52%, #090B10 100%);
+}
+
+/* Fallback for Three.js scene when WebGL or reduced-motion disables canvas */
+.scene-fallback {
+  background:
+    radial-gradient(56% 46% at 72% 36%, rgba(229, 185, 92, 0.1), transparent 70%),
+    radial-gradient(42% 40% at 18% 82%, rgba(45, 212, 191, 0.07), transparent 70%);
+}
+
+/* Restrained editorial surface panel */
+.glass {
+  background: rgba(17, 21, 30, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+@media (max-width: 767px) {
+  .glass {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass {
+    background: #11151E;
+  }
+}
+
+/* Hide scrollbar utility */
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
-
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 
-/* Cadangan: glow statis jika 3D tidak aktif (reduced-motion / tanpa WebGL / sebelum idle) */
-.scene-fallback {
-  background:
-    radial-gradient(60% 50% at 72% 38%, rgb(0 212 146 / 0.1), transparent 70%),
-    radial-gradient(40% 40% at 18% 82%, rgb(0 211 243 / 0.07), transparent 70%);
-}
-
-/* Lenis */
+/* Lenis smooth scroll */
 html.lenis,
-html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
-
-/* Kartu kaca: dipakai di kartu hero dan 3 kartu Efisiensi */
-.glass {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03));
-  border: 1px solid rgb(255 255 255 / 0.1);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 30px 80px -30px rgb(0 0 0 / 0.6);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
+html.lenis body {
+  height: auto;
 }
-@media (max-width: 767px) {
-  .glass { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
-@supports not (backdrop-filter: blur(1px)) {
-  .glass { background: #0a0e1f; }
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-/* Fokus keyboard yang jelas */
-:focus-visible { outline: 2px solid #00d3f3; outline-offset: 3px; }
-
-/* Build Karakter — dropdown pencarian Resonator */
+/* Dropdown pop-in (Resonator picker) */
 @keyframes build-pop-in {
-  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
 }
 .build-pop {
   transform-origin: top center;
   animation: build-pop-in 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 @media (prefers-reduced-motion: reduce) {
-  .build-pop { animation: none; }
+  .build-pop {
+    animation: none;
+  }
 }

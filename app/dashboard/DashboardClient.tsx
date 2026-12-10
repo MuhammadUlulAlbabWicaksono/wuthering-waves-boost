@@ -12,6 +12,7 @@ import MaintenanceCatalog, { type MaintenanceProduct } from "@/components/Mainte
 import CartDrawer from "@/components/CartDrawer";
 import CheckoutAuthGateModal from "@/components/CheckoutAuthGateModal";
 import CheckoutFormSection from "@/components/CheckoutFormSection";
+import { AtmosphericBackdrop } from "@/components/brand/OriginalVisuals";
 import { useCart } from "@/context/CartContext";
 import { useStickyState, clearStickyKeys } from "@/hooks/useStickyState";
 import { processCheckout, type CheckoutPayload } from "@/app/actions/checkout";
@@ -77,24 +78,24 @@ function SidebarProfile({ stats }: { stats: DashboardStatsDTO }) {
 
   return (
     <aside className="lg:col-span-3">
-      <div className="rounded-xl border border-slate-700/60 bg-slate-900/85 shadow-2xl shadow-black/50 text-white backdrop-blur-md p-6 sticky top-28">
-        <div className="flex flex-col items-center gap-4">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-slate-800 text-slate-300">
-            <User className="h-10 w-10" />
+      <div className="rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-6 sticky top-24">
+        <div className="flex flex-col items-center gap-3.5">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#E5B95C]/30 bg-[#E5B95C]/10 text-[#E5B95C]">
+            <User className="h-8 w-8" />
           </div>
           <div className="text-center">
-            <h2 className="text-lg font-semibold text-slate-100">Apiao Booster Team</h2>
-            <p className="mt-0.5 text-sm text-slate-300">Booster Profesional</p>
+            <h2 className="text-base font-bold text-[#F4F2EC]">Apiao Boost Team</h2>
+            <p className="mt-0.5 text-xs text-[#9CA6BA]">Tim Booster Profesional</p>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
+              <Star key={i} className="h-3.5 w-3.5 fill-[#E5B95C] text-[#E5B95C]" />
             ))}
-            <span className="ml-1 text-sm font-medium text-slate-300">{ratingText}</span>
+            <span className="ml-1 text-xs font-semibold text-[#F4F2EC] tabular-nums">{ratingText}</span>
           </div>
         </div>
-        <div className="my-6 h-px bg-slate-700/60" />
-        <div className="space-y-4">
+        <div className="my-5 h-px bg-white/[0.08]" />
+        <div className="space-y-3.5">
           <StatRow label="Pesanan Selesai" value={stats.totalCompletedOrders.toLocaleString("id-ID")} />
           <StatRow label="Selesai Bulan Ini" value={stats.completedThisMonth.toLocaleString("id-ID")} />
           <StatRow label="Rating Pelanggan" value={satisfactionText} />
@@ -107,9 +108,9 @@ function SidebarProfile({ stats }: { stats: DashboardStatsDTO }) {
 
 function StatRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-center justify-between">
-      <span className="text-sm text-slate-300">{label}</span>
-      <span className="text-sm font-medium text-slate-100">{value}</span>
+    <div className="flex items-center justify-between gap-2">
+      <span className="text-xs text-[#9CA6BA]">{label}</span>
+      <span className="text-xs font-semibold text-[#F4F2EC] tabular-nums text-right">{value}</span>
     </div>
   );
 }
@@ -122,10 +123,10 @@ function CategoryTabs({ active, onChange }: { active: Category; onChange: (c: Ca
           key={cat}
           type="button"
           onClick={() => onChange(cat)}
-          className={`rounded-lg px-4 py-2 text-sm font-medium border transition-colors flex items-center gap-2 ${
+          className={`rounded-xl px-4 py-2.5 text-sm font-semibold border transition-all duration-150 cursor-pointer flex items-center gap-2 ${
             active === cat
-              ? "bg-slate-800 text-white border-slate-800 shadow-md"
-              : "border-slate-700/50 text-slate-300 hover:bg-slate-700 hover:text-white"
+              ? "bg-[#E5B95C] text-[#090B10] border-[#E5B95C] font-bold"
+              : "bg-[#090B10] border-white/[0.08] text-[#9CA6BA] hover:bg-[#181E2B] hover:text-[#F4F2EC]"
           }`}
         >
           <span>{cat}</span>
@@ -470,22 +471,18 @@ function DashboardContent({
   ]);
 
   return (
-    <div
-      className="relative min-h-screen w-full bg-cover bg-center bg-no-repeat bg-fixed"
-      style={{ backgroundImage: "url('/image/background/background.webp')" }}
-    >
-      {/* Overlay Background */}
-      <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm pointer-events-none" />
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#090B10]">
+      <AtmosphericBackdrop />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-8 p-4 pt-24 lg:grid-cols-12 lg:p-8 lg:pt-28">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-8 p-4 pt-24 pb-32 lg:grid-cols-12 lg:p-8 lg:pt-28 lg:pb-32">
         <SidebarProfile stats={stats} />
 
         <section className="lg:col-span-9 space-y-6">
           {/* ─── BAGIAN 1: PILIH PRODUK ─── */}
-          <div className="rounded-xl border border-slate-700/60 bg-slate-900/85 shadow-2xl shadow-black/50 text-white backdrop-blur-md p-6">
-            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-slate-100 flex items-center gap-2 mb-6">
-              <ShoppingBag className="h-4 w-4" />
-              Pilih Produk
+          <div className="rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-6">
+            <h2 className="text-sm font-bold tracking-tight text-[#F4F2EC] flex items-center gap-2 mb-5">
+              <ShoppingBag className="h-4 w-4 text-[#E5B95C]" />
+              Pilih Layanan Joki
             </h2>
             <div className="mb-8">
               <CategoryTabs active={activeCategory} onChange={handleCategoryChange} />
@@ -494,17 +491,17 @@ function DashboardContent({
               <div className="space-y-8">
                 {/* Layer 1: Pilih Jenis Quest */}
                 <div>
-                  <h3 className="text-lg font-bold text-white mb-4">Pilih Jenis Quest</h3>
+                  <h3 className="text-base font-semibold text-[#F4F2EC] mb-4">Pilih Jenis Quest</h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                     {questTypes.map((type) => (
                       <button
                         key={type}
                         type="button"
                         onClick={() => setSelectedQuestType(type)}
-                        className={`px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 ${
+                        className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors duration-200 border cursor-pointer ${
                           selectedQuestType === type
-                            ? "bg-blue-600 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)] border border-blue-400"
-                            : "bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700"
+                            ? "bg-[#E5B95C] text-[#090B10] border-[#E5B95C]"
+                            : "bg-[#090B10] text-[#9CA6BA] border-white/[0.08] hover:border-white/20 hover:text-[#F4F2EC]"
                         }`}
                       >
                         {type}
@@ -610,36 +607,36 @@ function DashboardContent({
       </div>
 
       {/* ─── STICKY FOOTER NAVIGASI PESANAN ─── */}
-      <div className="fixed bottom-0 left-0 w-full z-50 bg-blue-700 py-3 shadow-[0_-4px_10px_rgba(0,0,0,0.4)]">
-        <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="fixed bottom-0 left-0 w-full z-50 border-t border-white/[0.1] bg-[#0D1119]/95 backdrop-blur-md py-2.5 sm:py-3.5">
+        <div className="w-full max-w-6xl mx-auto flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6">
           <div className="flex flex-col min-w-0">
-            <span className="text-slate-200 text-xs sm:text-sm font-medium truncate">
-              {selectedProduct ? selectedProduct.name : "Belum ada layanan yang dipilih"}
+            <span className="text-[#9CA6BA] text-[11px] sm:text-xs font-medium truncate">
+              {selectedProduct ? selectedProduct.name : "Belum ada layanan dipilih"}
             </span>
-            <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-slate-200 text-xs sm:text-sm">Total:</span>
-              <span className="text-white text-lg sm:text-xl font-extrabold tracking-wide tabular-nums">
+            <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5">
+              <span className="hidden sm:inline text-[#9CA6BA] text-xs">Total:</span>
+              <span className="text-[#E5B95C] text-base sm:text-xl font-bold font-mono tracking-tight tabular-nums whitespace-nowrap">
                 {selectedProduct ? formatRupiah(finalPayablePrice) : "Rp 0"}
               </span>
               {activePromoDiscount > 0 && selectedProduct && (
-                <span className="text-xs text-blue-200 line-through tabular-nums hidden sm:inline">
+                <span className="text-xs text-[#667085] line-through tabular-nums hidden sm:inline">
                   {formatRupiah(selectedProduct.price)}
                 </span>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative rounded-md border border-blue-400/50 bg-blue-900/70 hover:bg-blue-800 text-white font-semibold px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1.5"
+              className="relative rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#E5B95C]/40 text-[#F4F2EC] font-semibold px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Buka Keranjang Layanan"
             >
-              <ShoppingCart className="h-4 w-4" />
+              <ShoppingCart className="h-4 w-4 text-[#E5B95C]" />
               <span className="hidden md:inline">Keranjang</span>
               {itemCount > 0 && (
-                <span className="rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 leading-none">
+                <span className="rounded-full bg-[#E5B95C] text-[#090B10] text-[10px] font-extrabold px-1.5 py-0.5 leading-none tabular-nums">
                   {itemCount}
                 </span>
               )}
@@ -649,7 +646,8 @@ function DashboardContent({
               type="button"
               onClick={handleAddToCart}
               disabled={!selectedProduct}
-              className="rounded-md border border-white/25 bg-white/10 hover:bg-white/20 disabled:opacity-40 text-white font-semibold px-3 sm:px-4 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1"
+              aria-label="Tambah ke Keranjang"
+              className="rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] disabled:opacity-40 text-[#F4F2EC] font-semibold px-2.5 sm:px-4 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span className="hidden sm:inline">Keranjang</span>
@@ -672,10 +670,11 @@ function DashboardContent({
                 }
                 setIsConfirmOpen(true);
               }}
-              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 sm:px-7 py-2.5 rounded-md transition-colors flex items-center gap-2 text-xs sm:text-base"
+              className="bg-[#E5B95C] hover:bg-[#EFC974] active:scale-[0.98] text-[#090B10] font-bold px-3 sm:px-6 py-2.5 rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer"
             >
               {authStatus !== "authenticated" && <LogIn className="h-4 w-4 shrink-0" />}
-              <span>{authStatus !== "authenticated" ? "Masuk & Order!" : "Order Sekarang!"}</span>
+              <span className="hidden sm:inline">{authStatus !== "authenticated" ? "Masuk & Order!" : "Order Sekarang!"}</span>
+              <span className="sm:hidden">{authStatus !== "authenticated" ? "Masuk" : "Order"}</span>
             </button>
           </div>
         </div>

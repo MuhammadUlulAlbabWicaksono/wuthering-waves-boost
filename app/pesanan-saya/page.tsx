@@ -41,17 +41,16 @@ export default async function PesananSayaPage() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-950 px-4 pt-24 pb-16 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#090B10] px-4 pt-24 pb-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">Riwayat Akun</p>
-            <h1 className="text-2xl sm:text-3xl font-bold text-white mt-1">Pesanan Saya</h1>
-            <p className="text-xs text-slate-400 mt-1">Akun Google: {userEmail}</p>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F4F2EC]">Pesanan Saya</h1>
+            <p className="text-xs text-[#9CA6BA] mt-1">Akun Google: {userEmail}</p>
           </div>
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-4 py-2.5 text-xs sm:text-sm transition-colors self-start sm:self-auto"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] text-[#090B10] font-bold px-4 py-2.5 text-xs sm:text-sm transition-colors self-start sm:self-auto"
           >
             <ShoppingBag className="h-4 w-4" />
             Pesan Layanan Baru

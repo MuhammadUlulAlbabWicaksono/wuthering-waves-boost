@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
 import { signIn, useSession, signOut } from "next-auth/react";
 import {
   Menu,
@@ -27,8 +26,6 @@ export default function Navbar() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const pathname = usePathname();
-  const isLandingPage = pathname === "/";
-  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!isLoginOpen && !isSidebarOpen) return;
@@ -42,9 +39,6 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isLoginOpen, isSidebarOpen]);
 
-  const brandTextClass =
-    "text-xl font-bold tracking-tight text-slate-100 hidden sm:block whitespace-nowrap";
-
   let logoTarget = "/";
   if (pathname === "/dashboard/planner") {
     logoTarget = "/dashboard";
@@ -54,49 +48,36 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ─── TASKBAR UTAMA (TOP NAVBAR) ─── */}
-      <nav className="fixed top-0 w-full z-50 backdrop-blur-md bg-slate-950/70 border-b border-slate-800/50 text-white h-16 flex items-center px-4 md:px-8 justify-between">
+      <nav className="fixed top-0 w-full z-50 backdrop-blur-md bg-[#090B10]/85 border-b border-white/[0.08] text-[#F4F2EC] h-16 flex items-center px-4 md:px-8 justify-between">
         {/* Kiri: Menu & Logo */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <button
             type="button"
             aria-label="Buka menu kategori layanan"
             aria-expanded={isSidebarOpen}
             onClick={() => setIsSidebarOpen(true)}
-            className="p-1.5 rounded-md hover:bg-white/10 transition-colors"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#9CA6BA] hover:bg-white/[0.06] hover:text-[#F4F2EC] transition-colors cursor-pointer"
           >
-            <Menu className="h-6 w-6 text-white" />
+            <Menu className="h-5 w-5" />
           </button>
-          <Link href={logoTarget} className="flex items-center gap-x-3 z-50">
+          <Link href={logoTarget} className="flex items-center z-50 shrink-0">
             <Image
               src="/apiao-boost-logo.svg"
-              alt="Apiao Boost Logo"
-              width={150}
-              height={38}
+              alt="Apiao Boost"
+              width={148}
+              height={36}
               className="object-contain shrink-0 h-8 w-auto"
               priority
             />
-            {isLandingPage && !prefersReducedMotion ? (
-              <motion.div
-                className={brandTextClass}
-                initial={{ clipPath: "inset(0 100% 0 0)" }}
-                animate={{ clipPath: "inset(0 0% 0 0)" }}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-              >
-                Apiao Boost
-              </motion.div>
-            ) : (
-              <span className={brandTextClass}>Apiao Boost</span>
-            )}
           </Link>
         </div>
 
-        {/* Kanan: Tombol Aksi */}
-        <div className="flex items-center gap-3 md:gap-5">
+        {/* Kanan: Navigasi & Akun */}
+        <div className="flex items-center gap-2 sm:gap-4">
           {status === "authenticated" && session?.user?.role === "ADMIN" && (
             <Link
               href="/admin/orders"
-              className="hidden md:flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#E5B95C] hover:bg-[#E5B95C]/10 transition-colors"
             >
               <ShieldCheck className="h-4 w-4 shrink-0" />
               <span>Admin</span>
@@ -106,7 +87,7 @@ export default function Navbar() {
             (session?.user?.role === "BOOSTER" || (session?.user?.role === "ADMIN" && session?.user?.boosterId)) && (
               <Link
                 href="/booster"
-                className="hidden md:flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-300 hover:text-emerald-200 transition-colors"
+                className="hidden md:inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#2DD4BF] hover:bg-[#2DD4BF]/10 transition-colors"
               >
                 <Swords className="h-4 w-4 shrink-0" />
                 <span>Portal Booster</span>
@@ -115,7 +96,7 @@ export default function Navbar() {
           {status === "authenticated" && session?.user && (
             <Link
               href="/pesanan-saya"
-              className="hidden sm:flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-200 hover:text-cyan-300 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs sm:text-sm font-medium text-[#9CA6BA] hover:text-[#F4F2EC] transition-colors"
             >
               <ShoppingBag className="h-4 w-4 shrink-0" />
               <span>Pesanan Saya</span>
@@ -123,28 +104,29 @@ export default function Navbar() {
           )}
           <Link
             href="/lacak-pesanan"
-            className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-200 hover:text-cyan-300 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 sm:px-2.5 py-2 text-xs sm:text-sm font-medium text-[#9CA6BA] hover:text-[#F4F2EC] transition-colors whitespace-nowrap shrink-0"
           >
             <FileText className="h-4 w-4 shrink-0" />
-            <span>Lacak Pesanan</span>
+            <span className="hidden sm:inline">Lacak Pesanan</span>
+            <span className="sm:hidden">Lacak</span>
           </Link>
 
           {status === "authenticated" && session?.user ? (
-            <div className="flex items-center gap-2 sm:gap-3 bg-[#1a3a5f] rounded-full pl-1.5 pr-1.5 py-1 border border-[#2a4a6f]">
+            <div className="flex items-center gap-2 bg-[#11151E] rounded-full pl-1.5 pr-1.5 py-1 border border-white/[0.1]">
               <div className="flex items-center gap-2">
                 {session.user.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={session.user.image}
                     alt={session.user.name || "User"}
-                    className="h-7 w-7 rounded-full border border-blue-400 object-cover"
+                    className="h-7 w-7 rounded-full border border-[#E5B95C]/40 object-cover"
                   />
                 ) : (
-                  <div className="h-7 w-7 rounded-full bg-blue-600 flex items-center justify-center text-xs font-bold text-white border border-blue-400">
+                  <div className="h-7 w-7 rounded-full bg-[#E5B95C]/15 flex items-center justify-center text-xs font-bold text-[#E5B95C] border border-[#E5B95C]/40">
                     {session.user.name?.[0]?.toUpperCase() || "U"}
                   </div>
                 )}
-                <span className="hidden sm:inline text-sm font-semibold text-white pr-1 max-w-[140px] truncate">
+                <span className="hidden sm:inline text-xs font-semibold text-[#F4F2EC] pr-1 max-w-[130px] truncate">
                   {session.user.name}
                 </span>
               </div>
@@ -152,7 +134,7 @@ export default function Navbar() {
                 type="button"
                 aria-label="Keluar dari akun"
                 onClick={() => signOut()}
-                className="p-1.5 rounded-full hover:bg-red-500/20 text-zinc-300 hover:text-red-400 transition-colors"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-red-500/15 text-[#9CA6BA] hover:text-red-300 transition-colors cursor-pointer"
                 title="Keluar"
               >
                 <LogOut className="h-4 w-4" />
@@ -162,181 +144,166 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsLoginOpen(true)}
-              className="flex items-center gap-2 bg-yellow-500 text-black px-4 py-1.5 rounded-full text-sm font-bold hover:bg-yellow-400 transition-colors"
+              className="inline-flex items-center gap-2 bg-[#E5B95C] hover:bg-[#EFC974] active:scale-[0.98] text-[#090B10] px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer"
             >
               <LogIn className="h-4 w-4" />
-              <span className="hidden sm:inline">Masuk</span>
+              <span>Masuk</span>
             </button>
           )}
         </div>
       </nav>
 
-      {/* ─── OVERLAY SIDEBAR ─── */}
+      {/* Overlay Sidebar */}
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm transition-opacity"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
-      {/* ─── SIDEBAR / DRAWER MENU (Kategori Joki) ─── */}
+      {/* Drawer Kategori */}
       <aside
         aria-label="Kategori Layanan Joki"
-        className={`fixed top-0 left-0 h-full w-72 bg-[#0d2745] text-white z-50 transform transition-transform duration-300 shadow-2xl ${
+        className={`fixed top-0 left-0 h-full w-72 bg-[#0D1119] border-r border-white/[0.08] text-[#F4F2EC] z-50 transform transition-transform duration-200 ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#1a3a5f]">
-          <span className="font-bold text-lg text-white">Kategori Joki</span>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08]">
+          <span className="font-semibold text-base tracking-tight text-[#F4F2EC]">Layanan Apiao Boost</span>
           <button
             type="button"
             aria-label="Tutup menu kategori"
             onClick={() => setIsSidebarOpen(false)}
-            className="p-1 rounded-md hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9CA6BA] hover:bg-white/[0.06] hover:text-[#F4F2EC] transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="flex flex-col gap-2 mt-6 px-4 overflow-y-auto">
+        <div className="flex flex-col gap-1.5 mt-4 px-3 overflow-y-auto">
           <Link
             href="/dashboard?tab=eksplorasi"
-            className="flex items-center gap-3 p-3 rounded-md hover:bg-blue-900 text-zinc-200 hover:text-white transition-colors"
+            className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <Map className="h-5 w-5" />
+            <Map className="h-4 w-4 text-[#E5B95C]" />
             <span>Eksplorasi Map</span>
           </Link>
           <Link
             href="/dashboard?tab=quest"
-            className="flex items-center gap-3 p-3 rounded-md hover:bg-blue-900 text-zinc-200 hover:text-white transition-colors"
+            className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <BookOpen className="h-5 w-5" />
+            <BookOpen className="h-4 w-4 text-[#E5B95C]" />
             <span>Penyelesaian Quest</span>
           </Link>
           <Link
-            href="/dashboard?tab=build"
-            className="flex items-center gap-3 p-3 rounded-md hover:bg-blue-900 text-zinc-200 hover:text-white transition-colors"
+            href="/dashboard?tab=maintenance"
+            className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <Hammer className="h-5 w-5" />
+            <Calendar className="h-4 w-4 text-[#E5B95C]" />
+            <span>Maintenance Akun</span>
+          </Link>
+          <Link
+            href="/dashboard?tab=build"
+            className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
+            onClick={() => setIsSidebarOpen(false)}
+          >
+            <Hammer className="h-4 w-4 text-[#E5B95C]" />
             <span>Build Karakter</span>
           </Link>
           <Link
-            href="/dashboard?tab=endgame"
-            className="flex items-center gap-3 p-3 rounded-md hover:bg-blue-900 text-zinc-200 hover:text-white transition-colors"
+            href="/dashboard/planner"
+            className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <Trophy className="h-5 w-5" />
-            <span>End-Game</span>
+            <Trophy className="h-4 w-4 text-[#E5B95C]" />
+            <span>End-Game Planner</span>
           </Link>
-          <Link
-            href="/dashboard?tab=maintenance"
-            className="flex items-center gap-3 p-3 rounded-md hover:bg-blue-900 text-zinc-200 hover:text-white transition-colors"
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            <Calendar className="h-5 w-5" />
-            <span>Maintenance Akun</span>
-          </Link>
+
           {status === "authenticated" && session?.user && (
-            <>
+            <div className="mt-3 pt-3 border-t border-white/[0.08] flex flex-col gap-1.5">
               <Link
                 href="/pesanan-saya"
-                className="mt-2 flex items-center gap-3 p-3 rounded-md border border-cyan-500/20 bg-cyan-950/30 hover:bg-cyan-900/40 text-cyan-200 hover:text-white transition-colors"
+                className="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-white/[0.08] bg-[#11151E] text-sm text-[#F4F2EC] hover:border-[#E5B95C]/40 transition-colors"
                 onClick={() => setIsSidebarOpen(false)}
               >
-                <ShoppingBag className="h-5 w-5" />
+                <ShoppingBag className="h-4 w-4 text-[#2DD4BF]" />
                 <span>Pesanan Saya</span>
               </Link>
               {(session.user.role === "BOOSTER" || (session.user.role === "ADMIN" && session.user.boosterId)) && (
                 <Link
                   href="/booster"
-                  className="flex items-center gap-3 p-3 rounded-md border border-emerald-500/20 bg-emerald-950/30 hover:bg-emerald-900/40 text-emerald-200 hover:text-white transition-colors"
+                  className="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-[#2DD4BF]/25 bg-[#2DD4BF]/10 text-sm text-[#2DD4BF] hover:bg-[#2DD4BF]/15 transition-colors"
                   onClick={() => setIsSidebarOpen(false)}
                 >
-                  <Swords className="h-5 w-5" />
+                  <Swords className="h-4 w-4" />
                   <span>Portal Booster</span>
                 </Link>
               )}
               {session.user.role === "ADMIN" && (
                 <Link
                   href="/admin/orders"
-                  className="flex items-center gap-3 p-3 rounded-md border border-amber-500/20 bg-amber-950/30 hover:bg-amber-900/40 text-amber-200 hover:text-white transition-colors"
+                  className="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-[#E5B95C]/25 bg-[#E5B95C]/10 text-sm text-[#E5B95C] hover:bg-[#E5B95C]/15 transition-colors"
                   onClick={() => setIsSidebarOpen(false)}
                 >
-                  <ShieldCheck className="h-5 w-5" />
+                  <ShieldCheck className="h-4 w-4" />
                   <span>Panel Admin</span>
                 </Link>
               )}
-            </>
+            </div>
           )}
         </div>
       </aside>
 
-      {/* ─── MODAL: LOGIN GOOGLE ─── */}
+      {/* Modal Login Google */}
       {isLoginOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="navbar-login-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
         >
-          <div className="w-full max-w-md bg-[#0d2745] border border-[#1a3a5f] rounded-2xl shadow-2xl overflow-hidden flex flex-col relative">
+          <div className="w-full max-w-md bg-[#11151E] border border-white/[0.1] rounded-2xl overflow-hidden flex flex-col relative">
             <button
               type="button"
               aria-label="Tutup dialog masuk"
               onClick={() => setIsLoginOpen(false)}
-              className="absolute top-4 right-4 text-zinc-300 hover:text-white z-10 p-1 rounded-md hover:bg-white/10 transition-colors"
+              className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9CA6BA] hover:text-[#F4F2EC] hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="bg-slate-950/60 border-b border-[#1a3a5f] px-6 py-8 flex flex-col items-center justify-center gap-3">
+            <div className="bg-[#090B10] border-b border-white/[0.08] px-6 py-7 flex flex-col items-center justify-center gap-3">
               <Image
                 src="/apiao-boost-logo.svg"
                 alt="Apiao Boost Logo"
-                width={160}
-                height={42}
-                className="h-10 w-auto object-contain"
+                width={150}
+                height={38}
+                className="h-9 w-auto object-contain"
               />
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-300">
-                <ShieldCheck className="h-4 w-4" />
-                Autentikasi Resmi Apiao Boost
-              </span>
             </div>
 
             <div className="p-6 space-y-5">
               <div className="text-center space-y-2">
-                <h2 id="navbar-login-title" className="font-bold text-white text-lg leading-snug">
-                  Masuk ke <span className="text-yellow-400">Apiao Boost</span>
+                <h2 id="navbar-login-title" className="font-bold text-[#F4F2EC] text-lg tracking-tight">
+                  Masuk ke Apiao Boost
                 </h2>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Gunakan akun Google Anda untuk memesan layanan joki, memantau riwayat pesanan, dan menjaga privasi invoice Anda di Apiao Boost.
+                <p className="text-xs text-[#9CA6BA] leading-relaxed">
+                  Gunakan akun Google Anda untuk memesan layanan joki, memantau riwayat pesanan, dan menjaga privasi invoice Anda.
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => signIn("google")}
-                className="w-full bg-white hover:bg-gray-100 text-black font-semibold rounded-full py-2.5 px-4 flex justify-center items-center gap-2.5 transition-colors shadow-md"
+                className="w-full bg-[#F4F2EC] hover:bg-white text-[#090B10] font-bold rounded-xl py-3 px-4 flex justify-center items-center gap-2.5 transition-colors cursor-pointer"
               >
-                <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill="#4285F4"
-                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                  />
-                  <path
-                    fill="#34A853"
-                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                  />
-                  <path
-                    fill="#FBBC05"
-                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                  />
-                  <path
-                    fill="#EA4335"
-                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                  />
+                <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
                 </svg>
                 Masuk dengan Google
               </button>

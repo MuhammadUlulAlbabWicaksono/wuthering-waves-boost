@@ -156,9 +156,9 @@ export default function CartDrawer({
       aria-labelledby="cart-drawer-title"
       className="fixed inset-0 z-50 flex justify-end bg-black/70 backdrop-blur-sm"
     >
-      <div className="w-full max-w-md bg-slate-900 border-l border-slate-700/80 h-full flex flex-col text-white shadow-2xl">
+      <div className="w-full max-w-md bg-[#11151E] border-l border-white/[0.1] h-full flex flex-col text-[#F4F2EC]">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950/70">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-[#090B10]">
           <h3 id="cart-drawer-title" className="text-base font-bold flex items-center gap-2">
             <ShoppingCart className="h-5 w-5 text-cyan-400" />
             Keranjang Layanan ({items.length})
@@ -313,7 +313,7 @@ export default function CartDrawer({
                   type="button"
                   disabled={isSubmitting}
                   onClick={handleCheckoutCart}
-                  className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-slate-950 font-extrabold py-3 text-sm transition-colors"
+                  className="flex-1 rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] disabled:opacity-60 text-[#090B10] font-extrabold py-3 text-sm transition-colors cursor-pointer"
                 >
                   {isSubmitting ? "Memproses..." : "Checkout Keranjang"}
                 </button>

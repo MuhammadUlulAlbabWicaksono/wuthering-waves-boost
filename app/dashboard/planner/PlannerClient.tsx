@@ -2,13 +2,12 @@
 
 import { useState, useCallback, useMemo, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import { Plus, X, User, Check, MousePointerClick, Skull, ShoppingCart, AlertTriangle, LogIn } from "lucide-react";
+import { Plus, X, Check, MousePointerClick, ShoppingCart, AlertTriangle, LogIn } from "lucide-react";
 import toast from "react-hot-toast";
-import { CHARACTERS_BY_ELEMENT, characterImage, elementIcon, type Sonata } from "@/lib/data/characters";
-import { HOLOGRAM_BOSSES, bossImage } from "@/lib/data/bosses";
+import { CHARACTERS_BY_ELEMENT, type Sonata } from "@/lib/data/characters";
+import { HOLOGRAM_BOSSES } from "@/lib/data/bosses";
 import { ENDGAME_MODES, calculateEndgamePrice, type EndgameConfig, type EndgameMode, type PaymentMethod, type PriceOverrideMap } from "@/lib/pricing";
 import { formatRupiah } from "@/lib/format";
 import { useStickyState } from "@/hooks/useStickyState";
@@ -16,6 +15,13 @@ import { useCart } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
 import CheckoutAuthGateModal from "@/components/CheckoutAuthGateModal";
 import CheckoutFormSection from "@/components/CheckoutFormSection";
+import {
+  AtmosphericBackdrop,
+  BossEmblem,
+  ElementEmblem,
+  GameModeIcon,
+  ResonatorMonogram,
+} from "@/components/brand/OriginalVisuals";
 import { processCheckout } from "@/app/actions/checkout";
 import { validatePromoCodePreview } from "@/app/actions/promo";
 
@@ -29,7 +35,6 @@ interface Character {
   tier: string;
   sonata: string;
   rarity: number;
-  image?: string;
 }
 
 type SlotValue = Character | null;
@@ -43,10 +48,10 @@ const modes = ENDGAME_MODES;
 type Mode = EndgameMode;
 
 const MODE_ICONS: Record<Mode, React.ReactNode> = {
-  ToA: <Image src="/icons/ui icon/toa.webp" alt="ToA" width={20} height={20} className="h-5 w-5 object-contain" unoptimized />,
-  Whiwa: <Image src="/icons/ui icon/whiwa.webp" alt="Whiwa" width={20} height={20} className="h-5 w-5 object-contain" unoptimized />,
-  Matrix: <Image src="/icons/ui icon/matrix.webp" alt="Matrix" width={20} height={20} className="h-5 w-5 object-contain" unoptimized />,
-  Hologram: <Image src="/icons/ui icon/tactical-hologram.webp" alt="Hologram" width={20} height={20} className="h-5 w-5 object-contain" unoptimized />,
+  ToA: <GameModeIcon mode="ToA" className="h-4 w-4" />,
+  Whiwa: <GameModeIcon mode="Whiwa" className="h-4 w-4" />,
+  Matrix: <GameModeIcon mode="Matrix" className="h-4 w-4" />,
+  Hologram: <GameModeIcon mode="Hologram" className="h-4 w-4" />,
 };
 
 const DEFAULT_ROWS: Record<Mode, number> = {
@@ -74,7 +79,6 @@ const characters: Character[] = PLANNER_ELEMENT_ORDER.flatMap((element) =>
     sonata: element,
     rarity: char.rarity,
     tier: char.rarity === 5 ? "S" : "A",
-    image: characterImage(char.name),
   })),
 );
 
@@ -86,13 +90,11 @@ interface Boss {
   id: string;
   name: string;
   category: string;
-  imageUrl: string;
 }
 
 // Sumber data: lib/data/bosses.ts (juga dipakai server untuk validasi checkout).
 const mockBosses: Boss[] = HOLOGRAM_BOSSES.map((boss) => ({
   ...boss,
-  imageUrl: bossImage(boss.id),
 }));
 
 const bossCategories = [...new Set(mockBosses.map((b) => b.category))];
@@ -146,61 +148,37 @@ function CharacterIcon({
   onClick: () => void;
 }) {
   const isBlocked = disabled || alreadyInTeam;
-  const isRarity5 = char.rarity === 5;
-
-  const bgStyle = isRarity5
-    ? "bg-yellow-900/40 border-yellow-500"
-    : "bg-purple-900/40 border-purple-500";
-
-  const textStyle = isRarity5 ? "text-yellow-500" : "text-purple-400";
 
   return (
     <button
       type="button"
       onClick={isBlocked ? undefined : onClick}
       disabled={isBlocked}
-      className={`group relative flex flex-col items-center gap-1.5 rounded-lg p-1 transition-all duration-200 ${isBlocked
-        ? "cursor-not-allowed opacity-50 grayscale"
-        : "cursor-pointer hover:scale-105 hover:bg-slate-100"
+      className={`group relative flex flex-col items-center gap-1.5 rounded-xl p-1.5 transition-all duration-150 ${isBlocked
+        ? "cursor-not-allowed opacity-45 grayscale"
+        : "cursor-pointer hover:-translate-y-0.5 hover:bg-white/[0.05]"
         }`}
     >
-      {/* Icon box */}
-      <div
-        className={`relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg border-2 ${alreadyInTeam ? "border-emerald-500/50" : bgStyle
-          } transition-all duration-200 ${!isBlocked ? "group-hover:shadow-lg" : ""
-          }`}
-      >
-        {char.image ? (
-          <Image
-            src={char.image}
-            alt={char.name}
-            fill
-            sizes="64px"
-            className="object-cover rounded-[5px]"
-          />
-        ) : (
-          <User className={`h-7 w-7 ${alreadyInTeam ? "text-emerald-400" : textStyle}`} />
-        )}
+      {/* Original Monogram Box */}
+      <div className="relative">
+        <ResonatorMonogram
+          name={char.name}
+          element={char.sonata}
+          rarity={char.rarity}
+          size="md"
+        />
 
-        {/* Sonata (element) icon — top-left */}
-        <div className="absolute top-0 left-0 z-10 flex h-4 w-4 items-center justify-center rounded-br-lg bg-zinc-900/95">
-          <Image
-            src={elementIcon(char.sonata as Sonata)}
-            alt={char.sonata}
-            width={18}
-            height={18}
-            className="h-4.5 w-4.5 object-contain opacity-90"
-            unoptimized
-          />
+        {/* Element vector mark — top-left */}
+        <div className="absolute -top-1 -left-1 z-10 flex h-5 w-5 items-center justify-center rounded-md border border-white/10 bg-[#090B10]">
+          <ElementEmblem element={char.sonata} className="h-3 w-3" />
         </div>
 
         {/* Already-in-team check */}
         {alreadyInTeam && (
-          <div className="absolute inset-0 flex items-center justify-center rounded-md bg-emerald-950/60 z-20">
-            <Check className="h-5 w-5 text-emerald-400" />
+          <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-[#090B10]/75 z-20">
+            <Check className="h-5 w-5 text-[#2DD4BF]" />
           </div>
         )}
-
       </div>
 
       {/* Name */}
@@ -244,46 +222,35 @@ function TeamSlot({
   onRemove: () => void;
 }) {
   if (character) {
-    const isRarity5 = character.rarity === 5;
-    const bgStyle = isRarity5
-      ? "bg-yellow-900/40 border-yellow-500"
-      : "bg-purple-900/40 border-purple-500";
-    const textStyle = isRarity5 ? "text-yellow-500" : "text-purple-400";
-
     return (
       <button
         type="button"
         onClick={onRemove}
-        className={`group relative flex h-[72px] w-[72px] cursor-pointer items-center justify-center rounded-xl border-2 ${bgStyle} transition-all duration-200 hover:border-red-500/70 hover:shadow-lg hover:shadow-red-500/10`}
+        className="group relative flex h-[56px] w-[56px] sm:h-[72px] sm:w-[72px] shrink-0 cursor-pointer items-center justify-center rounded-xl transition-all duration-150"
       >
-        {character.image ? (
-          <Image
-            src={character.image}
-            alt={character.name}
-            fill
-            sizes="72px"
-            className="object-cover rounded-[8px]"
-          />
-        ) : (
-          <User className={`h-8 w-8 ${textStyle}`} />
-        )}
+        <ResonatorMonogram
+          name={character.name}
+          element={character.sonata}
+          rarity={character.rarity}
+          size="md"
+        />
 
         {/* Name label */}
-        <span className="absolute -bottom-5 max-w-[72px] truncate text-center text-[10px] font-medium text-slate-300">
+        <span className="absolute -bottom-5 max-w-[60px] sm:max-w-[72px] truncate text-center text-[10px] font-medium text-[#9CA6BA]">
           {character.name}
         </span>
 
         {/* Hover remove indicator */}
-        <div className="absolute inset-0 flex items-center justify-center rounded-[10px] bg-red-950/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-          <X className="h-5 w-5 text-red-400" />
+        <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-red-950/75 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+          <X className="h-5 w-5 text-red-300" />
         </div>
       </button>
     );
   }
 
   return (
-    <div className="flex h-[72px] w-[72px] items-center justify-center rounded-xl border-2 border-dashed border-slate-600/60 bg-slate-800/50 transition-colors">
-      <Plus className="h-5 w-5 text-slate-400" />
+    <div className="flex h-[56px] w-[56px] sm:h-[72px] sm:w-[72px] shrink-0 items-center justify-center rounded-xl border border-dashed border-white/[0.16] bg-[#090B10]/60 transition-colors">
+      <Plus className="h-5 w-5 text-[#667085]" />
     </div>
   );
 }
@@ -310,23 +277,23 @@ function TeamRowComponent({
   return (
     <div
       onClick={onSelect}
-      className={`group/row flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-4 transition-all duration-200 sm:gap-5 ${isActive
-        ? "border-emerald-500/50 bg-emerald-950/20 ring-1 ring-emerald-500/20"
-        : "border-slate-700/60 bg-slate-800/40 hover:border-slate-600 hover:bg-slate-800/80"
+      className={`group/row flex cursor-pointer items-center gap-2 rounded-xl border px-2.5 py-3.5 transition-all duration-200 sm:gap-5 sm:px-4 sm:py-4 ${isActive
+        ? "border-[#2DD4BF]/50 bg-[#2DD4BF]/[0.07] ring-1 ring-[#2DD4BF]/20"
+        : "border-white/[0.08] bg-[#090B10]/70 hover:border-white/20 hover:bg-[#181E2B]/70"
         }`}
     >
       {/* Row number */}
       <div
-        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors ${isActive
-          ? "bg-emerald-500 text-white"
-          : "bg-slate-700 text-slate-300"
+        className={`flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg text-xs sm:text-sm font-bold transition-colors ${isActive
+          ? "bg-[#2DD4BF] text-[#090B10]"
+          : "bg-[#181E2B] text-[#9CA6BA]"
           }`}
       >
         {index + 1}
       </div>
 
       {/* 3 Slots */}
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-2 sm:gap-3">
         {row.slots.map((slot, si) => (
           <TeamSlot
             key={`${row.id}-slot-${si}`}
@@ -337,7 +304,7 @@ function TeamRowComponent({
       </div>
 
       {/* Spacer */}
-      <div className="flex-1" />
+      <div className="flex-1 min-w-0" />
 
       {/* Delete row button */}
       <button
@@ -346,7 +313,7 @@ function TeamRowComponent({
           e.stopPropagation();
           onDeleteRow();
         }}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-all duration-200 hover:bg-red-950/50 hover:text-red-400"
+        className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg text-[#9CA6BA] transition-all duration-200 hover:bg-red-950/50 hover:text-red-400"
         title="Hapus baris tim"
       >
         <X className="h-4 w-4" />
@@ -368,40 +335,25 @@ function BossIcon({
   isSelected: boolean;
   onClick: () => void;
 }) {
-  const [imgError, setImgError] = useState(false);
-
   return (
     <button
       type="button"
       onClick={isSelected ? undefined : onClick}
       disabled={isSelected}
-      className={`group relative flex flex-col items-center gap-1.5 rounded-lg p-1 transition-all duration-200 ${isSelected
-        ? "cursor-not-allowed opacity-50 grayscale"
-        : "cursor-pointer hover:scale-105 hover:bg-slate-100"
+      className={`group relative flex flex-col items-center gap-1.5 rounded-xl p-1.5 transition-all duration-150 ${isSelected
+        ? "cursor-not-allowed opacity-45 grayscale"
+        : "cursor-pointer hover:-translate-y-0.5 hover:bg-white/[0.05]"
         }`}
     >
-      <div className={`relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-md border-2 ${isSelected ? "border-emerald-500/50" : "border-cyan-500/30"
-        } bg-gradient-to-b from-cyan-500/10 to-transparent transition-all duration-200 ${!isSelected ? "group-hover:border-cyan-500/70 group-hover:shadow-lg group-hover:shadow-cyan-500/10" : ""
-        }`}>
-        {boss.imageUrl && !imgError ? (
-          <Image
-            src={boss.imageUrl}
-            alt={boss.name}
-            fill
-            sizes="64px"
-            className="object-cover drop-shadow-md"
-            onError={() => setImgError(true)}
-          />
-        ) : (
-          <Skull className="h-7 w-7 text-cyan-400/70" />
-        )}
+      <div className="relative">
+        <BossEmblem name={boss.name} category={boss.category} size="md" />
         {isSelected && (
-          <div className="absolute inset-0 flex items-center justify-center rounded-md bg-emerald-950/60">
-            <Check className="h-5 w-5 text-emerald-400" />
+          <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-[#090B10]/75">
+            <Check className="h-5 w-5 text-[#2DD4BF]" />
           </div>
         )}
       </div>
-      <span className={`max-w-[68px] truncate text-center text-[10px] leading-tight ${isSelected ? "text-emerald-400" : "text-slate-200 group-hover:text-white"
+      <span className={`max-w-[68px] truncate text-center text-[10px] leading-tight ${isSelected ? "text-[#2DD4BF]" : "text-[#9CA6BA] group-hover:text-[#F4F2EC]"
         }`}>
         {boss.name}
       </span>
@@ -420,29 +372,14 @@ function SelectedBossItem({
   boss: Boss;
   onRemove: () => void;
 }) {
-  const [imgError, setImgError] = useState(false);
-
   return (
-    <div className="group relative flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-2 pr-8 transition-all duration-200 hover:border-cyan-800/50">
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md border border-cyan-500/30 bg-cyan-950/30">
-        {boss.imageUrl && !imgError ? (
-          <Image
-            src={boss.imageUrl}
-            alt={boss.name}
-            fill
-            sizes="40px"
-            className="object-cover drop-shadow-md"
-            onError={() => setImgError(true)}
-          />
-        ) : (
-          <Skull className="h-5 w-5 text-cyan-400/80" />
-        )}
-      </div>
-      <span className="text-xs font-medium text-slate-700">{boss.name}</span>
+    <div className="group relative flex items-center gap-3 rounded-xl border border-white/[0.1] bg-[#181E2B] p-2 pr-8 transition-colors hover:border-[#E5B95C]/40">
+      <BossEmblem name={boss.name} category={boss.category} size="sm" />
+      <span className="text-xs font-medium text-[#F4F2EC]">{boss.name}</span>
       <button
         type="button"
         onClick={onRemove}
-        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full text-slate-400 transition-all duration-200 hover:bg-red-950/60 hover:text-red-400"
+        className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full text-[#9CA6BA] transition-colors hover:bg-red-950/60 hover:text-red-300 cursor-pointer"
         title="Hapus boss"
       >
         <X className="h-3 w-3" />
@@ -777,22 +714,17 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
   }, []);
 
   return (
-    <div
-      className="relative min-h-screen w-full bg-cover bg-center bg-no-repeat bg-fixed"
-      style={{ backgroundImage: "url('/image/background/background.webp')" }}
-    >
-      {/* Overlay Background */}
-      <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm pointer-events-none" />
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#090B10]">
+      <AtmosphericBackdrop />
 
       <div className="relative z-10 mx-auto max-w-5xl space-y-6 px-4 pt-24 pb-32 lg:px-8 lg:pt-28 lg:pb-36">
         {/* ─── Page Header ─── */}
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow-md lg:text-3xl">
+          <h1 className="text-2xl font-bold tracking-[-0.025em] text-[#F4F2EC] lg:text-3xl">
             Team Planner
           </h1>
-          <p className="text-sm text-slate-200">
-            Atur komposisi tim untuk setiap mode permainan. Vigor berkurang
-            setiap penempatan.
+          <p className="text-sm text-[#9CA6BA]">
+            Atur komposisi tim untuk setiap mode End-Game. Vigor berkurang setiap penempatan.
           </p>
         </div>
 
@@ -803,9 +735,9 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
               key={mode}
               type="button"
               onClick={() => switchMode(mode)}
-              className={`flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-200 ${activeMode === mode
-                ? "bg-blue-600 text-white shadow-lg shadow-blue-600/30 font-bold"
-                : "bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/50"
+              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 border cursor-pointer ${activeMode === mode
+                ? "bg-[#E5B95C] text-[#090B10] border-[#E5B95C] font-bold"
+                : "bg-[#11151E] hover:bg-[#181E2B] text-[#9CA6BA] hover:text-[#F4F2EC] border-white/[0.08]"
                 }`}
             >
               {MODE_ICONS[mode]}
@@ -816,17 +748,17 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
 
         {/* ─── TACTICAL HOLOGRAM (Hologram only, above Character Roster) ─── */}
         {activeMode === "Hologram" && (
-          <section className="rounded-2xl border border-slate-700/60 bg-slate-900/85 shadow-2xl shadow-black/50 text-white p-5 backdrop-blur-sm">
+          <section className="rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-5">
             <div className="mb-4 flex items-end justify-between">
               <div>
-                <h2 className="text-white font-bold uppercase tracking-wide">
+                <h2 className="text-sm font-bold text-[#F4F2EC]">
                   Tactical Hologram
                 </h2>
-                <p className="mt-1 text-[11px] text-slate-400">
+                <p className="mt-1 text-xs text-[#9CA6BA]">
                   Klik boss untuk menambahkan ke daftar target
                 </p>
               </div>
-              <span className="rounded-md bg-cyan-950/40 px-2.5 py-1 text-[10px] font-semibold text-cyan-400">
+              <span className="rounded-md border border-[#E5B95C]/30 bg-[#E5B95C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#E5B95C] tabular-nums">
                 {selectedBosses.length} Target
               </span>
             </div>
@@ -836,10 +768,10 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
                 const bossesInCategory = mockBosses.filter((b) => b.category === category);
                 return (
                   <div key={category}>
-                    <h3 className="mb-3 border-b border-slate-700/60 pb-2 text-[11px] font-bold uppercase tracking-wider text-white">
+                    <h3 className="mb-3 border-b border-white/[0.08] pb-2 text-xs font-semibold text-[#9CA6BA]">
                       {category}
                     </h3>
-                    <div className="grid grid-cols-6 gap-2 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12">
+                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
                       {bossesInCategory.map((boss) => (
                         <BossIcon
                           key={boss.id}
@@ -857,16 +789,16 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
         )}
 
         {/* ─── CHARACTER ROSTER ─── */}
-        <section className="rounded-2xl border border-slate-700/60 bg-slate-900/85 shadow-2xl shadow-black/50 text-white p-5 backdrop-blur-sm">
+        <section className="rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-5">
           <div className="mb-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-slate-100">
+              <h2 className="text-sm font-bold text-[#F4F2EC]">
                 Character Roster
               </h2>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-1 text-xs text-[#9CA6BA]">
                 {activeTeamIndex !== null
                   ? <>
-                    Menambahkan ke <span className="font-semibold text-emerald-400">Tim {activeTeamIndex + 1}</span> — klik karakter untuk memilih
+                    Menambahkan ke <span className="font-semibold text-[#2DD4BF]">Tim {activeTeamIndex + 1}</span> — klik karakter untuk memilih
                   </>
                   : "Pilih tim di bawah terlebih dahulu"
                 }
@@ -874,13 +806,13 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
             </div>
             <div className="flex items-center gap-2">
               {activeTeamIndex === null && (
-                <span className="flex items-center gap-1 rounded-md bg-amber-950/40 px-2.5 py-1 text-[10px] font-semibold text-amber-400">
+                <span className="flex items-center gap-1 rounded-md border border-[#E5B95C]/30 bg-[#E5B95C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#E5B95C]">
                   <MousePointerClick className="h-3 w-3" />
                   Pilih tim dulu
                 </span>
               )}
               {(activeMode === "ToA" || activeMode === "Matrix") && (
-                <span className="rounded-md bg-amber-500/20 px-2.5 py-1 text-[10px] font-semibold text-amber-400">
+                <span className="rounded-md border border-white/[0.1] bg-[#090B10] px-2.5 py-1 text-[11px] font-semibold text-[#F4F2EC] tabular-nums">
                   Max Vigor: {vigorConfig.max}
                 </span>
               )}
@@ -889,40 +821,23 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
 
           {/* Elements Filter Tabs */}
           <div className="mb-6 flex flex-wrap gap-2">
-            {[
-              { name: 'All', icon: null },
-              { name: 'Electro', icon: '/icons/sonata/Electro.webp' },
-              { name: 'Havoc', icon: '/icons/sonata/Havoc.webp' },
-              { name: 'Spectro', icon: '/icons/sonata/Spectro.webp' },
-              { name: 'Fusion', icon: '/icons/sonata/Fusion.webp' },
-              { name: 'Aero', icon: '/icons/sonata/Aero.webp' },
-              { name: 'Glacio', icon: '/icons/sonata/Glacio.webp' }
-            ].map((filter) => (
+            {["All", "Electro", "Havoc", "Spectro", "Fusion", "Aero", "Glacio"].map((el) => (
               <button
-                key={filter.name}
+                key={el}
                 type="button"
-                onClick={() => setActiveFilter(filter.name)}
-                className={`flex items-center justify-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-all duration-200 border ${activeFilter === filter.name
-                  ? "bg-blue-600 text-white border-blue-500 shadow-lg shadow-blue-600/30"
-                  : "bg-slate-800/80 hover:bg-slate-700 text-slate-200 border-slate-700/50"
+                onClick={() => setActiveFilter(el)}
+                className={`flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 border cursor-pointer ${activeFilter === el
+                  ? "bg-[#E5B95C] text-[#090B10] border-[#E5B95C]"
+                  : "bg-[#090B10] hover:bg-[#181E2B] text-[#9CA6BA] hover:text-[#F4F2EC] border-white/[0.08]"
                   }`}
               >
-                {filter.icon && (
-                  <Image
-                    src={filter.icon}
-                    alt={`${filter.name} icon`}
-                    width={32}
-                    height={32}
-                    className="-ml-1.5 w-8 h-8 object-contain opacity-90"
-                    unoptimized
-                  />
-                )}
-                <span>{filter.name}</span>
+                {el !== "All" && <ElementEmblem element={el} className="h-3.5 w-3.5" />}
+                <span>{el === "All" ? "Semua" : el}</span>
               </button>
             ))}
           </div>
 
-          <div className={`grid grid-cols-6 gap-2 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-12 ${activeTeamIndex === null ? "pointer-events-none opacity-40" : ""
+          <div className={`grid grid-cols-4 gap-2 sm:grid-cols-7 md:grid-cols-10 lg:grid-cols-12 ${activeTeamIndex === null ? "pointer-events-none opacity-40" : ""
             }`}>
             {characters
               .filter(char => activeFilter === "All" || char.sonata === activeFilter)
@@ -948,24 +863,24 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
 
         {/* ─── TARGET BOSS HOLOGRAM (Hologram only) ─── */}
         {activeMode === "Hologram" && selectedBosses.length > 0 && (
-          <section className="rounded-2xl border border-cyan-900/40 bg-cyan-950/10 p-5 backdrop-blur-sm">
+          <section className="rounded-2xl border border-[#E5B95C]/25 bg-[#11151E]/95 p-5">
             <div className="mb-4 flex items-end justify-between">
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">
+                <h2 className="text-sm font-bold text-[#F4F2EC]">
                   Target Boss Hologram
                 </h2>
-                <p className="mt-1 text-[11px] text-slate-400">
+                <p className="mt-1 text-xs text-[#9CA6BA]">
                   Daftar boss yang akan ditantang
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-md bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-500">
+                <span className="rounded-md border border-white/10 bg-[#090B10] px-2.5 py-1 text-[11px] font-semibold text-[#E5B95C]">
                   {selectedBosses.length} Boss
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedBosses([])}
-                  className="flex items-center gap-1 rounded-md bg-red-950/40 px-2.5 py-1 text-[10px] font-semibold text-red-400 transition-all duration-200 hover:bg-red-950/70 hover:text-red-300"
+                  className="flex items-center gap-1 rounded-md bg-red-950/40 px-2.5 py-1 text-[11px] font-semibold text-red-400 transition-all duration-200 hover:bg-red-950/70 hover:text-red-300"
                 >
                   <X className="h-3 w-3" />
                   Hapus Semua
@@ -986,17 +901,17 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
         )}
 
         {/* ─── TEAMS & SCORES ─── */}
-        <section className="rounded-2xl border border-slate-700/60 bg-slate-900/85 shadow-2xl shadow-black/50 text-white p-5 backdrop-blur-sm">
+        <section className="rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-4 sm:p-5">
           <div className="mb-4 flex items-end justify-between">
             <div>
-              <h2 className="text-white font-bold tracking-wide uppercase">
+              <h2 className="text-sm font-bold text-[#F4F2EC]">
                 Teams &amp; Scores
               </h2>
-              <p className="mt-1 text-[11px] text-slate-400">
+              <p className="mt-1 text-xs text-[#9CA6BA]">
                 Klik karakter di slot untuk menghapusnya
               </p>
             </div>
-            <span className="rounded-md bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-500">
+            <span className="rounded-md border border-white/10 bg-[#090B10] px-2.5 py-1 text-[11px] font-semibold text-[#9CA6BA]">
               {teams.length} Tim
             </span>
           </div>
@@ -1020,10 +935,10 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
             <button
               type="button"
               onClick={addRow}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 py-3 text-sm font-semibold text-slate-600 transition-all duration-200 hover:border-emerald-700 hover:bg-emerald-950/20 hover:text-emerald-400"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-white/20 py-3 text-sm font-semibold text-[#9CA6BA] transition-all duration-200 hover:border-[#2DD4BF]/50 hover:bg-[#2DD4BF]/10 hover:text-[#2DD4BF]"
             >
               <Plus className="h-4 w-4" />
-              + ADD TEAM
+              Tambah Tim
             </button>
           )}
         </section>
@@ -1058,36 +973,32 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
         {/* ─── STICKY FOOTER NAVIGASI PESANAN ─── */}
       </div>
 
-      <div className="fixed bottom-0 left-0 w-full z-50 bg-blue-700 py-3 shadow-[0_-4px_10px_rgba(0,0,0,0.4)]">
-        {/* Container Tengah: Membatasi lebar konten agar tidak mentok kiri-kanan */}
-        <div className="w-full max-w-5xl mx-auto flex items-center justify-between px-6">
-
-          {/* Bagian Kiri: Info Pesanan & Harga */}
-          <div className="flex flex-col">
-            <span className="text-slate-200 text-sm font-medium">
-              Paket: <span className="font-semibold text-white">{activeMode} {activeMode === "Hologram" && selectedBosses.length > 0 ? `(${selectedBosses.length} Boss)` : ""}</span>
+      <div className="fixed bottom-0 left-0 w-full z-50 border-t border-white/[0.1] bg-[#0D1119]/95 backdrop-blur-md py-2.5 sm:py-3.5">
+        <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6">
+          <div className="flex flex-col min-w-0">
+            <span className="text-[#9CA6BA] text-[11px] sm:text-xs font-medium truncate">
+              <span className="hidden sm:inline">Paket: </span>
+              <span className="font-semibold text-[#F4F2EC]">{activeMode} {activeMode === "Hologram" && selectedBosses.length > 0 ? `(${selectedBosses.length})` : ""}</span>
             </span>
-            <div className="flex items-center gap-2 mt-1">
-              <span className="text-slate-200 text-sm">Total:</span>
-              {/* Pastikan nominal harga berwarna putih terang dan tebal */}
-              <span className="text-white text-xl font-extrabold tracking-wide tabular-nums">
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <span className="hidden sm:inline text-[#9CA6BA] text-xs">Total:</span>
+              <span className="text-[#E5B95C] text-base sm:text-xl font-bold font-mono tracking-tight tabular-nums whitespace-nowrap">
                 {formatRupiah(finalPayablePrice)}
               </span>
             </div>
           </div>
 
-          {/* Bagian Kanan: Tombol Action */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative rounded-md border border-blue-400/50 bg-blue-900/70 hover:bg-blue-800 text-white font-semibold px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1.5"
+              className="relative rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#E5B95C]/40 text-[#F4F2EC] font-semibold px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Buka Keranjang Layanan"
             >
-              <ShoppingCart className="h-4 w-4" />
+              <ShoppingCart className="h-4 w-4 text-[#E5B95C]" />
               <span className="hidden md:inline">Keranjang</span>
               {itemCount > 0 && (
-                <span className="rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 leading-none">
+                <span className="rounded-full bg-[#E5B95C] text-[#090B10] text-[10px] font-extrabold px-1.5 py-0.5 leading-none tabular-nums">
                   {itemCount}
                 </span>
               )}
@@ -1096,7 +1007,8 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
             <button
               type="button"
               onClick={handleAddEndgameToCart}
-              className="rounded-md border border-white/25 bg-white/10 hover:bg-white/20 text-white font-semibold px-3 sm:px-4 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1"
+              aria-label="Tambah ke Keranjang"
+              className="rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] text-[#F4F2EC] font-semibold px-2.5 sm:px-4 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span className="hidden sm:inline">Keranjang</span>
@@ -1105,10 +1017,11 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
             <button
               type="button"
               onClick={handleCheckout}
-              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 sm:px-7 py-2.5 rounded-md transition-colors flex items-center gap-2 text-xs sm:text-base"
+              className="bg-[#E5B95C] hover:bg-[#EFC974] active:scale-[0.98] text-[#090B10] font-bold px-3 sm:px-6 py-2.5 rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer"
             >
               {authStatus !== "authenticated" && <LogIn className="h-4 w-4 shrink-0" />}
-              <span>{authStatus !== "authenticated" ? "Masuk & Order!" : "Order Sekarang!"}</span>
+              <span className="hidden sm:inline">{authStatus !== "authenticated" ? "Masuk & Order!" : "Order Sekarang!"}</span>
+              <span className="sm:hidden">{authStatus !== "authenticated" ? "Masuk" : "Order"}</span>
             </button>
           </div>
         </div>

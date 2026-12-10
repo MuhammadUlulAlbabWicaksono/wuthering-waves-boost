@@ -1,10 +1,10 @@
 export default function DashboardLoading() {
   return (
-    <div className="min-h-screen w-full bg-slate-950">
+    <div className="min-h-screen w-full bg-[#090B10]">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 p-4 pt-24 lg:grid-cols-12 lg:p-8 lg:pt-28 animate-pulse">
         {/* Sidebar Skeleton (lg:col-span-3) */}
         <aside className="lg:col-span-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-6 space-y-6">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#11151E] p-6 space-y-6">
             <div className="flex flex-col items-center gap-3">
               <div className="h-20 w-20 rounded-full bg-slate-800" />
               <div className="h-5 w-36 rounded bg-slate-800" />

@@ -411,13 +411,13 @@ export default async function InvoicePage({
   const hasQuestItems = order.items.length > 0;
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 pt-24 pb-12 lg:px-8 lg:pt-28">
+    <div className="min-h-screen bg-[#090B10] px-4 pt-24 pb-16 lg:px-8 lg:pt-28">
       <div className="mx-auto max-w-3xl space-y-6">
         {/* Navigation Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/dashboard"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-slate-900 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm text-[#9CA6BA] hover:text-[#F4F2EC] transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
             Kembali ke Katalog
@@ -425,10 +425,10 @@ export default async function InvoicePage({
 
           <Link
             href={`/lacak-pesanan?id=${order.id}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#11151E] px-3.5 py-2 text-xs font-semibold text-[#F4F2EC] hover:border-[#E5B95C]/40 transition-colors"
           >
             Lacak Status Real-Time
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#E5B95C]" />
           </Link>
         </div>
 
@@ -474,7 +474,7 @@ export default async function InvoicePage({
                   href={order.paymentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold py-3.5 rounded-xl shadow-md shadow-amber-400/20 transition-all duration-200 text-sm"
+                  className="w-full flex items-center justify-center gap-2 bg-[#E5B95C] hover:bg-[#EFC974] text-[#090B10] font-bold py-3.5 rounded-xl transition-colors text-sm"
                 >
                   <CreditCard className="h-5 w-5" />
                   Bayar Tagihan Sekarang

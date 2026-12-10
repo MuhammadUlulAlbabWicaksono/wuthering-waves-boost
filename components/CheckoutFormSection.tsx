@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, ChevronDown, CreditCard, Tag, User } from "lucide-react";
+import { CheckCircle2, CreditCard, Tag, User } from "lucide-react";
 import { PAYMENT_METHODS, SERVERS, type PaymentMethod } from "@/lib/pricing";
 import { formatRupiah } from "@/lib/format";
 
@@ -54,14 +54,10 @@ export default function CheckoutFormSection({
   onPaymentMethodChange,
 }: CheckoutFormSectionProps) {
   const cardClass =
-    idPrefix === "dash"
-      ? "rounded-xl border border-slate-700/60 bg-slate-900/85 shadow-2xl shadow-black/50 text-white backdrop-blur-md p-6"
-      : "rounded-2xl border border-slate-700/60 bg-slate-900/85 shadow-2xl shadow-black/50 text-white p-6";
+    "rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-6";
 
   const headingClass =
-    idPrefix === "dash"
-      ? "text-xs font-bold uppercase tracking-[0.2em] text-slate-100 flex items-center gap-2"
-      : "text-white font-bold tracking-wide flex items-center gap-2 uppercase";
+    "text-sm font-bold tracking-tight text-[#F4F2EC] flex items-center gap-2";
 
   return (
     <>
@@ -79,17 +75,14 @@ export default function CheckoutFormSection({
             <label htmlFor={`${idPrefix}-login-method`} className="block text-xs font-semibold text-slate-100 mb-1.5">
               Metode Login
             </label>
-            <div className="relative">
-              <select
-                id={`${idPrefix}-login-method`}
-                value={loginMethod}
-                onChange={(e) => onLoginMethodChange(e.target.value)}
-                className="w-full appearance-none rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 pr-8 text-sm text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-              >
-                <option value="Kuro Games">Kuro Games</option>
-              </select>
-              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
-            </div>
+            <select
+              id={`${idPrefix}-login-method`}
+              value={loginMethod}
+              onChange={(e) => onLoginMethodChange(e.target.value)}
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
+            >
+              <option value="Kuro Games">Kuro Games</option>
+            </select>
           </div>
           <div>
             <label htmlFor={`${idPrefix}-game-email`} className="block text-xs font-semibold text-slate-100 mb-1.5">
@@ -108,22 +101,19 @@ export default function CheckoutFormSection({
             <label htmlFor={`${idPrefix}-server`} className="block text-xs font-semibold text-slate-100 mb-1.5">
               Server <span className="text-red-400">*</span>
             </label>
-            <div className="relative">
-              <select
-                id={`${idPrefix}-server`}
-                value={server}
-                onChange={(e) => onServerChange(e.target.value)}
-                className="w-full appearance-none rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 pr-8 text-sm text-slate-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
-              >
-                <option value="">Pilih Server...</option>
-                {SERVERS.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
-            </div>
+            <select
+              id={`${idPrefix}-server`}
+              value={server}
+              onChange={(e) => onServerChange(e.target.value)}
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
+            >
+              <option value="">Pilih Server...</option>
+              {SERVERS.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
@@ -189,7 +179,7 @@ export default function CheckoutFormSection({
               type="button"
               disabled={promoLoading || promoDisabled}
               onClick={onApplyPromo}
-              className="rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-bold px-6 py-2.5 text-sm transition-colors shrink-0"
+              className="rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] disabled:opacity-45 text-[#090B10] font-bold px-6 py-2.5 text-sm transition-colors shrink-0 cursor-pointer"
             >
               {promoLoading ? "Memeriksa..." : "Terapkan"}
             </button>
@@ -219,13 +209,13 @@ export default function CheckoutFormSection({
               key={method}
               type="button"
               onClick={() => onPaymentMethodChange(method)}
-              className={`flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-sm font-semibold transition-all duration-200 ${
+              className={`flex flex-col items-center gap-2 rounded-xl border p-4 text-sm font-semibold transition-all duration-150 cursor-pointer ${
                 paymentMethod === method
-                  ? "border-blue-500 bg-blue-600/20 text-blue-400 shadow-sm"
-                  : "border-slate-700/50 bg-slate-800/80 text-slate-300 hover:border-slate-600 hover:bg-slate-700"
+                  ? "border-[#E5B95C] bg-[#E5B95C]/12 text-[#E5B95C]"
+                  : "border-white/[0.08] bg-[#090B10] text-[#9CA6BA] hover:border-white/[0.2] hover:text-[#F4F2EC]"
               }`}
             >
-              <CreditCard className={`h-6 w-6 ${paymentMethod === method ? "text-blue-500" : "text-slate-400"}`} />
+              <CreditCard className={`h-5 w-5 ${paymentMethod === method ? "text-[#E5B95C]" : "text-[#667085]"}`} />
               {method}
             </button>
           ))}

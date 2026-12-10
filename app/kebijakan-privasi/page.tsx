@@ -24,30 +24,29 @@ const SECTIONS = [
     body: "Website Apiao Boost menggunakan penyimpanan lokal pada peramban (localStorage) untuk mengingat pilihan layanan sementara sebelum Anda menyelesaikan checkout agar tidak hilang saat halaman dimuat ulang. Kami tidak menjual, menyewakan, atau membagikan data kontak pelanggan kepada pihak ketiga mana pun untuk tujuan pemasaran.",
   },
   {
-    title: "5. Hak Pelanggan",
-    body: "Anda berhak meminta pembaruan informasi kontak pada pesanan yang sedang aktif atau meminta penghapusan data kontak pribadi setelah seluruh pesanan selesai dikerjakan dengan menghubungi tim operasional resmi Apiao Boost.",
+    title: "5. Hak Pelanggan & Pernyataan Non-Afiliasi",
+    body: "Anda berhak meminta pembaruan informasi kontak pada pesanan yang sedang aktif atau meminta penghapusan data kontak pribadi setelah seluruh pesanan selesai dikerjakan dengan menghubungi tim operasional resmi Apiao Boost. Apiao Boost beroperasi secara independen dan tidak berafiliasi dengan Kuro Games.",
   },
 ];
 
 export default function KebijakanPrivasiPage() {
   return (
-    <div className="max-w-3xl mx-auto py-28 px-4 sm:px-6 text-white">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-3">Legal · Apiao Boost</p>
-      <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Kebijakan Privasi</h1>
-      <p className="text-sm text-slate-400 mb-12">Komitmen perlindungan data pelanggan Apiao Boost</p>
+    <div className="max-w-3xl mx-auto py-28 px-4 sm:px-6 text-[#F4F2EC]">
+      <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em] mb-4">Kebijakan Privasi</h1>
+      <p className="text-sm text-[#9CA6BA] mb-12">Komitmen perlindungan data pelanggan Apiao Boost</p>
 
       <div className="space-y-10">
         {SECTIONS.map((s) => (
           <section key={s.title}>
-            <h2 className="text-xl font-semibold text-slate-100 mb-3">{s.title}</h2>
-            <p className="text-slate-300 leading-relaxed">{s.body}</p>
+            <h2 className="text-xl font-semibold text-[#F4F2EC] mb-3">{s.title}</h2>
+            <p className="text-[#9CA6BA] leading-relaxed">{s.body}</p>
           </section>
         ))}
       </div>
 
-      <div className="mt-16 border-t border-white/10 pt-8 text-sm text-slate-400">
+      <div className="mt-16 border-t border-white/10 pt-8 text-sm text-[#9CA6BA]">
         Lihat juga{" "}
-        <Link href="/syarat-ketentuan" className="text-cyan-400 hover:text-cyan-300 transition-colors">
+        <Link href="/syarat-ketentuan" className="text-[#E5B95C] hover:text-[#EFC974] underline underline-offset-4 transition-colors">
           Syarat &amp; Ketentuan
         </Link>
         .

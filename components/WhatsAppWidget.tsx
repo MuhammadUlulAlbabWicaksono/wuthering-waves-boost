@@ -38,7 +38,6 @@ export default function WhatsAppWidget() {
     };
   }, [isAdminRoute]);
 
-  // Jangan mengganggu antarmuka operasional admin
   if (isAdminRoute) return null;
 
   const waDigits = normalizeAdminWa(
@@ -50,8 +49,7 @@ export default function WhatsAppWidget() {
   const href = waDigits ? `https://wa.me/${waDigits}?text=${message}` : "/lacak-pesanan";
   const isExternal = Boolean(waDigits);
 
-  // Offset vertikal: di /dashboard dan /dashboard/planner wajib berada di atas sticky checkout footer (bottom-0)
-  const positionClass = isDashboardRoute ? "bottom-24 right-4" : "bottom-5 right-4";
+  const positionClass = isDashboardRoute ? "bottom-20 sm:bottom-24 right-3 sm:right-4" : "bottom-5 right-4";
 
   const queueLabel =
     queueCount === null
@@ -61,22 +59,22 @@ export default function WhatsAppWidget() {
         : `Antrean: ${queueCount} aktif`;
 
   return (
-    <div className={`fixed ${positionClass} z-40 flex flex-col items-end gap-1.5`}>
+    <div className={`fixed ${positionClass} z-40 flex flex-col items-end`}>
       <a
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
         aria-label="Hubungi CS Apiao Boost melalui WhatsApp"
-        className="group flex items-center gap-2.5 rounded-full border border-emerald-400/40 bg-emerald-600/95 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-950/60 backdrop-blur-md px-4 py-2.5 transition-all duration-200 hover:scale-[1.03]"
+        className="group flex items-center justify-center sm:justify-start gap-2.5 rounded-full border border-[#2DD4BF]/35 bg-[#11151E]/95 hover:border-[#2DD4BF]/70 hover:bg-[#181E2B] text-[#F4F2EC] shadow-xl shadow-black/50 backdrop-blur-md h-11 w-11 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5 transition-all duration-200 hover:-translate-y-0.5"
       >
-        <span className="relative flex h-2.5 w-2.5 shrink-0">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
+        <span className="relative hidden sm:flex h-2.5 w-2.5 shrink-0">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2DD4BF] opacity-60" />
+          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2DD4BF]" />
         </span>
-        <MessageCircle className="h-5 w-5 shrink-0" />
-        <span className="flex flex-col text-left leading-tight">
-          <span className="text-xs font-bold tracking-wide">Tanya CS WA</span>
-          <span className="text-[10px] text-emerald-100 font-medium">{queueLabel}</span>
+        <MessageCircle className="h-5 w-5 sm:h-4 sm:w-4 text-[#2DD4BF] shrink-0" />
+        <span className="hidden sm:flex flex-col text-left leading-tight">
+          <span className="text-xs font-bold tracking-wide text-[#F4F2EC]">Tanya CS WA</span>
+          <span className="text-[10px] text-[#9CA6BA] font-medium tabular-nums">{queueLabel}</span>
         </span>
       </a>
     </div>

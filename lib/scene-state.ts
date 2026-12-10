@@ -1,5 +1,5 @@
 export const sceneState = {
-  morph: 0, // 0 = kacau, 1 = kisi, 2 = bola (diisi oleh scroll)
-  px: 0,    // posisi pointer -1..1
+  scroll: 0, // 0..1 progres scroll halaman
+  px: 0,     // posisi pointer -1..1
   py: 0,
 };

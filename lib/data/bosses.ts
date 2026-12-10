@@ -41,7 +41,3 @@ export const HOLOGRAM_BOSSES: HologramBoss[] = [
   { id: "denia", name: "Denia", category: "Tactical Hologram \"Sparring\"" },
   { id: "myriad-snare-rustfire-chasiss", name: "Myriad Snare (Rustfire Chassis)", category: "Tactical Hologram \"Sparring\"" },
 ];
-
-export function bossImage(id: string) {
-  return `/image/boss/${id}.webp`;
-}

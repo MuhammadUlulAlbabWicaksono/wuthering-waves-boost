@@ -1,5 +1,7 @@
 import prisma from "@/lib/prisma";
 import { extractServiceItemsFromOrder } from "@/lib/order-summary";
+import { getServicePriceOverrides } from "@/lib/pricing-server";
+import type { PriceOverrideMap } from "@/lib/pricing";
 import LandingClient, {
   type PublicStatsDTO,
   type PublicTestimonialDTO,
@@ -14,9 +16,10 @@ export default async function HomePage() {
     ratingCount: 0,
   };
   let testimonials: PublicTestimonialDTO[] = [];
+  let priceOverrides: PriceOverrideMap = {};
 
   try {
-    const [completedCount, ratingAgg, recentCompleted] = await Promise.all([
+    const [completedCount, ratingAgg, recentCompleted, overrides] = await Promise.all([
       prisma.order.count({ where: { status: "COMPLETED" } }),
       prisma.order.aggregate({
         where: { status: "COMPLETED", rating: { not: null } },
@@ -47,7 +50,10 @@ export default async function HomePage() {
           },
         },
       }),
+      getServicePriceOverrides(),
     ]);
+
+    priceOverrides = overrides;
 
     stats = {
       totalCompletedOrders: completedCount,
@@ -79,5 +85,11 @@ export default async function HomePage() {
     console.warn("[HomePage] Gagal memuat statistik/testimoni publik:", err);
   }
 
-  return <LandingClient stats={stats} testimonials={testimonials} />;
+  return (
+    <LandingClient
+      stats={stats}
+      testimonials={testimonials}
+      priceOverrides={priceOverrides}
+    />
+  );
 }

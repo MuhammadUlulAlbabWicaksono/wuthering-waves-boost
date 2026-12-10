@@ -100,13 +100,3 @@ export const CHARACTERS_BY_ELEMENT: Record<Sonata, Omit<Character, "element">[]>
 export const CHARACTERS: Character[] = ELEMENTS.flatMap((element) =>
   CHARACTERS_BY_ELEMENT[element].map((c) => ({ ...c, element })),
 );
-
-/** Path potret karakter di /public/image/character. */
-export function characterImage(name: string) {
-  return `/image/character/${name.toLowerCase().replace(/ /g, "-").replace(/[()]/g, "")}.webp`;
-}
-
-/** Path ikon Sonata di /public/icons/sonata (nama file diawali huruf kapital). */
-export function elementIcon(element: Sonata) {
-  return `/icons/sonata/${element}.webp`;
-}

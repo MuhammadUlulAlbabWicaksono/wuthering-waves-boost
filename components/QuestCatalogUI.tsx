@@ -15,7 +15,7 @@ import { useStickyState } from "@/hooks/useStickyState";
 import { SUB_REGION_CONFIG, formatRegionName } from "@/lib/data/sub-regions";
 import { calculateQuestOrderTotals, type PricedQuestInput } from "@/lib/pricing";
 import { formatRupiah } from "@/lib/format";
-import Image from "next/image";
+import { AstriteGlyph } from "@/components/brand/OriginalVisuals";
 
 // ─── Types ───
 export interface DbQuestRecord {
@@ -581,9 +581,9 @@ export default function QuestCatalogUI({
                       </div>
                       <div className="flex items-center gap-2 shrink-0 ml-2">
                         {quest.astriteReward > 0 && (
-                          <div className="flex items-center gap-1 bg-white/10 px-2 py-0.5 rounded border border-white/5">
-                            <Image src="/icons/ui icon/astrite.webp" alt="Astrite" width={20} height={20} className="object-contain" unoptimized />
-                            <span className="text-xs font-semibold text-slate-200">{quest.astriteReward}</span>
+                          <div className="flex items-center gap-1 bg-white/[0.06] px-2 py-0.5 rounded border border-white/[0.08]">
+                            <AstriteGlyph className="h-3.5 w-3.5" />
+                            <span className="text-xs font-semibold text-[#F4F2EC] tabular-nums">{quest.astriteReward}</span>
                           </div>
                         )}
                         <span
@@ -669,9 +669,9 @@ export default function QuestCatalogUI({
                         <div className="flex items-center gap-3 shrink-0">
                           <div className="flex items-center gap-2">
                             {series.totalAstrite > 0 && (
-                              <div className="flex items-center gap-1 bg-white/10 px-2 py-0.5 rounded border border-white/5">
-                                <Image src="/icons/ui icon/astrite.webp" alt="Astrite" width={14} height={14} className="object-contain" unoptimized />
-                                <span className="text-xs font-semibold text-slate-200">{series.totalAstrite}</span>
+                              <div className="flex items-center gap-1 bg-white/[0.06] px-2 py-0.5 rounded border border-white/[0.08]">
+                                <AstriteGlyph className="h-3.5 w-3.5" />
+                                <span className="text-xs font-semibold text-[#F4F2EC] tabular-nums">{series.totalAstrite}</span>
                               </div>
                             )}
                             <span
@@ -724,9 +724,9 @@ export default function QuestCatalogUI({
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0 ml-2">
                                   {quest.astriteReward > 0 && (
-                                    <div className="flex items-center gap-1 bg-white/10 px-1.5 py-0.5 rounded border border-white/5">
-                                      <Image src="/icons/ui icon/astrite.webp" alt="Astrite" width={12} height={12} className="object-contain" unoptimized />
-                                      <span className="text-[11px] font-semibold text-slate-300">{quest.astriteReward}</span>
+                                    <div className="flex items-center gap-1 bg-white/[0.06] px-1.5 py-0.5 rounded border border-white/[0.08]">
+                                      <AstriteGlyph className="h-3 w-3" />
+                                      <span className="text-[11px] font-semibold text-[#9CA6BA] tabular-nums">{quest.astriteReward}</span>
                                     </div>
                                   )}
                                   <span
