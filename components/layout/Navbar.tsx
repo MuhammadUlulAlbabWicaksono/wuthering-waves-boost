@@ -19,6 +19,7 @@ import {
   LogOut,
   ShieldCheck,
   ShoppingBag,
+  Swords,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -92,6 +93,25 @@ export default function Navbar() {
 
         {/* Kanan: Tombol Aksi */}
         <div className="flex items-center gap-3 md:gap-5">
+          {status === "authenticated" && session?.user?.role === "ADMIN" && (
+            <Link
+              href="/admin/orders"
+              className="hidden md:flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors"
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0" />
+              <span>Admin</span>
+            </Link>
+          )}
+          {status === "authenticated" &&
+            (session?.user?.role === "BOOSTER" || (session?.user?.role === "ADMIN" && session?.user?.boosterId)) && (
+              <Link
+                href="/booster"
+                className="hidden md:flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-emerald-300 hover:text-emerald-200 transition-colors"
+              >
+                <Swords className="h-4 w-4 shrink-0" />
+                <span>Portal Booster</span>
+              </Link>
+            )}
           {status === "authenticated" && session?.user && (
             <Link
               href="/pesanan-saya"
@@ -219,14 +239,36 @@ export default function Navbar() {
             <span>Maintenance Akun</span>
           </Link>
           {status === "authenticated" && session?.user && (
-            <Link
-              href="/pesanan-saya"
-              className="mt-2 flex items-center gap-3 p-3 rounded-md border border-cyan-500/20 bg-cyan-950/30 hover:bg-cyan-900/40 text-cyan-200 hover:text-white transition-colors"
-              onClick={() => setIsSidebarOpen(false)}
-            >
-              <ShoppingBag className="h-5 w-5" />
-              <span>Pesanan Saya</span>
-            </Link>
+            <>
+              <Link
+                href="/pesanan-saya"
+                className="mt-2 flex items-center gap-3 p-3 rounded-md border border-cyan-500/20 bg-cyan-950/30 hover:bg-cyan-900/40 text-cyan-200 hover:text-white transition-colors"
+                onClick={() => setIsSidebarOpen(false)}
+              >
+                <ShoppingBag className="h-5 w-5" />
+                <span>Pesanan Saya</span>
+              </Link>
+              {(session.user.role === "BOOSTER" || (session.user.role === "ADMIN" && session.user.boosterId)) && (
+                <Link
+                  href="/booster"
+                  className="flex items-center gap-3 p-3 rounded-md border border-emerald-500/20 bg-emerald-950/30 hover:bg-emerald-900/40 text-emerald-200 hover:text-white transition-colors"
+                  onClick={() => setIsSidebarOpen(false)}
+                >
+                  <Swords className="h-5 w-5" />
+                  <span>Portal Booster</span>
+                </Link>
+              )}
+              {session.user.role === "ADMIN" && (
+                <Link
+                  href="/admin/orders"
+                  className="flex items-center gap-3 p-3 rounded-md border border-amber-500/20 bg-amber-950/30 hover:bg-amber-900/40 text-amber-200 hover:text-white transition-colors"
+                  onClick={() => setIsSidebarOpen(false)}
+                >
+                  <ShieldCheck className="h-5 w-5" />
+                  <span>Panel Admin</span>
+                </Link>
+              )}
+            </>
           )}
         </div>
       </aside>
@@ -269,7 +311,7 @@ export default function Navbar() {
                   Masuk ke <span className="text-yellow-400">Apiao Boost</span>
                 </h2>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Gunakan akun Google Anda untuk masuk dengan cepat dan aman. Anda juga tetap dapat memesan layanan joki langsung tanpa wajib membuat akun.
+                  Gunakan akun Google Anda untuk memesan layanan joki, memantau riwayat pesanan, dan menjaga privasi invoice Anda di Apiao Boost.
                 </p>
               </div>
 

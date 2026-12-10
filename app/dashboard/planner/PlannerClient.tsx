@@ -4,7 +4,8 @@ import { useState, useCallback, useMemo, useEffect, useRef, Suspense } from "rea
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, X, User, Check, MousePointerClick, Skull, ShoppingCart, CreditCard, AlertTriangle, ChevronDown, Tag, CheckCircle2 } from "lucide-react";
+import { useSession } from "next-auth/react";
+import { Plus, X, User, Check, MousePointerClick, Skull, ShoppingCart, CreditCard, AlertTriangle, ChevronDown, Tag, CheckCircle2, LogIn } from "lucide-react";
 import toast from "react-hot-toast";
 import { CHARACTERS_BY_ELEMENT, characterImage, elementIcon, type Sonata } from "@/lib/data/characters";
 import { HOLOGRAM_BOSSES, bossImage } from "@/lib/data/bosses";
@@ -12,6 +13,7 @@ import { ENDGAME_MODES, PAYMENT_METHODS, SERVERS, calculateEndgamePrice, type En
 import { useStickyState } from "@/hooks/useStickyState";
 import { useCart } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
+import CheckoutAuthGateModal from "@/components/CheckoutAuthGateModal";
 import { processCheckout } from "@/app/actions/checkout";
 import { validatePromoCodePreview } from "@/app/actions/promo";
 
@@ -455,6 +457,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
+  const { status: authStatus } = useSession();
   const { addItem, itemCount, setIsOpen: setCartOpen } = useCart();
 
   const tabParam = searchParams.get("tab");
@@ -478,6 +481,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
 
   /* ── Confirmation Modal State ── */
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [isAuthGateOpen, setIsAuthGateOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitLockRef = useRef(false);
 
@@ -585,6 +589,10 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
       toast.error("Atur komposisi tim di Team Planner terlebih dahulu");
       return;
     }
+    if (authStatus !== "authenticated") {
+      setIsAuthGateOpen(true);
+      return;
+    }
     if (!accountEmail.trim() || !loginMethod || !server || !contactWhatsapp.trim()) {
       toast.error("Lengkapi informasi akun dan Nomor WhatsApp terlebih dahulu");
       return;
@@ -623,6 +631,10 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
         setIsConfirmOpen(false);
         router.push(`/invoice/${res.orderId}`);
       } else {
+        if (res.requiresAuth) {
+          setIsConfirmOpen(false);
+          setIsAuthGateOpen(true);
+        }
         toast.error(res.message || "Gagal melakukan checkout.");
       }
     } catch (err) {
@@ -640,8 +652,10 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
     setTeams(makeRows(DEFAULT_ROWS[mode]));
     setActiveTeamIndex(null);
     setSelectedBosses([]);
-    router.replace(`${pathname}?tab=${mode.toLowerCase()}`, { scroll: false });
-  }, [pathname, router]);
+    if (typeof window !== "undefined") {
+      window.history.replaceState(null, "", `${pathname}?tab=${mode.toLowerCase()}`);
+    }
+  }, [pathname]);
 
   /* ── Vigor calculator ── */
   const vigorConfig = VIGOR_CONFIG[activeMode];
@@ -1226,7 +1240,8 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
               onClick={handleCheckout}
               className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 sm:px-7 py-2.5 rounded-md transition-colors flex items-center gap-2 text-xs sm:text-base"
             >
-              Order Sekarang!
+              {authStatus !== "authenticated" && <LogIn className="h-4 w-4 shrink-0" />}
+              <span>{authStatus !== "authenticated" ? "Masuk & Order!" : "Order Sekarang!"}</span>
             </button>
           </div>
         </div>
@@ -1326,6 +1341,8 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
           </div>
         </div>
       )}
+
+      <CheckoutAuthGateModal open={isAuthGateOpen} onClose={() => setIsAuthGateOpen(false)} />
 
       <CartDrawer
         loginMethod={loginMethod}

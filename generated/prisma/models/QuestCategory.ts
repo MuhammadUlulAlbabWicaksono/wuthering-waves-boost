@@ -317,16 +317,8 @@ export type QuestCategoryNullableScalarRelationFilter = {
   isNot?: Prisma.QuestCategoryWhereInput | null
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
-}
-
 export type EnumCategoryTypeFieldUpdateOperationsInput = {
   set?: $Enums.CategoryType
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
 }
 
 export type QuestCategoryCreateNestedOneWithoutQuestsInput = {

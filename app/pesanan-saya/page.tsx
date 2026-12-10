@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getServerSession } from "next-auth";
 import { CreditCard, ExternalLink, PackageCheck, ShoppingBag } from "lucide-react";
 import prisma from "@/lib/prisma";
-import { authOptions } from "@/lib/auth";
+import { getAuthenticatedUser } from "@/lib/auth";
 import { extractServiceItemsFromOrder } from "@/lib/order-summary";
 import { PesananSayaLoginPrompt } from "./PesananSayaLoginPrompt";
 
@@ -51,16 +50,19 @@ function statusPillClass(status: string): string {
 }
 
 export default async function PesananSayaPage() {
-  const session = await getServerSession(authOptions);
-  const userEmail = session?.user?.email?.trim().toLowerCase() ?? null;
+  const authUser = await getAuthenticatedUser();
 
-  if (!userEmail) {
+  if (!authUser) {
     return <PesananSayaLoginPrompt />;
   }
 
-  // Anti-IDOR: query STRICTLY berdasarkan Order.userEmail dari sesi server (JANGAN gunakan gameEmail)
+  const userEmail = authUser.email;
+
+  // Anti-IDOR: query STRICTLY berdasarkan Order.userId atau Order.userEmail dari sesi server (JANGAN gunakan gameEmail)
   const orders = await prisma.order.findMany({
-    where: { userEmail },
+    where: {
+      OR: [{ userId: authUser.id }, { userEmail }],
+    },
     orderBy: { createdAt: "desc" },
     take: 50,
     include: {

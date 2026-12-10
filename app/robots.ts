@@ -22,7 +22,7 @@ export default function robots(): MetadataRoute.Robots {
         '/syarat-ketentuan',
         '/kebijakan-privasi',
       ],
-      disallow: ['/admin/', '/invoice/', '/pesanan-saya', '/api/'],
+      disallow: ['/admin/', '/booster/', '/invoice/', '/pesanan-saya', '/api/'],
     },
     sitemap: `${baseUrl}/sitemap.xml`,
   };

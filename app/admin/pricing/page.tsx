@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import prisma from "@/lib/prisma";
-import { authOptions, isAdminEmail } from "@/lib/auth";
+import { getAdminPageGuard } from "@/lib/auth";
 import { getServicePriceRowsForAdmin } from "@/lib/pricing-server";
 import { AdminUnauthorizedView } from "@/app/admin/orders/AdminOrdersClient";
 import AdminPricingClient, { type AdminQuestPriceRow } from "./AdminPricingClient";
@@ -14,12 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPricingPage() {
-  const session = await getServerSession(authOptions);
-  const email = session?.user?.email ?? null;
-
-  if (!email || !isAdminEmail(email)) {
-    return <AdminUnauthorizedView signedInEmail={email} />;
+  const guard = await getAdminPageGuard();
+  if (!guard.authorized) {
+    return <AdminUnauthorizedView signedInEmail={guard.signedInEmail} />;
   }
+  const email = guard.user.email;
 
   const [servicePrices, dbQuests] = await Promise.all([
     getServicePriceRowsForAdmin(),

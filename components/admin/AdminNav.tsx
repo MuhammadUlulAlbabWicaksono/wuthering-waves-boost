@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, ClipboardList, DollarSign, Tag } from "lucide-react";
+import { BarChart3, ClipboardList, DollarSign, Tag, Users } from "lucide-react";
 
 const ADMIN_TABS = [
   { href: "/admin/orders", label: "Pesanan", icon: ClipboardList },
+  { href: "/admin/users", label: "Pengguna & Role", icon: Users },
   { href: "/admin/promos", label: "Kode Promo", icon: Tag },
   { href: "/admin/analytics", label: "Analitik Omzet", icon: BarChart3 },
   { href: "/admin/pricing", label: "Editor Harga", icon: DollarSign },

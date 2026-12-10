@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { signIn, useSession } from "next-auth/react";
 import toast from "react-hot-toast";
 import {
   ShoppingCart,
@@ -11,6 +12,7 @@ import {
   Tag,
   CheckCircle2,
   AlertTriangle,
+  LogIn,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { clearStickyKeys } from "@/hooks/useStickyState";
@@ -48,6 +50,7 @@ export default function CartDrawer({
   paymentMethod: string;
 }) {
   const router = useRouter();
+  const { status: authStatus } = useSession();
   const { items, removeItem, clearCart, totalEstimated, isOpen, setIsOpen } = useCart();
   const [promoInput, setPromoInput] = useState("");
   const [promoLoading, setPromoLoading] = useState(false);
@@ -101,6 +104,11 @@ export default function CartDrawer({
 
   const handleCheckoutCart = async () => {
     if (items.length === 0 || lockRef.current) return;
+    if (authStatus !== "authenticated") {
+      toast.error("Silakan masuk dengan akun Google terlebih dahulu untuk checkout.");
+      signIn("google", { callbackUrl: typeof window !== "undefined" ? window.location.href : "/dashboard" });
+      return;
+    }
     if (!loginMethod || !accountEmail.trim() || !server || !contactWhatsapp.trim() || !paymentMethod) {
       toast.error("Lengkapi Informasi Akun, Nomor WhatsApp, dan Metode Pembayaran di halaman terlebih dahulu.");
       return;
@@ -281,6 +289,11 @@ export default function CartDrawer({
               </Link>{" "}
               Apiao Boost. Harga final dihitung ulang di server.
             </p>
+            {authStatus !== "authenticated" && (
+              <div className="rounded-xl border border-cyan-500/30 bg-cyan-950/30 px-3 py-2 text-[11px] text-cyan-200 leading-relaxed">
+                Wajib masuk dengan akun Google untuk checkout. Isi keranjang Anda tetap tersimpan otomatis di browser.
+              </div>
+            )}
             <div className="flex gap-2">
               <button
                 type="button"
@@ -289,14 +302,29 @@ export default function CartDrawer({
               >
                 Kosongkan
               </button>
-              <button
-                type="button"
-                disabled={isSubmitting}
-                onClick={handleCheckoutCart}
-                className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-slate-950 font-extrabold py-3 text-sm transition-colors"
-              >
-                {isSubmitting ? "Memproses..." : "Checkout Keranjang"}
-              </button>
+              {authStatus !== "authenticated" ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    signIn("google", {
+                      callbackUrl: typeof window !== "undefined" ? window.location.href : "/dashboard",
+                    })
+                  }
+                  className="flex-1 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold py-3 px-3 text-xs sm:text-sm transition-colors flex items-center justify-center gap-2"
+                >
+                  <LogIn className="h-4 w-4 shrink-0" />
+                  <span>Masuk Google &amp; Checkout</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={handleCheckoutCart}
+                  className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-60 text-slate-950 font-extrabold py-3 text-sm transition-colors"
+                >
+                  {isSubmitting ? "Memproses..." : "Checkout Keranjang"}
+                </button>
+              )}
             </div>
           </div>
         )}

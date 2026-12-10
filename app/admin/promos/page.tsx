@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import prisma from "@/lib/prisma";
-import { authOptions, isAdminEmail } from "@/lib/auth";
+import { getAdminPageGuard } from "@/lib/auth";
 import { AdminUnauthorizedView } from "@/app/admin/orders/AdminOrdersClient";
 import AdminPromosClient, { type AdminPromoRow } from "./AdminPromosClient";
 
@@ -13,12 +12,11 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPromosPage() {
-  const session = await getServerSession(authOptions);
-  const email = session?.user?.email ?? null;
-
-  if (!email || !isAdminEmail(email)) {
-    return <AdminUnauthorizedView signedInEmail={email} />;
+  const guard = await getAdminPageGuard();
+  if (!guard.authorized) {
+    return <AdminUnauthorizedView signedInEmail={guard.signedInEmail} />;
   }
+  const email = guard.user.email;
 
   const dbPromos = await prisma.promoCode.findMany({
     orderBy: { createdAt: "desc" },

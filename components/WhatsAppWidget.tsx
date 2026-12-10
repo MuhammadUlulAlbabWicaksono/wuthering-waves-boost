@@ -17,7 +17,7 @@ export default function WhatsAppWidget() {
   const pathname = usePathname();
   const [queueCount, setQueueCount] = useState<number | null>(null);
 
-  const isAdminRoute = pathname.startsWith("/admin");
+  const isAdminRoute = pathname.startsWith("/admin") || pathname.startsWith("/booster");
   const isDashboardRoute = pathname.startsWith("/dashboard");
 
   useEffect(() => {

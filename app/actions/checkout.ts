@@ -1,10 +1,9 @@
 'use server'
 
 import { headers } from 'next/headers';
-import { getServerSession } from 'next-auth';
 import prisma from '@/lib/prisma';
 import type { Prisma } from '@/generated/prisma/client';
-import { authOptions } from '@/lib/auth';
+import { getAuthenticatedUser } from '@/lib/auth';
 import { checkRateLimit, getClientIpFromHeaders } from '@/lib/rate-limit';
 import { getServicePriceOverrides } from '@/lib/pricing-server';
 import {
@@ -56,7 +55,7 @@ export type CheckoutPayload = {
 
 export type CheckoutResult =
   | { success: true; orderId: string; calculatedTotal: number }
-  | { success: false; message: string };
+  | { success: false; message: string; requiresAuth?: boolean };
 
 const CHARACTER_BY_ID = new Map(CHARACTERS.map((c) => [c.id, c]));
 const BOSS_BY_ID = new Map(HOLOGRAM_BOSSES.map((b) => [b.id, b]));
@@ -243,9 +242,17 @@ export async function processCheckout(payload: CheckoutPayload): Promise<Checkou
     return { success: false, message: 'Konfigurasi pembayaran server belum lengkap. Hubungi admin.' };
   }
 
-  // Ambil sesi Google user dari server (JANGAN PERNAH terima userEmail dari klien atau samakan dengan gameEmail)
-  const session = await getServerSession(authOptions);
-  const userEmail = session?.user?.email?.trim().toLowerCase() ?? null;
+  // Wajib login akun Google aktif sebelum memesan (mitigasi order spam & perlindungan privasi invoice)
+  const authUser = await getAuthenticatedUser();
+  if (!authUser) {
+    return {
+      success: false,
+      requiresAuth: true,
+      message: 'Silakan masuk dengan akun Google terlebih dahulu untuk melakukan pemesanan.',
+    };
+  }
+  const userId = authUser.id;
+  const userEmail = authUser.email;
 
   const paymentMethod = String(payload.paymentMethod ?? '').trim();
   const loginMethod = String(payload.loginMethod ?? '').trim();
@@ -451,6 +458,7 @@ export async function processCheckout(payload: CheckoutPayload): Promise<Checkou
           totalAmount: finalTotal,
           discountAmount: effectiveDiscount,
           promoCodeId: appliedPromoId,
+          userId,
           userEmail,
           status: 'PENDING',
           paymentMethod,

@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import prisma from '@/lib/prisma';
+import { getAuthenticatedUser, isAdminEmail } from '@/lib/auth';
 import { createReviewToken } from '@/lib/review-token';
 import InvoiceReviewForm from '@/components/InvoiceReviewForm';
+import InvoiceRestrictedView from '@/components/InvoiceRestrictedView';
 import {
   AlertCircle,
   Calendar,
@@ -34,6 +36,8 @@ import {
   isEndgameMode,
   rankLevel,
 } from '@/lib/pricing';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Invoice Pesanan | Apiao Boost',
@@ -366,6 +370,33 @@ export default async function InvoicePage({
 
   if (!order) {
     notFound();
+  }
+
+  // Untuk semua pesanan yang terikat ke akun User (userId != null),
+  // hanya pemilik pesanan, Admin, atau Booster yang ditugaskan yang dapat membuka invoice.
+  // Pesanan lama tanpa userId tetap dapat diakses publik dengan PII tersensor.
+  if (order.userId) {
+    const currentUser = await getAuthenticatedUser();
+    if (!currentUser) {
+      return <InvoiceRestrictedView orderId={order.id} mode="unauthenticated" />;
+    }
+
+    const isOwner = currentUser.id === order.userId;
+    const isAdmin = currentUser.role === 'ADMIN' || isAdminEmail(currentUser.email);
+    const isAssignedBooster =
+      (currentUser.role === 'BOOSTER' || currentUser.role === 'ADMIN') &&
+      Boolean(order.assignedBoosterId) &&
+      currentUser.boosterId === order.assignedBoosterId;
+
+    if (!isOwner && !isAdmin && !isAssignedBooster) {
+      return (
+        <InvoiceRestrictedView
+          orderId={order.id}
+          mode="forbidden"
+          signedInEmail={currentUser.email}
+        />
+      );
+    }
   }
 
   const isPending = order.status === 'PENDING';

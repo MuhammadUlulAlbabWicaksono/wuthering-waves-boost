@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
 import prisma from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
-import { authOptions, isAdminEmail } from "@/lib/auth";
+import { getAdminPageGuard } from "@/lib/auth";
 import { toWhatsAppLink } from "@/lib/discord";
 import { extractServiceItemsFromOrder } from "@/lib/order-summary";
 import { isOrderStatus } from "@/lib/pricing";
@@ -26,12 +25,11 @@ export default async function AdminOrdersPage({
 }: {
   searchParams: Promise<{ q?: string; status?: string; page?: string }>;
 }) {
-  const session = await getServerSession(authOptions);
-  const email = session?.user?.email ?? null;
-
-  if (!email || !isAdminEmail(email)) {
-    return <AdminUnauthorizedView signedInEmail={email} />;
+  const guard = await getAdminPageGuard();
+  if (!guard.authorized) {
+    return <AdminUnauthorizedView signedInEmail={guard.signedInEmail} />;
   }
+  const email = guard.user.email;
 
   const sp = await searchParams;
   const query = String(sp.q ?? "").trim();

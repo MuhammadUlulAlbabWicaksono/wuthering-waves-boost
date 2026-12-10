@@ -609,14 +609,6 @@ export type QuestUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.QuestScalarWhereInput | Prisma.QuestScalarWhereInput[]
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number

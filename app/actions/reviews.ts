@@ -1,9 +1,8 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { getServerSession } from 'next-auth';
 import prisma from '@/lib/prisma';
-import { authOptions, getAdminSession } from '@/lib/auth';
+import { getAdminSession, getAuthenticatedUser } from '@/lib/auth';
 import { verifyReviewToken } from '@/lib/review-token';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -90,7 +89,7 @@ export async function submitOrderReview(payload: {
 
   const order = await prisma.order.findUnique({
     where: { id: orderId },
-    select: { id: true, status: true, rating: true, userEmail: true },
+    select: { id: true, status: true, rating: true, userId: true, userEmail: true },
   });
 
   if (!order) {
@@ -103,10 +102,13 @@ export async function submitOrderReview(payload: {
     return { success: false, message: 'Ulasan untuk pesanan ini sudah pernah dikirim sebelumnya.' };
   }
 
-  const session = await getServerSession(authOptions);
-  const sessionEmail = session?.user?.email?.trim().toLowerCase() ?? null;
-  const authorizedBySession = Boolean(order.userEmail && sessionEmail && sessionEmail === order.userEmail);
-  const authorizedByToken = verifyReviewToken(order.id, payload.reviewToken);
+  const authUser = await getAuthenticatedUser();
+  const authorizedBySession = Boolean(
+    authUser &&
+      ((order.userId && authUser.id === order.userId) ||
+        (order.userEmail && authUser.email === order.userEmail.trim().toLowerCase())),
+  );
+  const authorizedByToken = !order.userId && verifyReviewToken(order.id, payload.reviewToken);
 
   if (!authorizedBySession && !authorizedByToken) {
     return { success: false, message: 'Anda tidak memiliki izin untuk menilai pesanan ini.' };

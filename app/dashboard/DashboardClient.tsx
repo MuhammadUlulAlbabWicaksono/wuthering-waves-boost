@@ -3,12 +3,14 @@
 import { useState, useCallback, useMemo, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import Link from "next/link";
-import { Star, ShoppingBag, User, CreditCard, ShoppingCart, AlertTriangle, ChevronDown, X, Tag, CheckCircle2, Plus } from "lucide-react";
+import { useSession } from "next-auth/react";
+import { Star, ShoppingBag, User, CreditCard, ShoppingCart, AlertTriangle, ChevronDown, X, Tag, CheckCircle2, Plus, LogIn } from "lucide-react";
 import toast from "react-hot-toast";
 import QuestCatalogUI, { type DbQuestCategoryRecord } from "@/components/QuestCatalogUI";
 import BuildCatalog, { type BuildProduct, type ResonatorOption } from "@/components/BuildCatalog";
 import MaintenanceCatalog, { type MaintenanceProduct } from "@/components/MaintenanceCatalog";
 import CartDrawer from "@/components/CartDrawer";
+import CheckoutAuthGateModal from "@/components/CheckoutAuthGateModal";
 import { useCart } from "@/context/CartContext";
 import { useStickyState, clearStickyKeys } from "@/hooks/useStickyState";
 import { processCheckout, type CheckoutPayload } from "@/app/actions/checkout";
@@ -157,6 +159,7 @@ function DashboardContent({
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
+  const { status: authStatus } = useSession();
   const { addItem, itemCount, setIsOpen: setCartOpen } = useCart();
 
   const tabParam = searchParams.get("tab");
@@ -288,6 +291,7 @@ function DashboardContent({
 
   /* ── Modal State ── */
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [isAuthGateOpen, setIsAuthGateOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitLockRef = useRef(false);
 
@@ -444,6 +448,10 @@ function DashboardContent({
         setIsConfirmOpen(false);
         router.push(`/invoice/${res.orderId}`);
       } else {
+        if (res.requiresAuth) {
+          setIsConfirmOpen(false);
+          setIsAuthGateOpen(true);
+        }
         toast.error(res.message || "Gagal melakukan checkout.");
       }
     } catch (err) {
@@ -802,6 +810,10 @@ function DashboardContent({
                   toast.error("Pilih produk joki terlebih dahulu");
                   return;
                 }
+                if (authStatus !== "authenticated") {
+                  setIsAuthGateOpen(true);
+                  return;
+                }
                 if (!isFormComplete) {
                   toast.error("Lengkapi informasi akun, nomor WhatsApp, dan pilih metode pembayaran");
                   return;
@@ -810,7 +822,8 @@ function DashboardContent({
               }}
               className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-4 sm:px-7 py-2.5 rounded-md transition-colors flex items-center gap-2 text-xs sm:text-base"
             >
-              Order Sekarang!
+              {authStatus !== "authenticated" && <LogIn className="h-4 w-4 shrink-0" />}
+              <span>{authStatus !== "authenticated" ? "Masuk & Order!" : "Order Sekarang!"}</span>
             </button>
           </div>
         </div>
@@ -925,6 +938,8 @@ function DashboardContent({
           </div>
         </div>
       )}
+
+      <CheckoutAuthGateModal open={isAuthGateOpen} onClose={() => setIsAuthGateOpen(false)} />
 
       <CartDrawer
         loginMethod={loginMethod}

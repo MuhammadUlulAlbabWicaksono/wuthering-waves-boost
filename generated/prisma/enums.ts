@@ -21,6 +21,15 @@ export const CategoryType = {
 export type CategoryType = (typeof CategoryType)[keyof typeof CategoryType]
 
 
+export const UserRole = {
+  CUSTOMER: 'CUSTOMER',
+  BOOSTER: 'BOOSTER',
+  ADMIN: 'ADMIN'
+} as const
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
 export const Element = {
   Aero: 'Aero',
   Electro: 'Electro',

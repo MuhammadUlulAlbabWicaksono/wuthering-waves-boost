@@ -51,6 +51,7 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  User: 'User',
   QuestCategory: 'QuestCategory',
   Quest: 'Quest',
   PromoCode: 'PromoCode',
@@ -75,6 +76,21 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const UserScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  image: 'image',
+  role: 'role',
+  isActive: 'isActive',
+  boosterId: 'boosterId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
 export const QuestCategoryScalarFieldEnum = {
@@ -157,6 +173,7 @@ export const OrderScalarFieldEnum = {
   totalAmount: 'totalAmount',
   discountAmount: 'discountAmount',
   promoCodeId: 'promoCodeId',
+  userId: 'userId',
   userEmail: 'userEmail',
   status: 'status',
   progress: 'progress',
