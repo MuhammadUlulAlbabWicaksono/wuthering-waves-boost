@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const [lenis, setLenis] = useState<Lenis | null>(null);
-
   useEffect(() => {
-    // Patuhi preferensi OS pengguna (aksesibilitas/emil-design-eng)
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const l = new Lenis({
@@ -20,16 +20,16 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       wheelMultiplier: 1,
       touchMultiplier: 2,
     });
-    
-    setLenis(l);
+
+    l.on("scroll", ScrollTrigger.update);
 
     // Sinkronkan rAF Lenis dengan GSAP Ticker agar animasi dan scroll menyatu mulus
     function onRaf(time: number) {
-      l.raf(time * 1000); 
+      l.raf(time * 1000);
     }
 
     gsap.ticker.add(onRaf);
-    gsap.ticker.lagSmoothing(0); // Cegah frame jump saat pindah tab
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
       gsap.ticker.remove(onRaf);

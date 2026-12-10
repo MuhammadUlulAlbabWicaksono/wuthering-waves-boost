@@ -399,6 +399,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   QuestCategory: 'QuestCategory',
   Quest: 'Quest',
+  PromoCode: 'PromoCode',
+  Booster: 'Booster',
+  ServicePriceConfig: 'ServicePriceConfig',
   Order: 'Order',
   OrderItem: 'OrderItem',
   Character: 'Character'
@@ -417,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "questCategory" | "quest" | "order" | "orderItem" | "character"
+    modelProps: "questCategory" | "quest" | "promoCode" | "booster" | "servicePriceConfig" | "order" | "orderItem" | "character"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -566,6 +569,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.QuestCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.QuestCountAggregateOutputType> | number
+        }
+      }
+    }
+    PromoCode: {
+      payload: Prisma.$PromoCodePayload<ExtArgs>
+      fields: Prisma.PromoCodeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PromoCodeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PromoCodeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        findFirst: {
+          args: Prisma.PromoCodeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PromoCodeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        findMany: {
+          args: Prisma.PromoCodeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>[]
+        }
+        create: {
+          args: Prisma.PromoCodeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        createMany: {
+          args: Prisma.PromoCodeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PromoCodeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>[]
+        }
+        delete: {
+          args: Prisma.PromoCodeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        update: {
+          args: Prisma.PromoCodeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        deleteMany: {
+          args: Prisma.PromoCodeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PromoCodeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PromoCodeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>[]
+        }
+        upsert: {
+          args: Prisma.PromoCodeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PromoCodePayload>
+        }
+        aggregate: {
+          args: Prisma.PromoCodeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePromoCode>
+        }
+        groupBy: {
+          args: Prisma.PromoCodeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromoCodeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PromoCodeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PromoCodeCountAggregateOutputType> | number
+        }
+      }
+    }
+    Booster: {
+      payload: Prisma.$BoosterPayload<ExtArgs>
+      fields: Prisma.BoosterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BoosterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BoosterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload>
+        }
+        findFirst: {
+          args: Prisma.BoosterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BoosterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload>
+        }
+        findMany: {
+          args: Prisma.BoosterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload>[]
+        }
+        create: {
+          args: Prisma.BoosterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload>
+        }
+        createMany: {
+          args: Prisma.BoosterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BoosterCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload>[]
+        }
+        delete: {
+          args: Prisma.BoosterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload>
+        }
+        update: {
+          args: Prisma.BoosterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload>
+        }
+        deleteMany: {
+          args: Prisma.BoosterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BoosterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BoosterUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload>[]
+        }
+        upsert: {
+          args: Prisma.BoosterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BoosterPayload>
+        }
+        aggregate: {
+          args: Prisma.BoosterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBooster>
+        }
+        groupBy: {
+          args: Prisma.BoosterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BoosterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BoosterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BoosterCountAggregateOutputType> | number
+        }
+      }
+    }
+    ServicePriceConfig: {
+      payload: Prisma.$ServicePriceConfigPayload<ExtArgs>
+      fields: Prisma.ServicePriceConfigFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ServicePriceConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ServicePriceConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload>
+        }
+        findFirst: {
+          args: Prisma.ServicePriceConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ServicePriceConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload>
+        }
+        findMany: {
+          args: Prisma.ServicePriceConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload>[]
+        }
+        create: {
+          args: Prisma.ServicePriceConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload>
+        }
+        createMany: {
+          args: Prisma.ServicePriceConfigCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ServicePriceConfigCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload>[]
+        }
+        delete: {
+          args: Prisma.ServicePriceConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload>
+        }
+        update: {
+          args: Prisma.ServicePriceConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload>
+        }
+        deleteMany: {
+          args: Prisma.ServicePriceConfigDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ServicePriceConfigUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ServicePriceConfigUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload>[]
+        }
+        upsert: {
+          args: Prisma.ServicePriceConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServicePriceConfigPayload>
+        }
+        aggregate: {
+          args: Prisma.ServicePriceConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateServicePriceConfig>
+        }
+        groupBy: {
+          args: Prisma.ServicePriceConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServicePriceConfigGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ServicePriceConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ServicePriceConfigCountAggregateOutputType> | number
         }
       }
     }
@@ -860,18 +1085,76 @@ export const QuestScalarFieldEnum = {
 export type QuestScalarFieldEnum = (typeof QuestScalarFieldEnum)[keyof typeof QuestScalarFieldEnum]
 
 
+export const PromoCodeScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  description: 'description',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  maxDiscount: 'maxDiscount',
+  minOrderAmount: 'minOrderAmount',
+  maxUses: 'maxUses',
+  usedCount: 'usedCount',
+  validFrom: 'validFrom',
+  validUntil: 'validUntil',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PromoCodeScalarFieldEnum = (typeof PromoCodeScalarFieldEnum)[keyof typeof PromoCodeScalarFieldEnum]
+
+
+export const BoosterScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  discordTag: 'discordTag',
+  whatsapp: 'whatsapp',
+  specialty: 'specialty',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BoosterScalarFieldEnum = (typeof BoosterScalarFieldEnum)[keyof typeof BoosterScalarFieldEnum]
+
+
+export const ServicePriceConfigScalarFieldEnum = {
+  key: 'key',
+  label: 'label',
+  category: 'category',
+  price: 'price',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServicePriceConfigScalarFieldEnum = (typeof ServicePriceConfigScalarFieldEnum)[keyof typeof ServicePriceConfigScalarFieldEnum]
+
+
 export const OrderScalarFieldEnum = {
   id: 'id',
   totalAmount: 'totalAmount',
+  discountAmount: 'discountAmount',
+  promoCodeId: 'promoCodeId',
+  userEmail: 'userEmail',
   status: 'status',
+  progress: 'progress',
   paymentMethod: 'paymentMethod',
   loginMethod: 'loginMethod',
   gameEmail: 'gameEmail',
   gameServer: 'gameServer',
+  contactWhatsapp: 'contactWhatsapp',
+  customerNote: 'customerNote',
   paymentDeadline: 'paymentDeadline',
   paymentUrl: 'paymentUrl',
   paymentRef: 'paymentRef',
-  createdAt: 'createdAt'
+  rating: 'rating',
+  reviewText: 'reviewText',
+  proofImageUrl: 'proofImageUrl',
+  completedAt: 'completedAt',
+  assignedBoosterId: 'assignedBoosterId',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -907,6 +1190,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -921,6 +1212,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -989,6 +1289,20 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1172,6 +1486,9 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   questCategory?: Prisma.QuestCategoryOmit
   quest?: Prisma.QuestOmit
+  promoCode?: Prisma.PromoCodeOmit
+  booster?: Prisma.BoosterOmit
+  servicePriceConfig?: Prisma.ServicePriceConfigOmit
   order?: Prisma.OrderOmit
   orderItem?: Prisma.OrderItemOmit
   character?: Prisma.CharacterOmit

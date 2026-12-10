@@ -7,3 +7,24 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Apiao Boost (`wuthering-waves-boost`) Project Guardrails
+
+- **Brand & Bahasa**: Gunakan nama brand tunggal **Apiao Boost** di seluruh UI, metadata SEO, notifikasi, dan halaman legal (bahasa Indonesia).
+- **Next.js 16 `'use server'` Files**: File dengan direktif `'use server'` (`app/actions/*.ts`) **HANYA** boleh mengekspor `async function` (dan tipe TypeScript). Jangan pernah mengekspor helper sinkron atau konstanta runtime dari file `'use server'` karena menggagalkan `next build` (Turbopack) — letakkan helper sinkron di `lib/`.
+- **React 19 / ESLint Hooks**: Jangan memanggil `setState` secara sinkron di dalam `useEffect` (`react-hooks/set-state-in-effect`). Gunakan `hooks/useStickyState.ts` (berbasis `useSyncExternalStore`) untuk sinkronisasi `localStorage`.
+- **Self-Hosted Fonts**: Pertahankan `next/font/local` (`app/fonts/*.woff2`) di `app/layout.tsx`; jangan kembali ke `next/font/google` agar `next build` tidak gagal pada lingkungan jaringan terbatas.
+- **Case-Sensitivity Aset Publik (Windows -> Linux/Vercel)**: Seluruh file gambar di `public/image/character/` dan `public/image/boss/` wajib *lowercase kebab-case* agar cocok dengan `characterImage()` dan `bossImage()`, sedangkan ikon Sonata wajib memakai `elementIcon()`. Di Windows, perubahan kapitalisasi nama file wajib diverifikasi terhadap `git ls-files`.
+- **Single Source of Truth Harga**: Semua rumus harga & diskon (Quest/Sub-Region, Build Karakter, End-Game, dan kategori baru) wajib dipusatkan di `lib/pricing.ts` dan selalu dihitung ulang di sisi server (`app/actions/checkout.ts`). Jangan pernah memercayai nominal harga dari browser.
+- **Prisma 7 & Keamanan Data Pesanan**:
+  - Konfigurasi CLI berada di `prisma7.config.ts` dengan output client di `generated/prisma` (jangan edit `generated/prisma` manual). Saat mengubah `prisma/schema.prisma`, naikkan versi key global singleton di `lib/prisma.ts`.
+  - **DILARANG** menambahkan `order.deleteMany()` atau `orderItem.deleteMany()` di `prisma/seed.ts` — semua skrip seed wajib idempoten (`upsert`) agar aman terhadap data transaksi pelanggan.
+- **NextAuth v4 & Admin Protection**:
+  - Semua halaman dan Server Action admin (`/admin/*`) wajib memverifikasi sesi server via `getAdminSession()` / `isAdminEmail()` dari `lib/auth.ts` (`ADMIN_EMAILS`).
+  - Saat menguji Google OAuth secara lokal, selalu gunakan origin `http://localhost:3000` (sama persis dengan `NEXTAUTH_URL`, bukan `127.0.0.1` dan bukan embedded webview) agar cookie `next-auth.state` terkirim saat callback.
+  - Seluruh Server Action mutasi admin wajib memvalidasi format UUID dan membungkus operasi `update`/`delete` dengan `try/catch` (mencegah unhandled Prisma `P2025`), serta memanggil `revalidatePath('/pesanan-saya')` saat status pesanan berubah.
+- **Tab Switching pada Halaman `force-dynamic`**: Untuk perpindahan tab UI di halaman `force-dynamic` (seperti `DashboardClient.tsx`), gunakan local state optimistic yang diikat ke `searchParams` (`tabOverride`) + `window.history.replaceState(...)` alih-alih `router.replace('?tab=...')` agar tidak memicu round-trip RSC/DB pada tiap klik tab sekaligus tetap patuh aturan React 19 `react-hooks/set-state-in-effect`.
+- **Sinkronisasi `ServicePriceConfig`, Keamanan Webhook & Anti-IDOR**:
+  - Setiap halaman/komponen kalkulator harga non-Quest (`BuildCatalog`, `MaintenanceCatalog`, `/dashboard/planner`) wajib menerima `priceOverrides` dari Server Component (`getServicePriceOverrides()`) agar selalu sinkron dengan perhitungan server di `app/actions/checkout.ts`.
+  - Di `app/api/payment/webhook/route.ts`, verifikasi tanda tangan `SHA-512` (`timingSafeEqual`) wajib dijalankan sebelum rate limiter (`webhook-bad:<ip>`) agar retry sah dari Midtrans tidak pernah terkena HTTP `429`.
+  - `/pesanan-saya` wajib hanya men-query `Order.userEmail` (dari sesi Google server-side), tidak pernah `Order.gameEmail` (anti-IDOR), dan `prisma/seed.ts` wajib mempertahankan nilai non-null `Quest.priceOverride` saat re-seed.

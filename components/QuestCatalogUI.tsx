@@ -12,9 +12,29 @@ import {
   ListFilter,
 } from "lucide-react";
 import { useStickyState } from "@/hooks/useStickyState";
+import { SUB_REGION_CONFIG, formatRegionName } from "@/lib/data/sub-regions";
+import { calculateQuestOrderTotals, type PricedQuestInput } from "@/lib/pricing";
 import Image from "next/image";
 
 // ─── Types ───
+export interface DbQuestRecord {
+  id: string;
+  name: string;
+  flatPrice: number | null;
+  priceOverride?: number | null;
+  astriteReward: number;
+  isChain: boolean;
+  seriesName: string | null;
+  categoryId?: string | null;
+}
+
+export interface DbQuestCategoryRecord {
+  id: string;
+  name: string;
+  type: string;
+  quests: DbQuestRecord[];
+}
+
 interface QuestItem {
   id: string;
   name: string;
@@ -38,13 +58,6 @@ interface RegionData {
   totalQuests: number;
 }
 
-/** Sub-region configuration: which area names belong to which sub-region. */
-interface SubRegionConfig {
-  id: string;
-  label: string;
-  areas: string[];
-}
-
 /** A leaf in the menu: filterable by selectedRegion (id may be a sub-region id). */
 interface MenuLeaf {
   id: string;
@@ -57,57 +70,10 @@ interface MenuNode extends MenuLeaf {
   subRegions?: MenuLeaf[];
 }
 
-// Keyed by formatted region name. Regions not listed here have no sub-regions.
-// Areas not listed in any sub-region fall back to the first sub-region.
-const SUB_REGION_CONFIG: Record<string, SubRegionConfig[]> = {
-  Huanglong: [
-    {
-      id: "jinzhou",
-      label: "Jinzhou",
-      areas: [
-        "Norfall Barrens", "Desorock Highland", "Dim Forest", "Jinzhou City",
-        "Central Plains", "Tiger's Maw", "Wuming Bay", "Gorges of Spirits",
-        "Port City of Guixu", "Mt. Firmament",
-      ],
-    },
-    {
-      id: "mengzhou",
-      label: "Mengzhou",
-      areas: [
-        "Whining Aix's Mire", "Xuanfang Hold", "Western Fang Peaks",
-        "Eastern Xuan Peaks", "Southern Yuan Hills", "Simulacrum Nexus",
-      ],
-    },
-  ],
-  "Lahai Roi": [
-    {
-      id: "lahai-roi",
-      label: "Lahai Roi",
-      areas: [
-        "Etching Plains", "Startorch Academy", "Starward Riseway", "Rebirth Uplands",
-        "Solisia Landing", "Sealed Fissure", "Starblind Crashsite",
-      ],
-    },
-    {
-      id: "roya-frostland",
-      label: "Roya Frostland",
-      areas: [
-        "Fangspire Chasm", "Bjartr Woods", "Stagnant Run", "Giant's Gaze",
-        "Frostlands Transit Port", "Upphaf Forest Ruins", "Mount Gjallar",
-      ],
-    },
-    {
-      id: "dimmr-plains",
-      label: "Dimmr Plains",
-      areas: ["Mawburrow Desert", "Tidelost Forest", "Dimmr Deep", "Silent Crag"],
-    },
-  ],
-};
-
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 interface QuestCatalogUIProps {
-  dbCategories: any[];
+  dbCategories: DbQuestCategoryRecord[];
   storageKeyPrefix: string;
   onTotalChange?: (total: number) => void;
   onSelectionChange?: (selectedIds: string[]) => void;
@@ -123,9 +89,11 @@ function formatRupiah(price: number) {
   }).format(price);
 }
 
-function formatRegionName(name: string) {
-  return name.replace(/^(Main Quest|Exploration Quests?|Side Quests?|Map Exploration 100%)\s*-\s*/i, "").trim();
-}
+const serializeIdList = (ids: string[]) => JSON.stringify(ids);
+const deserializeIdList = (str: string): string[] => {
+  const parsed = JSON.parse(str);
+  return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+};
 
 export default function QuestCatalogUI({
   dbCategories,
@@ -137,16 +105,17 @@ export default function QuestCatalogUI({
   const regionData = useMemo<RegionData[]>(() => {
     const result: RegionData[] = [];
 
-    dbCategories.forEach((cat: any) => {
+    dbCategories.forEach((cat) => {
       const region = cat.name || "Unknown";
       const singleQuests: QuestItem[] = [];
       const chainMap = new Map<string, QuestItem[]>();
 
-      cat.quests.forEach((q: any) => {
+      cat.quests.forEach((q) => {
+        const effectivePrice = q.priceOverride ?? q.flatPrice ?? 0;
         const item: QuestItem = {
           id: q.id,
           name: q.name,
-          flatPrice: q.flatPrice || 0,
+          flatPrice: effectivePrice,
           astriteReward: q.astriteReward || 0,
           isChain: q.isChain || false,
           seriesName: q.seriesName || null,
@@ -230,28 +199,36 @@ export default function QuestCatalogUI({
     leaves[0]?.id || "",
     `joki_${storageKeyPrefix}_region`
   );
-  const [expandedRegion, setExpandedRegion] = useState<string | null>(null);
+  const [manualToggle, setManualToggle] = useState<{ id: string; open: boolean } | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  // Keep the parent of a selected sub-region open (also after sticky hydration)
-  useEffect(() => {
-    const parent = menuTree.find((n) => n.subRegions?.some((s) => s.id === selectedRegion));
-    if (parent) setExpandedRegion(parent.id);
-  }, [selectedRegion, menuTree]);
+  const activeParentId = useMemo(
+    () => menuTree.find((n) => n.subRegions?.some((s) => s.id === selectedRegion))?.id ?? null,
+    [menuTree, selectedRegion]
+  );
+
+  const expandedRegion = useMemo(() => {
+    if (manualToggle) {
+      return manualToggle.open ? manualToggle.id : null;
+    }
+    return activeParentId;
+  }, [manualToggle, activeParentId]);
+
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const [selectedIdList, setSelectedIdList] = useStickyState<string[]>(
+    [],
+    `joki_${storageKeyPrefix}_selection_v2`,
+    serializeIdList,
+    deserializeIdList
+  );
+
+  const selectedIds = useMemo(() => new Set(selectedIdList), [selectedIdList]);
 
   const countSelected = (data: RegionData) =>
     [...data.singleQuests, ...data.chainSeries.flatMap((s) => s.quests)].filter((q) =>
       selectedIds.has(q.id)
     ).length;
-
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const [selectedIds, setSelectedIds] = useStickyState<Set<string>>(
-    new Set(),
-    `joki_${storageKeyPrefix}_selection_v2`,
-    (set: Set<string>) => JSON.stringify(Array.from(set)),
-    (str: string) => new Set(JSON.parse(str))
-  );
 
   const [expandedSeries, setExpandedSeries] = useState<Set<string>>(new Set());
 
@@ -296,91 +273,70 @@ export default function QuestCatalogUI({
   const selectedInRegionCount = useMemo(() => {
     let count = 0;
     allIdsInRegion.forEach((id) => {
-      if (selectedIds.has(id)) count++;
+      if (selectedIdList.includes(id)) count++;
     });
     return count;
-  }, [allIdsInRegion, selectedIds]);
+  }, [allIdsInRegion, selectedIdList]);
 
   const isAllRegionSelected =
     allIdsInRegion.size > 0 && selectedInRegionCount === allIdsInRegion.size;
 
-  // ─── Total Price Calculation (with 10% discount if all in region selected) ───
+  // ─── Total Price Calculation (Single Source of Truth: lib/pricing.ts) ───
+  const flatCatalogQuests = useMemo<PricedQuestInput[]>(() => {
+    return dbCategories.flatMap((cat) =>
+      cat.quests.map((q) => ({
+        id: q.id,
+        name: q.name,
+        flatPrice: q.priceOverride ?? q.flatPrice,
+        categoryId: cat.id,
+        categoryName: cat.name,
+        isChain: q.isChain,
+        seriesName: q.seriesName,
+      }))
+    );
+  }, [dbCategories]);
+
   const totalPrice = useMemo(() => {
-    let total = 0;
-
-    regionData.forEach((region) => {
-      let regionTotal = 0;
-      let regionSelectedCount = 0;
-      let regionTotalCount = 0;
-
-      // Count single quests
-      region.singleQuests.forEach((q) => {
-        regionTotalCount++;
-        if (selectedIds.has(q.id)) {
-          regionTotal += q.flatPrice;
-          regionSelectedCount++;
-        }
-      });
-
-      // Count chain quests
-      region.chainSeries.forEach((series) => {
-        series.quests.forEach((q) => {
-          regionTotalCount++;
-          if (selectedIds.has(q.id)) {
-            regionTotal += q.flatPrice;
-            regionSelectedCount++;
-          }
-        });
-      });
-
-      // 10% discount if all quests in region are selected
-      if (regionSelectedCount > 0 && regionSelectedCount === regionTotalCount) {
-        regionTotal = regionTotal * 0.9;
-      }
-
-      total += regionTotal;
-    });
-
-    return total;
-  }, [selectedIds, regionData]);
+    return calculateQuestOrderTotals(selectedIdList, flatCatalogQuests).totalAmount;
+  }, [selectedIdList, flatCatalogQuests]);
 
   // ─── Callbacks to Parent ───
   useEffect(() => {
     if (onTotalChange) onTotalChange(totalPrice);
-    if (onSelectionChange) onSelectionChange(Array.from(selectedIds));
-  }, [totalPrice, selectedIds, onTotalChange, onSelectionChange]);
+    if (onSelectionChange) onSelectionChange(selectedIdList);
+  }, [totalPrice, selectedIdList, onTotalChange, onSelectionChange]);
 
   // ─── Handlers ───
   const toggleQuest = (questId: string) => {
-    setSelectedIds((prev: Set<string>) => {
+    setSelectedIdList((prev) => {
       const next = new Set(prev);
       if (next.has(questId)) next.delete(questId);
       else next.add(questId);
-      return next;
+      return Array.from(next);
     });
   };
 
   const toggleSeries = (series: ChainSeries) => {
     const allSelected = series.quests.every((q) => selectedIds.has(q.id));
-    setSelectedIds((prev: Set<string>) => {
+    setSelectedIdList((prev) => {
       const next = new Set(prev);
       series.quests.forEach((q) => {
         if (allSelected) next.delete(q.id);
         else next.add(q.id);
       });
-      return next;
+      return Array.from(next);
     });
   };
 
   const toggleSelectAllRegion = () => {
-    setSelectedIds((prev: Set<string>) => {
+    setSelectedIdList((prev) => {
       const next = new Set(prev);
       if (isAllRegionSelected) {
         allIdsInRegion.forEach((id) => next.delete(id));
       } else {
         allIdsInRegion.forEach((id) => next.add(id));
       }
-      return next;
+      return Array.from(next);
     });
   };
 
@@ -460,8 +416,9 @@ export default function QuestCatalogUI({
                     aria-expanded={hasSubs ? isExpanded : undefined}
                     onClick={() => {
                       if (hasSubs) {
-                        setExpandedRegion((prev) => (prev === node.id ? null : node.id));
+                        setManualToggle({ id: node.id, open: !isExpanded });
                       } else {
+                        setManualToggle(null);
                         setSelectedRegion(node.id);
                       }
                     }}
@@ -515,7 +472,10 @@ export default function QuestCatalogUI({
                                 <button
                                   key={sub.id}
                                   type="button"
-                                  onClick={() => setSelectedRegion(sub.id)}
+                                  onClick={() => {
+                                    setManualToggle(null);
+                                    setSelectedRegion(sub.id);
+                                  }}
                                   className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 ${subActive
                                       ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
                                       : "text-slate-300 hover:bg-white/5 hover:text-white border border-transparent"

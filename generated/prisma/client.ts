@@ -52,6 +52,21 @@ export type QuestCategory = Prisma.QuestCategoryModel
  */
 export type Quest = Prisma.QuestModel
 /**
+ * Model PromoCode
+ * 
+ */
+export type PromoCode = Prisma.PromoCodeModel
+/**
+ * Model Booster
+ * 
+ */
+export type Booster = Prisma.BoosterModel
+/**
+ * Model ServicePriceConfig
+ * 
+ */
+export type ServicePriceConfig = Prisma.ServicePriceConfigModel
+/**
  * Model Order
  * 
  */

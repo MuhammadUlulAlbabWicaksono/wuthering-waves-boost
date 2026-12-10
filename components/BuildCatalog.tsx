@@ -5,36 +5,18 @@ import Image from "next/image";
 import { Check, ChevronDown, Info, Search, Sparkles, Swords, TrendingUp, X, Zap } from "lucide-react";
 import { useStickyState } from "@/hooks/useStickyState";
 import { ELEMENTS, characterImage, elementIcon, type Sonata } from "@/lib/data/characters";
-
-/* ─────────────────────────────────────
-   PRICING DATA
-   ───────────────────────────────────── */
-
-/**
- * Harga ascension per Rank (berlaku untuk Resonator & Weapon).
- * Harga bersifat KUMULATIF: target Rank 4 dari Rank 1 = 5k + 5k + 5k = Rp 15.000.
- */
-const ASCENSION_RANKS = [
-  { rank: 1, level: 40, price: 0 }, // titik awal (baseline)
-  { rank: 2, level: 50, price: 5000 },
-  { rank: 3, level: 60, price: 5000 },
-  { rank: 4, level: 70, price: 5000 },
-  { rank: 5, level: 80, price: 10000 },
-  { rank: 6, level: 90, price: 10000 },
-] as const;
-
-const WEAPON_CONVERTER_DISCOUNT = 5000;
-
-/** Inherent Skill & Bonus Node sudah termasuk di setiap paket skill. */
-const FORTE_SKILLS = [
-  { id: "basic", label: "Basic Attack", price: 15000 },
-  { id: "skill", label: "Resonance Skill", price: 15000 },
-  { id: "circuit", label: "Forte Circuit", price: 15000 },
-  { id: "liberation", label: "Resonance Liberation", price: 15000 },
-  { id: "intro", label: "Intro Skill", price: 15000 },
-] as const;
-
-const ECHO_BUILD_PRICE = 25000;
+/* Harga & rumus Build Karakter: SINGLE SOURCE OF TRUTH di lib/pricing.ts (juga dipakai server). */
+import {
+  ASCENSION_RANKS,
+  ECHO_BUILD_PRICE,
+  FORTE_SKILLS,
+  WEAPON_CONVERTER_DISCOUNT,
+  calculateBuildBreakdown,
+  getEffectivePrice,
+  sanitizeBuildConfig,
+  type BuildConfig,
+  type PriceOverrideMap,
+} from "@/lib/pricing";
 
 /* ─────────────────────────────────────
    TYPES & HELPERS
@@ -64,17 +46,6 @@ export interface BuildProduct {
   details: Record<string, unknown>;
 }
 
-interface BuildConfig {
-  resonatorId: string;
-  rankFrom: number;
-  rankTo: number;
-  weaponFrom: number;
-  weaponTo: number;
-  weaponConverter: boolean;
-  forte: string[];
-  echoBuild: boolean;
-}
-
 const DEFAULT_CONFIG: BuildConfig = {
   resonatorId: "",
   rankFrom: 1,
@@ -85,11 +56,6 @@ const DEFAULT_CONFIG: BuildConfig = {
   forte: [],
   echoBuild: false,
 };
-
-/** Jumlahkan harga setiap Rank di atas `from` hingga `to` (inklusif). */
-function ascensionPrice(from: number, to: number) {
-  return ASCENSION_RANKS.filter((r) => r.rank > from && r.rank <= to).reduce((sum, r) => sum + r.price, 0);
-}
 
 function formatRupiah(value: number) {
   return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(value);
@@ -202,15 +168,16 @@ function BuildCard({ icon, title, subtitle, note, price, children, footer }: {
 }
 
 /** Rincian akumulasi Rank, contoh: R2 5k + R3 5k + R4 5k */
-function RankBreakdown({ from, to }: { from: number; to: number }) {
+function RankBreakdown({ from, to, priceOverrides }: { from: number; to: number; priceOverrides?: PriceOverrideMap }) {
   const steps = ASCENSION_RANKS.filter((r) => r.rank > 1);
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-xs tabular-nums">
       {steps.map((s) => {
         const isActive = s.rank > from && s.rank <= to;
+        const effectiveRankPrice = getEffectivePrice(`build.rank.${s.rank}`, s.price, priceOverrides);
         return (
           <span key={s.rank} className={`flex items-center gap-1.5 rounded px-2 py-1 transition-colors ${isActive ? "bg-blue-600/20 text-blue-300 border border-blue-500/30" : "bg-slate-800 text-slate-500 border border-transparent"}`}>
-            R{s.rank} <span className={isActive ? "text-blue-200 font-medium" : "text-slate-500"}>+{formatRupiah(s.price)}</span>
+            R{s.rank} <span className={isActive ? "text-blue-200 font-medium" : "text-slate-500"}>+{formatRupiah(effectiveRankPrice)}</span>
           </span>
         );
       })}
@@ -442,9 +409,10 @@ function ResonatorSearch({ characters, value, onChange }: {
    MAIN COMPONENT
    ───────────────────────────────────── */
 
-export default function BuildCatalog({ characters, onProductChange }: {
+export default function BuildCatalog({ characters, onProductChange, priceOverrides }: {
   characters: ResonatorOption[];
   onProductChange: (p: BuildProduct | null) => void;
+  priceOverrides?: PriceOverrideMap;
 }) {
   // Key v2: struktur config berubah (level → rank, echoSet → echoBuild), jangan baca data lama.
   const [config, setConfig] = useStickyState<BuildConfig>(
@@ -458,15 +426,11 @@ export default function BuildCatalog({ characters, onProductChange }: {
 
   const resonator = characters.find((c) => c.id === config.resonatorId) ?? null;
 
-  const prices = useMemo(() => {
-    const level = ascensionPrice(config.rankFrom, config.rankTo);
-    const forte = FORTE_SKILLS.filter((s) => config.forte.includes(s.id)).reduce((sum, s) => sum + s.price, 0);
-    const weaponBase = ascensionPrice(config.weaponFrom, config.weaponTo);
-    const weaponDiscount = config.weaponConverter && weaponBase > 0 ? Math.min(WEAPON_CONVERTER_DISCOUNT, weaponBase) : 0;
-    const weapon = weaponBase - weaponDiscount;
-    const echo = config.echoBuild ? ECHO_BUILD_PRICE : 0;
-    return { level, forte, weapon, weaponDiscount, echo, total: level + forte + weapon + echo };
-  }, [config]);
+  // Sanitize dulu (sama seperti server) agar data localStorage lama/rusak tidak menghasilkan harga berbeda.
+  const prices = useMemo(
+    () => calculateBuildBreakdown(sanitizeBuildConfig(config), priceOverrides),
+    [config, priceOverrides],
+  );
 
   useEffect(() => {
     if (prices.total === 0) {
@@ -524,7 +488,7 @@ export default function BuildCatalog({ characters, onProductChange }: {
           } 
           subtitle="Harga per rank, dijumlahkan sesuai rentang pilihan" 
           price={prices.level}
-          footer={config.rankTo > config.rankFrom ? <RankBreakdown from={config.rankFrom} to={config.rankTo} /> : undefined}
+          footer={config.rankTo > config.rankFrom ? <RankBreakdown from={config.rankFrom} to={config.rankTo} priceOverrides={priceOverrides} /> : undefined}
         >
           <div className="flex gap-3">
             <Select id="build-rank-from" label="Rank Saat Ini" value={config.rankFrom} onChange={(v) => {
@@ -551,7 +515,7 @@ export default function BuildCatalog({ characters, onProductChange }: {
           } 
           subtitle="Harga per rank, dijumlahkan sesuai rentang pilihan" 
           price={prices.weapon}
-          footer={config.weaponTo > config.weaponFrom ? <RankBreakdown from={config.weaponFrom} to={config.weaponTo} /> : undefined}
+          footer={config.weaponTo > config.weaponFrom ? <RankBreakdown from={config.weaponFrom} to={config.weaponTo} priceOverrides={priceOverrides} /> : undefined}
         >
           <div className="flex flex-col gap-3">
             <div className="flex gap-3">
@@ -569,7 +533,7 @@ export default function BuildCatalog({ characters, onProductChange }: {
               <CheckRow
                 id="build-weapon-converter"
                 label="Bebas menggunakan converter bahan lain"
-                price={WEAPON_CONVERTER_DISCOUNT}
+                price={getEffectivePrice("build.weaponConverterDiscount", WEAPON_CONVERTER_DISCOUNT, priceOverrides)}
                 discount
                 checked={config.weaponConverter}
                 onToggle={() => set("weaponConverter", !config.weaponConverter)}
@@ -604,7 +568,14 @@ export default function BuildCatalog({ characters, onProductChange }: {
         >
           <div className="flex flex-col gap-1.5">
             {FORTE_SKILLS.map((s) => (
-              <CheckRow key={s.id} id={`build-forte-${s.id}`} label={s.label} price={s.price} checked={config.forte.includes(s.id)} onToggle={() => toggleForte(s.id)} />
+              <CheckRow
+                key={s.id}
+                id={`build-forte-${s.id}`}
+                label={s.label}
+                price={getEffectivePrice(`build.forte.${s.id}`, s.price, priceOverrides)}
+                checked={config.forte.includes(s.id)}
+                onToggle={() => toggleForte(s.id)}
+              />
             ))}
           </div>
         </BuildCard>
@@ -619,7 +590,7 @@ export default function BuildCatalog({ characters, onProductChange }: {
             <CheckRow
               id="build-echo-stats"
               label="Build Echo"
-              price={ECHO_BUILD_PRICE}
+              price={getEffectivePrice("build.echoBuild", ECHO_BUILD_PRICE, priceOverrides)}
               checked={config.echoBuild}
               onToggle={() => set("echoBuild", !config.echoBuild)}
             />

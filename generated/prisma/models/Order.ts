@@ -28,104 +28,190 @@ export type AggregateOrder = {
 
 export type OrderAvgAggregateOutputType = {
   totalAmount: number | null
+  discountAmount: number | null
+  progress: number | null
+  rating: number | null
 }
 
 export type OrderSumAggregateOutputType = {
   totalAmount: number | null
+  discountAmount: number | null
+  progress: number | null
+  rating: number | null
 }
 
 export type OrderMinAggregateOutputType = {
   id: string | null
   totalAmount: number | null
+  discountAmount: number | null
+  promoCodeId: string | null
+  userEmail: string | null
   status: string | null
+  progress: number | null
   paymentMethod: string | null
   loginMethod: string | null
   gameEmail: string | null
   gameServer: string | null
+  contactWhatsapp: string | null
+  customerNote: string | null
   paymentDeadline: Date | null
   paymentUrl: string | null
   paymentRef: string | null
+  rating: number | null
+  reviewText: string | null
+  proofImageUrl: string | null
+  completedAt: Date | null
+  assignedBoosterId: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type OrderMaxAggregateOutputType = {
   id: string | null
   totalAmount: number | null
+  discountAmount: number | null
+  promoCodeId: string | null
+  userEmail: string | null
   status: string | null
+  progress: number | null
   paymentMethod: string | null
   loginMethod: string | null
   gameEmail: string | null
   gameServer: string | null
+  contactWhatsapp: string | null
+  customerNote: string | null
   paymentDeadline: Date | null
   paymentUrl: string | null
   paymentRef: string | null
+  rating: number | null
+  reviewText: string | null
+  proofImageUrl: string | null
+  completedAt: Date | null
+  assignedBoosterId: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type OrderCountAggregateOutputType = {
   id: number
   totalAmount: number
+  discountAmount: number
+  promoCodeId: number
+  userEmail: number
   status: number
+  progress: number
   paymentMethod: number
   loginMethod: number
   gameEmail: number
   gameServer: number
+  contactWhatsapp: number
+  customerNote: number
   paymentDeadline: number
   paymentUrl: number
   paymentRef: number
+  rating: number
+  reviewText: number
+  proofImageUrl: number
+  completedAt: number
+  assignedBoosterId: number
+  metadata: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
 
 export type OrderAvgAggregateInputType = {
   totalAmount?: true
+  discountAmount?: true
+  progress?: true
+  rating?: true
 }
 
 export type OrderSumAggregateInputType = {
   totalAmount?: true
+  discountAmount?: true
+  progress?: true
+  rating?: true
 }
 
 export type OrderMinAggregateInputType = {
   id?: true
   totalAmount?: true
+  discountAmount?: true
+  promoCodeId?: true
+  userEmail?: true
   status?: true
+  progress?: true
   paymentMethod?: true
   loginMethod?: true
   gameEmail?: true
   gameServer?: true
+  contactWhatsapp?: true
+  customerNote?: true
   paymentDeadline?: true
   paymentUrl?: true
   paymentRef?: true
+  rating?: true
+  reviewText?: true
+  proofImageUrl?: true
+  completedAt?: true
+  assignedBoosterId?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type OrderMaxAggregateInputType = {
   id?: true
   totalAmount?: true
+  discountAmount?: true
+  promoCodeId?: true
+  userEmail?: true
   status?: true
+  progress?: true
   paymentMethod?: true
   loginMethod?: true
   gameEmail?: true
   gameServer?: true
+  contactWhatsapp?: true
+  customerNote?: true
   paymentDeadline?: true
   paymentUrl?: true
   paymentRef?: true
+  rating?: true
+  reviewText?: true
+  proofImageUrl?: true
+  completedAt?: true
+  assignedBoosterId?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type OrderCountAggregateInputType = {
   id?: true
   totalAmount?: true
+  discountAmount?: true
+  promoCodeId?: true
+  userEmail?: true
   status?: true
+  progress?: true
   paymentMethod?: true
   loginMethod?: true
   gameEmail?: true
   gameServer?: true
+  contactWhatsapp?: true
+  customerNote?: true
   paymentDeadline?: true
   paymentUrl?: true
   paymentRef?: true
+  rating?: true
+  reviewText?: true
+  proofImageUrl?: true
+  completedAt?: true
+  assignedBoosterId?: true
+  metadata?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -218,15 +304,28 @@ export type OrderGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type OrderGroupByOutputType = {
   id: string
   totalAmount: number
+  discountAmount: number
+  promoCodeId: string | null
+  userEmail: string | null
   status: string
+  progress: number
   paymentMethod: string
   loginMethod: string
   gameEmail: string
   gameServer: string
+  contactWhatsapp: string
+  customerNote: string | null
   paymentDeadline: Date
   paymentUrl: string | null
   paymentRef: string | null
+  rating: number | null
+  reviewText: string | null
+  proofImageUrl: string | null
+  completedAt: Date | null
+  assignedBoosterId: string | null
+  metadata: runtime.JsonValue | null
   createdAt: Date
+  updatedAt: Date
   _count: OrderCountAggregateOutputType | null
   _avg: OrderAvgAggregateOutputType | null
   _sum: OrderSumAggregateOutputType | null
@@ -255,30 +354,60 @@ export type OrderWhereInput = {
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   id?: Prisma.StringFilter<"Order"> | string
   totalAmount?: Prisma.IntFilter<"Order"> | number
+  discountAmount?: Prisma.IntFilter<"Order"> | number
+  promoCodeId?: Prisma.StringNullableFilter<"Order"> | string | null
+  userEmail?: Prisma.StringNullableFilter<"Order"> | string | null
   status?: Prisma.StringFilter<"Order"> | string
+  progress?: Prisma.IntFilter<"Order"> | number
   paymentMethod?: Prisma.StringFilter<"Order"> | string
   loginMethod?: Prisma.StringFilter<"Order"> | string
   gameEmail?: Prisma.StringFilter<"Order"> | string
   gameServer?: Prisma.StringFilter<"Order"> | string
+  contactWhatsapp?: Prisma.StringFilter<"Order"> | string
+  customerNote?: Prisma.StringNullableFilter<"Order"> | string | null
   paymentDeadline?: Prisma.DateTimeFilter<"Order"> | Date | string
   paymentUrl?: Prisma.StringNullableFilter<"Order"> | string | null
   paymentRef?: Prisma.StringNullableFilter<"Order"> | string | null
+  rating?: Prisma.IntNullableFilter<"Order"> | number | null
+  reviewText?: Prisma.StringNullableFilter<"Order"> | string | null
+  proofImageUrl?: Prisma.StringNullableFilter<"Order"> | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  assignedBoosterId?: Prisma.StringNullableFilter<"Order"> | string | null
+  metadata?: Prisma.JsonNullableFilter<"Order">
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  promoCode?: Prisma.XOR<Prisma.PromoCodeNullableScalarRelationFilter, Prisma.PromoCodeWhereInput> | null
+  assignedBooster?: Prisma.XOR<Prisma.BoosterNullableScalarRelationFilter, Prisma.BoosterWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
 }
 
 export type OrderOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  promoCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  userEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   loginMethod?: Prisma.SortOrder
   gameEmail?: Prisma.SortOrder
   gameServer?: Prisma.SortOrder
+  contactWhatsapp?: Prisma.SortOrder
+  customerNote?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentDeadline?: Prisma.SortOrder
   paymentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  rating?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewText?: Prisma.SortOrderInput | Prisma.SortOrder
+  proofImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedBoosterId?: Prisma.SortOrderInput | Prisma.SortOrder
+  metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  promoCode?: Prisma.PromoCodeOrderByWithRelationInput
+  assignedBooster?: Prisma.BoosterOrderByWithRelationInput
   items?: Prisma.OrderItemOrderByRelationAggregateInput
 }
 
@@ -288,30 +417,58 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.OrderWhereInput[]
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   totalAmount?: Prisma.IntFilter<"Order"> | number
+  discountAmount?: Prisma.IntFilter<"Order"> | number
+  promoCodeId?: Prisma.StringNullableFilter<"Order"> | string | null
+  userEmail?: Prisma.StringNullableFilter<"Order"> | string | null
   status?: Prisma.StringFilter<"Order"> | string
+  progress?: Prisma.IntFilter<"Order"> | number
   paymentMethod?: Prisma.StringFilter<"Order"> | string
   loginMethod?: Prisma.StringFilter<"Order"> | string
   gameEmail?: Prisma.StringFilter<"Order"> | string
   gameServer?: Prisma.StringFilter<"Order"> | string
+  contactWhatsapp?: Prisma.StringFilter<"Order"> | string
+  customerNote?: Prisma.StringNullableFilter<"Order"> | string | null
   paymentDeadline?: Prisma.DateTimeFilter<"Order"> | Date | string
   paymentUrl?: Prisma.StringNullableFilter<"Order"> | string | null
   paymentRef?: Prisma.StringNullableFilter<"Order"> | string | null
+  rating?: Prisma.IntNullableFilter<"Order"> | number | null
+  reviewText?: Prisma.StringNullableFilter<"Order"> | string | null
+  proofImageUrl?: Prisma.StringNullableFilter<"Order"> | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  assignedBoosterId?: Prisma.StringNullableFilter<"Order"> | string | null
+  metadata?: Prisma.JsonNullableFilter<"Order">
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  promoCode?: Prisma.XOR<Prisma.PromoCodeNullableScalarRelationFilter, Prisma.PromoCodeWhereInput> | null
+  assignedBooster?: Prisma.XOR<Prisma.BoosterNullableScalarRelationFilter, Prisma.BoosterWhereInput> | null
   items?: Prisma.OrderItemListRelationFilter
 }, "id">
 
 export type OrderOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  promoCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  userEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   loginMethod?: Prisma.SortOrder
   gameEmail?: Prisma.SortOrder
   gameServer?: Prisma.SortOrder
+  contactWhatsapp?: Prisma.SortOrder
+  customerNote?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentDeadline?: Prisma.SortOrder
   paymentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   paymentRef?: Prisma.SortOrderInput | Prisma.SortOrder
+  rating?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewText?: Prisma.SortOrderInput | Prisma.SortOrder
+  proofImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedBoosterId?: Prisma.SortOrderInput | Prisma.SortOrder
+  metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
   _avg?: Prisma.OrderAvgOrderByAggregateInput
   _max?: Prisma.OrderMaxOrderByAggregateInput
@@ -325,172 +482,411 @@ export type OrderScalarWhereWithAggregatesInput = {
   NOT?: Prisma.OrderScalarWhereWithAggregatesInput | Prisma.OrderScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Order"> | string
   totalAmount?: Prisma.IntWithAggregatesFilter<"Order"> | number
+  discountAmount?: Prisma.IntWithAggregatesFilter<"Order"> | number
+  promoCodeId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  userEmail?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  progress?: Prisma.IntWithAggregatesFilter<"Order"> | number
   paymentMethod?: Prisma.StringWithAggregatesFilter<"Order"> | string
   loginMethod?: Prisma.StringWithAggregatesFilter<"Order"> | string
   gameEmail?: Prisma.StringWithAggregatesFilter<"Order"> | string
   gameServer?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  contactWhatsapp?: Prisma.StringWithAggregatesFilter<"Order"> | string
+  customerNote?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   paymentDeadline?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   paymentUrl?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   paymentRef?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  rating?: Prisma.IntNullableWithAggregatesFilter<"Order"> | number | null
+  reviewText?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  proofImageUrl?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
+  assignedBoosterId?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  metadata?: Prisma.JsonNullableWithAggregatesFilter<"Order">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
 }
 
 export type OrderCreateInput = {
   id?: string
   totalAmount: number
+  discountAmount?: number
+  userEmail?: string | null
   status?: string
+  progress?: number
   paymentMethod?: string
   loginMethod?: string
   gameEmail?: string
   gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
   paymentDeadline?: Date | string
   paymentUrl?: string | null
   paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
+  updatedAt?: Date | string
+  promoCode?: Prisma.PromoCodeCreateNestedOneWithoutOrdersInput
+  assignedBooster?: Prisma.BoosterCreateNestedOneWithoutOrdersInput
   items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUncheckedCreateInput = {
   id?: string
   totalAmount: number
+  discountAmount?: number
+  promoCodeId?: string | null
+  userEmail?: string | null
   status?: string
+  progress?: number
   paymentMethod?: string
   loginMethod?: string
   gameEmail?: string
   gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
   paymentDeadline?: Date | string
   paymentUrl?: string | null
   paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  assignedBoosterId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
+  updatedAt?: Date | string
   items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
 }
 
 export type OrderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
   gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
   gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  promoCode?: Prisma.PromoCodeUpdateOneWithoutOrdersNestedInput
+  assignedBooster?: Prisma.BoosterUpdateOneWithoutOrdersNestedInput
   items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  promoCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
   gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
   gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedBoosterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
 }
 
 export type OrderCreateManyInput = {
   id?: string
   totalAmount: number
+  discountAmount?: number
+  promoCodeId?: string | null
+  userEmail?: string | null
   status?: string
+  progress?: number
   paymentMethod?: string
   loginMethod?: string
   gameEmail?: string
   gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
   paymentDeadline?: Date | string
   paymentUrl?: string | null
   paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  assignedBoosterId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type OrderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
   gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
   gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type OrderUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  promoCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
   gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
   gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedBoosterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OrderListRelationFilter = {
+  every?: Prisma.OrderWhereInput
+  some?: Prisma.OrderWhereInput
+  none?: Prisma.OrderWhereInput
+}
+
+export type OrderOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type OrderCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  promoCodeId?: Prisma.SortOrder
+  userEmail?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   loginMethod?: Prisma.SortOrder
   gameEmail?: Prisma.SortOrder
   gameServer?: Prisma.SortOrder
+  contactWhatsapp?: Prisma.SortOrder
+  customerNote?: Prisma.SortOrder
   paymentDeadline?: Prisma.SortOrder
   paymentUrl?: Prisma.SortOrder
   paymentRef?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
+  reviewText?: Prisma.SortOrder
+  proofImageUrl?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  assignedBoosterId?: Prisma.SortOrder
+  metadata?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type OrderAvgOrderByAggregateInput = {
   totalAmount?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
 }
 
 export type OrderMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  promoCodeId?: Prisma.SortOrder
+  userEmail?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   loginMethod?: Prisma.SortOrder
   gameEmail?: Prisma.SortOrder
   gameServer?: Prisma.SortOrder
+  contactWhatsapp?: Prisma.SortOrder
+  customerNote?: Prisma.SortOrder
   paymentDeadline?: Prisma.SortOrder
   paymentUrl?: Prisma.SortOrder
   paymentRef?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
+  reviewText?: Prisma.SortOrder
+  proofImageUrl?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  assignedBoosterId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type OrderMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   totalAmount?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  promoCodeId?: Prisma.SortOrder
+  userEmail?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   loginMethod?: Prisma.SortOrder
   gameEmail?: Prisma.SortOrder
   gameServer?: Prisma.SortOrder
+  contactWhatsapp?: Prisma.SortOrder
+  customerNote?: Prisma.SortOrder
   paymentDeadline?: Prisma.SortOrder
   paymentUrl?: Prisma.SortOrder
   paymentRef?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
+  reviewText?: Prisma.SortOrder
+  proofImageUrl?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  assignedBoosterId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type OrderSumOrderByAggregateInput = {
   totalAmount?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
+  progress?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
 }
 
 export type OrderScalarRelationFilter = {
   is?: Prisma.OrderWhereInput
   isNot?: Prisma.OrderWhereInput
+}
+
+export type OrderCreateNestedManyWithoutPromoCodeInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromoCodeInput, Prisma.OrderUncheckedCreateWithoutPromoCodeInput> | Prisma.OrderCreateWithoutPromoCodeInput[] | Prisma.OrderUncheckedCreateWithoutPromoCodeInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromoCodeInput | Prisma.OrderCreateOrConnectWithoutPromoCodeInput[]
+  createMany?: Prisma.OrderCreateManyPromoCodeInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUncheckedCreateNestedManyWithoutPromoCodeInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromoCodeInput, Prisma.OrderUncheckedCreateWithoutPromoCodeInput> | Prisma.OrderCreateWithoutPromoCodeInput[] | Prisma.OrderUncheckedCreateWithoutPromoCodeInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromoCodeInput | Prisma.OrderCreateOrConnectWithoutPromoCodeInput[]
+  createMany?: Prisma.OrderCreateManyPromoCodeInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUpdateManyWithoutPromoCodeNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromoCodeInput, Prisma.OrderUncheckedCreateWithoutPromoCodeInput> | Prisma.OrderCreateWithoutPromoCodeInput[] | Prisma.OrderUncheckedCreateWithoutPromoCodeInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromoCodeInput | Prisma.OrderCreateOrConnectWithoutPromoCodeInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPromoCodeInput | Prisma.OrderUpsertWithWhereUniqueWithoutPromoCodeInput[]
+  createMany?: Prisma.OrderCreateManyPromoCodeInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPromoCodeInput | Prisma.OrderUpdateWithWhereUniqueWithoutPromoCodeInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPromoCodeInput | Prisma.OrderUpdateManyWithWhereWithoutPromoCodeInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderUncheckedUpdateManyWithoutPromoCodeNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutPromoCodeInput, Prisma.OrderUncheckedCreateWithoutPromoCodeInput> | Prisma.OrderCreateWithoutPromoCodeInput[] | Prisma.OrderUncheckedCreateWithoutPromoCodeInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutPromoCodeInput | Prisma.OrderCreateOrConnectWithoutPromoCodeInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutPromoCodeInput | Prisma.OrderUpsertWithWhereUniqueWithoutPromoCodeInput[]
+  createMany?: Prisma.OrderCreateManyPromoCodeInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutPromoCodeInput | Prisma.OrderUpdateWithWhereUniqueWithoutPromoCodeInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutPromoCodeInput | Prisma.OrderUpdateManyWithWhereWithoutPromoCodeInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderCreateNestedManyWithoutAssignedBoosterInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutAssignedBoosterInput, Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput> | Prisma.OrderCreateWithoutAssignedBoosterInput[] | Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutAssignedBoosterInput | Prisma.OrderCreateOrConnectWithoutAssignedBoosterInput[]
+  createMany?: Prisma.OrderCreateManyAssignedBoosterInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUncheckedCreateNestedManyWithoutAssignedBoosterInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutAssignedBoosterInput, Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput> | Prisma.OrderCreateWithoutAssignedBoosterInput[] | Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutAssignedBoosterInput | Prisma.OrderCreateOrConnectWithoutAssignedBoosterInput[]
+  createMany?: Prisma.OrderCreateManyAssignedBoosterInputEnvelope
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+}
+
+export type OrderUpdateManyWithoutAssignedBoosterNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutAssignedBoosterInput, Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput> | Prisma.OrderCreateWithoutAssignedBoosterInput[] | Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutAssignedBoosterInput | Prisma.OrderCreateOrConnectWithoutAssignedBoosterInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutAssignedBoosterInput | Prisma.OrderUpsertWithWhereUniqueWithoutAssignedBoosterInput[]
+  createMany?: Prisma.OrderCreateManyAssignedBoosterInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutAssignedBoosterInput | Prisma.OrderUpdateWithWhereUniqueWithoutAssignedBoosterInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutAssignedBoosterInput | Prisma.OrderUpdateManyWithWhereWithoutAssignedBoosterInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+}
+
+export type OrderUncheckedUpdateManyWithoutAssignedBoosterNestedInput = {
+  create?: Prisma.XOR<Prisma.OrderCreateWithoutAssignedBoosterInput, Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput> | Prisma.OrderCreateWithoutAssignedBoosterInput[] | Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput[]
+  connectOrCreate?: Prisma.OrderCreateOrConnectWithoutAssignedBoosterInput | Prisma.OrderCreateOrConnectWithoutAssignedBoosterInput[]
+  upsert?: Prisma.OrderUpsertWithWhereUniqueWithoutAssignedBoosterInput | Prisma.OrderUpsertWithWhereUniqueWithoutAssignedBoosterInput[]
+  createMany?: Prisma.OrderCreateManyAssignedBoosterInputEnvelope
+  set?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  disconnect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  delete?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  connect?: Prisma.OrderWhereUniqueInput | Prisma.OrderWhereUniqueInput[]
+  update?: Prisma.OrderUpdateWithWhereUniqueWithoutAssignedBoosterInput | Prisma.OrderUpdateWithWhereUniqueWithoutAssignedBoosterInput[]
+  updateMany?: Prisma.OrderUpdateManyWithWhereWithoutAssignedBoosterInput | Prisma.OrderUpdateManyWithWhereWithoutAssignedBoosterInput[]
+  deleteMany?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
 }
 
 export type OrderCreateNestedOneWithoutItemsInput = {
@@ -507,32 +903,248 @@ export type OrderUpdateOneRequiredWithoutItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrderUpdateToOneWithWhereWithoutItemsInput, Prisma.OrderUpdateWithoutItemsInput>, Prisma.OrderUncheckedUpdateWithoutItemsInput>
 }
 
-export type OrderCreateWithoutItemsInput = {
+export type OrderCreateWithoutPromoCodeInput = {
   id?: string
   totalAmount: number
+  discountAmount?: number
+  userEmail?: string | null
   status?: string
+  progress?: number
   paymentMethod?: string
   loginMethod?: string
   gameEmail?: string
   gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
   paymentDeadline?: Date | string
   paymentUrl?: string | null
   paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedBooster?: Prisma.BoosterCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutPromoCodeInput = {
+  id?: string
+  totalAmount: number
+  discountAmount?: number
+  userEmail?: string | null
+  status?: string
+  progress?: number
+  paymentMethod?: string
+  loginMethod?: string
+  gameEmail?: string
+  gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
+  paymentDeadline?: Date | string
+  paymentUrl?: string | null
+  paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  assignedBoosterId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutPromoCodeInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPromoCodeInput, Prisma.OrderUncheckedCreateWithoutPromoCodeInput>
+}
+
+export type OrderCreateManyPromoCodeInputEnvelope = {
+  data: Prisma.OrderCreateManyPromoCodeInput | Prisma.OrderCreateManyPromoCodeInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutPromoCodeInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutPromoCodeInput, Prisma.OrderUncheckedUpdateWithoutPromoCodeInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutPromoCodeInput, Prisma.OrderUncheckedCreateWithoutPromoCodeInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutPromoCodeInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutPromoCodeInput, Prisma.OrderUncheckedUpdateWithoutPromoCodeInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutPromoCodeInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutPromoCodeInput>
+}
+
+export type OrderScalarWhereInput = {
+  AND?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+  OR?: Prisma.OrderScalarWhereInput[]
+  NOT?: Prisma.OrderScalarWhereInput | Prisma.OrderScalarWhereInput[]
+  id?: Prisma.StringFilter<"Order"> | string
+  totalAmount?: Prisma.IntFilter<"Order"> | number
+  discountAmount?: Prisma.IntFilter<"Order"> | number
+  promoCodeId?: Prisma.StringNullableFilter<"Order"> | string | null
+  userEmail?: Prisma.StringNullableFilter<"Order"> | string | null
+  status?: Prisma.StringFilter<"Order"> | string
+  progress?: Prisma.IntFilter<"Order"> | number
+  paymentMethod?: Prisma.StringFilter<"Order"> | string
+  loginMethod?: Prisma.StringFilter<"Order"> | string
+  gameEmail?: Prisma.StringFilter<"Order"> | string
+  gameServer?: Prisma.StringFilter<"Order"> | string
+  contactWhatsapp?: Prisma.StringFilter<"Order"> | string
+  customerNote?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentDeadline?: Prisma.DateTimeFilter<"Order"> | Date | string
+  paymentUrl?: Prisma.StringNullableFilter<"Order"> | string | null
+  paymentRef?: Prisma.StringNullableFilter<"Order"> | string | null
+  rating?: Prisma.IntNullableFilter<"Order"> | number | null
+  reviewText?: Prisma.StringNullableFilter<"Order"> | string | null
+  proofImageUrl?: Prisma.StringNullableFilter<"Order"> | string | null
+  completedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
+  assignedBoosterId?: Prisma.StringNullableFilter<"Order"> | string | null
+  metadata?: Prisma.JsonNullableFilter<"Order">
+  createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
+}
+
+export type OrderCreateWithoutAssignedBoosterInput = {
+  id?: string
+  totalAmount: number
+  discountAmount?: number
+  userEmail?: string | null
+  status?: string
+  progress?: number
+  paymentMethod?: string
+  loginMethod?: string
+  gameEmail?: string
+  gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
+  paymentDeadline?: Date | string
+  paymentUrl?: string | null
+  paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  promoCode?: Prisma.PromoCodeCreateNestedOneWithoutOrdersInput
+  items?: Prisma.OrderItemCreateNestedManyWithoutOrderInput
+}
+
+export type OrderUncheckedCreateWithoutAssignedBoosterInput = {
+  id?: string
+  totalAmount: number
+  discountAmount?: number
+  promoCodeId?: string | null
+  userEmail?: string | null
+  status?: string
+  progress?: number
+  paymentMethod?: string
+  loginMethod?: string
+  gameEmail?: string
+  gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
+  paymentDeadline?: Date | string
+  paymentUrl?: string | null
+  paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.OrderItemUncheckedCreateNestedManyWithoutOrderInput
+}
+
+export type OrderCreateOrConnectWithoutAssignedBoosterInput = {
+  where: Prisma.OrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrderCreateWithoutAssignedBoosterInput, Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput>
+}
+
+export type OrderCreateManyAssignedBoosterInputEnvelope = {
+  data: Prisma.OrderCreateManyAssignedBoosterInput | Prisma.OrderCreateManyAssignedBoosterInput[]
+  skipDuplicates?: boolean
+}
+
+export type OrderUpsertWithWhereUniqueWithoutAssignedBoosterInput = {
+  where: Prisma.OrderWhereUniqueInput
+  update: Prisma.XOR<Prisma.OrderUpdateWithoutAssignedBoosterInput, Prisma.OrderUncheckedUpdateWithoutAssignedBoosterInput>
+  create: Prisma.XOR<Prisma.OrderCreateWithoutAssignedBoosterInput, Prisma.OrderUncheckedCreateWithoutAssignedBoosterInput>
+}
+
+export type OrderUpdateWithWhereUniqueWithoutAssignedBoosterInput = {
+  where: Prisma.OrderWhereUniqueInput
+  data: Prisma.XOR<Prisma.OrderUpdateWithoutAssignedBoosterInput, Prisma.OrderUncheckedUpdateWithoutAssignedBoosterInput>
+}
+
+export type OrderUpdateManyWithWhereWithoutAssignedBoosterInput = {
+  where: Prisma.OrderScalarWhereInput
+  data: Prisma.XOR<Prisma.OrderUpdateManyMutationInput, Prisma.OrderUncheckedUpdateManyWithoutAssignedBoosterInput>
+}
+
+export type OrderCreateWithoutItemsInput = {
+  id?: string
+  totalAmount: number
+  discountAmount?: number
+  userEmail?: string | null
+  status?: string
+  progress?: number
+  paymentMethod?: string
+  loginMethod?: string
+  gameEmail?: string
+  gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
+  paymentDeadline?: Date | string
+  paymentUrl?: string | null
+  paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  promoCode?: Prisma.PromoCodeCreateNestedOneWithoutOrdersInput
+  assignedBooster?: Prisma.BoosterCreateNestedOneWithoutOrdersInput
 }
 
 export type OrderUncheckedCreateWithoutItemsInput = {
   id?: string
   totalAmount: number
+  discountAmount?: number
+  promoCodeId?: string | null
+  userEmail?: string | null
   status?: string
+  progress?: number
   paymentMethod?: string
   loginMethod?: string
   gameEmail?: string
   gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
   paymentDeadline?: Date | string
   paymentUrl?: string | null
   paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  assignedBoosterId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type OrderCreateOrConnectWithoutItemsInput = {
@@ -554,29 +1166,267 @@ export type OrderUpdateToOneWithWhereWithoutItemsInput = {
 export type OrderUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
   gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
   gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  promoCode?: Prisma.PromoCodeUpdateOneWithoutOrdersNestedInput
+  assignedBooster?: Prisma.BoosterUpdateOneWithoutOrdersNestedInput
 }
 
 export type OrderUncheckedUpdateWithoutItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  promoCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
   gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
   gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedBoosterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OrderCreateManyPromoCodeInput = {
+  id?: string
+  totalAmount: number
+  discountAmount?: number
+  userEmail?: string | null
+  status?: string
+  progress?: number
+  paymentMethod?: string
+  loginMethod?: string
+  gameEmail?: string
+  gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
+  paymentDeadline?: Date | string
+  paymentUrl?: string | null
+  paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  assignedBoosterId?: string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OrderUpdateWithoutPromoCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedBooster?: Prisma.BoosterUpdateOneWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutPromoCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedBoosterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateManyWithoutPromoCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  assignedBoosterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type OrderCreateManyAssignedBoosterInput = {
+  id?: string
+  totalAmount: number
+  discountAmount?: number
+  promoCodeId?: string | null
+  userEmail?: string | null
+  status?: string
+  progress?: number
+  paymentMethod?: string
+  loginMethod?: string
+  gameEmail?: string
+  gameServer?: string
+  contactWhatsapp?: string
+  customerNote?: string | null
+  paymentDeadline?: Date | string
+  paymentUrl?: string | null
+  paymentRef?: string | null
+  rating?: number | null
+  reviewText?: string | null
+  proofImageUrl?: string | null
+  completedAt?: Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type OrderUpdateWithoutAssignedBoosterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  promoCode?: Prisma.PromoCodeUpdateOneWithoutOrdersNestedInput
+  items?: Prisma.OrderItemUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateWithoutAssignedBoosterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  promoCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+}
+
+export type OrderUncheckedUpdateManyWithoutAssignedBoosterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  totalAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  discountAmount?: Prisma.IntFieldUpdateOperationsInput | number
+  promoCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  progress?: Prisma.IntFieldUpdateOperationsInput | number
+  paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  loginMethod?: Prisma.StringFieldUpdateOperationsInput | string
+  gameEmail?: Prisma.StringFieldUpdateOperationsInput | string
+  gameServer?: Prisma.StringFieldUpdateOperationsInput | string
+  contactWhatsapp?: Prisma.StringFieldUpdateOperationsInput | string
+  customerNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentRef?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  proofImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  metadata?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -613,15 +1463,30 @@ export type OrderCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.Ext
 export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   totalAmount?: boolean
+  discountAmount?: boolean
+  promoCodeId?: boolean
+  userEmail?: boolean
   status?: boolean
+  progress?: boolean
   paymentMethod?: boolean
   loginMethod?: boolean
   gameEmail?: boolean
   gameServer?: boolean
+  contactWhatsapp?: boolean
+  customerNote?: boolean
   paymentDeadline?: boolean
   paymentUrl?: boolean
   paymentRef?: boolean
+  rating?: boolean
+  reviewText?: boolean
+  proofImageUrl?: boolean
+  completedAt?: boolean
+  assignedBoosterId?: boolean
+  metadata?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  promoCode?: boolean | Prisma.Order$promoCodeArgs<ExtArgs>
+  assignedBooster?: boolean | Prisma.Order$assignedBoosterArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
@@ -629,70 +1494,139 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
 export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   totalAmount?: boolean
+  discountAmount?: boolean
+  promoCodeId?: boolean
+  userEmail?: boolean
   status?: boolean
+  progress?: boolean
   paymentMethod?: boolean
   loginMethod?: boolean
   gameEmail?: boolean
   gameServer?: boolean
+  contactWhatsapp?: boolean
+  customerNote?: boolean
   paymentDeadline?: boolean
   paymentUrl?: boolean
   paymentRef?: boolean
+  rating?: boolean
+  reviewText?: boolean
+  proofImageUrl?: boolean
+  completedAt?: boolean
+  assignedBoosterId?: boolean
+  metadata?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  promoCode?: boolean | Prisma.Order$promoCodeArgs<ExtArgs>
+  assignedBooster?: boolean | Prisma.Order$assignedBoosterArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   totalAmount?: boolean
+  discountAmount?: boolean
+  promoCodeId?: boolean
+  userEmail?: boolean
   status?: boolean
+  progress?: boolean
   paymentMethod?: boolean
   loginMethod?: boolean
   gameEmail?: boolean
   gameServer?: boolean
+  contactWhatsapp?: boolean
+  customerNote?: boolean
   paymentDeadline?: boolean
   paymentUrl?: boolean
   paymentRef?: boolean
+  rating?: boolean
+  reviewText?: boolean
+  proofImageUrl?: boolean
+  completedAt?: boolean
+  assignedBoosterId?: boolean
+  metadata?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  promoCode?: boolean | Prisma.Order$promoCodeArgs<ExtArgs>
+  assignedBooster?: boolean | Prisma.Order$assignedBoosterArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
 
 export type OrderSelectScalar = {
   id?: boolean
   totalAmount?: boolean
+  discountAmount?: boolean
+  promoCodeId?: boolean
+  userEmail?: boolean
   status?: boolean
+  progress?: boolean
   paymentMethod?: boolean
   loginMethod?: boolean
   gameEmail?: boolean
   gameServer?: boolean
+  contactWhatsapp?: boolean
+  customerNote?: boolean
   paymentDeadline?: boolean
   paymentUrl?: boolean
   paymentRef?: boolean
+  rating?: boolean
+  reviewText?: boolean
+  proofImageUrl?: boolean
+  completedAt?: boolean
+  assignedBoosterId?: boolean
+  metadata?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "totalAmount" | "status" | "paymentMethod" | "loginMethod" | "gameEmail" | "gameServer" | "paymentDeadline" | "paymentUrl" | "paymentRef" | "createdAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "totalAmount" | "discountAmount" | "promoCodeId" | "userEmail" | "status" | "progress" | "paymentMethod" | "loginMethod" | "gameEmail" | "gameServer" | "contactWhatsapp" | "customerNote" | "paymentDeadline" | "paymentUrl" | "paymentRef" | "rating" | "reviewText" | "proofImageUrl" | "completedAt" | "assignedBoosterId" | "metadata" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  promoCode?: boolean | Prisma.Order$promoCodeArgs<ExtArgs>
+  assignedBooster?: boolean | Prisma.Order$assignedBoosterArgs<ExtArgs>
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   _count?: boolean | Prisma.OrderCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type OrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type OrderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  promoCode?: boolean | Prisma.Order$promoCodeArgs<ExtArgs>
+  assignedBooster?: boolean | Prisma.Order$assignedBoosterArgs<ExtArgs>
+}
+export type OrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  promoCode?: boolean | Prisma.Order$promoCodeArgs<ExtArgs>
+  assignedBooster?: boolean | Prisma.Order$assignedBoosterArgs<ExtArgs>
+}
 
 export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Order"
   objects: {
+    promoCode: Prisma.$PromoCodePayload<ExtArgs> | null
+    assignedBooster: Prisma.$BoosterPayload<ExtArgs> | null
     items: Prisma.$OrderItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     totalAmount: number
+    discountAmount: number
+    promoCodeId: string | null
+    userEmail: string | null
     status: string
+    progress: number
     paymentMethod: string
     loginMethod: string
     gameEmail: string
     gameServer: string
+    contactWhatsapp: string
+    customerNote: string | null
     paymentDeadline: Date
     paymentUrl: string | null
     paymentRef: string | null
+    rating: number | null
+    reviewText: string | null
+    proofImageUrl: string | null
+    completedAt: Date | null
+    assignedBoosterId: string | null
+    /**
+     * Detail konfigurasi non-quest (Build / End-Game / Maintenance / Multi-Service Cart), divalidasi server.
+     */
+    metadata: runtime.JsonValue | null
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["order"]>
   composites: {}
 }
@@ -1087,6 +2021,8 @@ readonly fields: OrderFieldRefs;
  */
 export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  promoCode<T extends Prisma.Order$promoCodeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$promoCodeArgs<ExtArgs>>): Prisma.Prisma__PromoCodeClient<runtime.Types.Result.GetResult<Prisma.$PromoCodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  assignedBooster<T extends Prisma.Order$assignedBoosterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$assignedBoosterArgs<ExtArgs>>): Prisma.Prisma__BoosterClient<runtime.Types.Result.GetResult<Prisma.$BoosterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Order$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1119,15 +2055,28 @@ export interface Prisma__OrderClient<T, Null = never, ExtArgs extends runtime.Ty
 export interface OrderFieldRefs {
   readonly id: Prisma.FieldRef<"Order", 'String'>
   readonly totalAmount: Prisma.FieldRef<"Order", 'Int'>
+  readonly discountAmount: Prisma.FieldRef<"Order", 'Int'>
+  readonly promoCodeId: Prisma.FieldRef<"Order", 'String'>
+  readonly userEmail: Prisma.FieldRef<"Order", 'String'>
   readonly status: Prisma.FieldRef<"Order", 'String'>
+  readonly progress: Prisma.FieldRef<"Order", 'Int'>
   readonly paymentMethod: Prisma.FieldRef<"Order", 'String'>
   readonly loginMethod: Prisma.FieldRef<"Order", 'String'>
   readonly gameEmail: Prisma.FieldRef<"Order", 'String'>
   readonly gameServer: Prisma.FieldRef<"Order", 'String'>
+  readonly contactWhatsapp: Prisma.FieldRef<"Order", 'String'>
+  readonly customerNote: Prisma.FieldRef<"Order", 'String'>
   readonly paymentDeadline: Prisma.FieldRef<"Order", 'DateTime'>
   readonly paymentUrl: Prisma.FieldRef<"Order", 'String'>
   readonly paymentRef: Prisma.FieldRef<"Order", 'String'>
+  readonly rating: Prisma.FieldRef<"Order", 'Int'>
+  readonly reviewText: Prisma.FieldRef<"Order", 'String'>
+  readonly proofImageUrl: Prisma.FieldRef<"Order", 'String'>
+  readonly completedAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly assignedBoosterId: Prisma.FieldRef<"Order", 'String'>
+  readonly metadata: Prisma.FieldRef<"Order", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
 }
     
 
@@ -1382,6 +2331,10 @@ export type OrderCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    */
   data: Prisma.OrderCreateManyInput | Prisma.OrderCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1452,6 +2405,10 @@ export type OrderUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many Orders to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrderIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1518,6 +2475,44 @@ export type OrderDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Orders to delete.
    */
   limit?: number
+}
+
+/**
+ * Order.promoCode
+ */
+export type Order$promoCodeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PromoCode
+   */
+  select?: Prisma.PromoCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PromoCode
+   */
+  omit?: Prisma.PromoCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PromoCodeInclude<ExtArgs> | null
+  where?: Prisma.PromoCodeWhereInput
+}
+
+/**
+ * Order.assignedBooster
+ */
+export type Order$assignedBoosterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Booster
+   */
+  select?: Prisma.BoosterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Booster
+   */
+  omit?: Prisma.BoosterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BoosterInclude<ExtArgs> | null
+  where?: Prisma.BoosterWhereInput
 }
 
 /**

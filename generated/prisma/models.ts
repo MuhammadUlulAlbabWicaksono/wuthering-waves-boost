@@ -10,6 +10,9 @@
  */
 export type * from './models/QuestCategory'
 export type * from './models/Quest'
+export type * from './models/PromoCode'
+export type * from './models/Booster'
+export type * from './models/ServicePriceConfig'
 export type * from './models/Order'
 export type * from './models/OrderItem'
 export type * from './models/Character'

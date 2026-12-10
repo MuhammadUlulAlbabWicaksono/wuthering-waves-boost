@@ -53,6 +53,9 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   QuestCategory: 'QuestCategory',
   Quest: 'Quest',
+  PromoCode: 'PromoCode',
+  Booster: 'Booster',
+  ServicePriceConfig: 'ServicePriceConfig',
   Order: 'Order',
   OrderItem: 'OrderItem',
   Character: 'Character'
@@ -104,18 +107,76 @@ export const QuestScalarFieldEnum = {
 export type QuestScalarFieldEnum = (typeof QuestScalarFieldEnum)[keyof typeof QuestScalarFieldEnum]
 
 
+export const PromoCodeScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  description: 'description',
+  discountType: 'discountType',
+  discountValue: 'discountValue',
+  maxDiscount: 'maxDiscount',
+  minOrderAmount: 'minOrderAmount',
+  maxUses: 'maxUses',
+  usedCount: 'usedCount',
+  validFrom: 'validFrom',
+  validUntil: 'validUntil',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PromoCodeScalarFieldEnum = (typeof PromoCodeScalarFieldEnum)[keyof typeof PromoCodeScalarFieldEnum]
+
+
+export const BoosterScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  discordTag: 'discordTag',
+  whatsapp: 'whatsapp',
+  specialty: 'specialty',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BoosterScalarFieldEnum = (typeof BoosterScalarFieldEnum)[keyof typeof BoosterScalarFieldEnum]
+
+
+export const ServicePriceConfigScalarFieldEnum = {
+  key: 'key',
+  label: 'label',
+  category: 'category',
+  price: 'price',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServicePriceConfigScalarFieldEnum = (typeof ServicePriceConfigScalarFieldEnum)[keyof typeof ServicePriceConfigScalarFieldEnum]
+
+
 export const OrderScalarFieldEnum = {
   id: 'id',
   totalAmount: 'totalAmount',
+  discountAmount: 'discountAmount',
+  promoCodeId: 'promoCodeId',
+  userEmail: 'userEmail',
   status: 'status',
+  progress: 'progress',
   paymentMethod: 'paymentMethod',
   loginMethod: 'loginMethod',
   gameEmail: 'gameEmail',
   gameServer: 'gameServer',
+  contactWhatsapp: 'contactWhatsapp',
+  customerNote: 'customerNote',
   paymentDeadline: 'paymentDeadline',
   paymentUrl: 'paymentUrl',
   paymentRef: 'paymentRef',
-  createdAt: 'createdAt'
+  rating: 'rating',
+  reviewText: 'reviewText',
+  proofImageUrl: 'proofImageUrl',
+  completedAt: 'completedAt',
+  assignedBoosterId: 'assignedBoosterId',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
@@ -151,6 +212,14 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -165,4 +234,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

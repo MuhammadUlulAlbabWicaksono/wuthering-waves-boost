@@ -1,11 +1,11 @@
 /**
- * ULTIMATE SEED — Satu-satunya skrip injeksi database.
+ * ULTIMATE SEED — Skrip injeksi & sinkronisasi katalog quest (NON-DESTRUKTIF).
  *
  * Alur:
- * 1. Wipe seluruh database (OrderItem → Order → Quest → QuestCategory)
- * 2. Inject 108 Core Quests (Main + Companion + Map Exploration) dari hardcode
- * 3. Inject Side Quests dari CSV (Wuthering_Waves_Side_Quest_Dictionary.csv)
- * 4. Inject Exploration Quests dari CSV (Wuthering_Waves_Exploration_Quest_Dictionary.csv)
+ * 1. Tidak menghapus tabel Order / OrderItem (aman untuk database yang sudah berjalan)
+ * 2. Upsert 108 Core Quests (Main + Companion + Map Exploration) dari hardcode
+ * 3. Upsert Side Quests dari CSV (Wuthering_Waves_Side_Quest_Dictionary.csv)
+ * 4. Upsert Exploration Quests dari CSV (Wuthering_Waves_Exploration_Quest_Dictionary.csv)
  *
  * Jalankan: npx tsx prisma/seed.ts
  */
@@ -51,6 +51,15 @@ async function getOrCreateCategoryId(regionOrLabel: string, type: CategoryType):
   }
 
   if (categoryCache.has(cleanName)) return categoryCache.get(cleanName)!;
+
+  const existing = await prisma.questCategory.findFirst({
+    where: { name: cleanName, type },
+    select: { id: true },
+  });
+  if (existing) {
+    categoryCache.set(cleanName, existing.id);
+    return existing.id;
+  }
 
   const cat = await prisma.questCategory.create({
     data: { name: cleanName, type }
@@ -211,14 +220,7 @@ const coreQuests: {
 
 // ─── Main Execution ───
 async function main() {
-  console.log('🔥 ULTIMATE SEED — Membersihkan seluruh database...');
-
-  // 1. Wipe Database
-  await prisma.orderItem.deleteMany();
-  await prisma.order.deleteMany();
-  await prisma.quest.deleteMany();
-  await prisma.questCategory.deleteMany();
-  console.log('✅ Database bersih.');
+  console.log('🔄 ULTIMATE SEED (SAFE UPSERT) — Menyinkronkan katalog quest tanpa menghapus pesanan...');
 
   let totalCreated = 0;
   let totalUpdated = 0;
@@ -233,13 +235,19 @@ async function main() {
       astriteReward: q.astriteReward,
     });
 
+    const existing = await prisma.quest.findUnique({
+      where: { name: q.name },
+      select: { priceOverride: true },
+    });
+    const preservedOverride = existing?.priceOverride ?? null;
+
     const result = await prisma.quest.upsert({
       where: { name: q.name },
       update: {
         region: q.region,
         astriteReward: q.astriteReward,
         categoryId,
-        flatPrice,
+        flatPrice: preservedOverride ?? flatPrice,
         isChain: false,
         isSequential: false,
       },
@@ -278,11 +286,19 @@ async function main() {
     const priceOverride = normalizePriceOverride(data['priceOverride']);
 
     const categoryId = await getOrCreateCategoryId(data['Region'], 'SIDE');
+    const existing = await prisma.quest.findUnique({
+      where: { name: data['Quest Name'] },
+      select: { priceOverride: true },
+    });
+    const effectiveOverride =
+      existing?.priceOverride !== null && existing?.priceOverride !== undefined
+        ? existing.priceOverride
+        : priceOverride;
     const flatPrice = calculateFlatPrice({
       name: data['Quest Name'],
       categoryType: 'SIDE',
       astriteReward,
-      priceOverride,
+      priceOverride: effectiveOverride,
     });
 
     const result = await prisma.quest.upsert({
@@ -292,7 +308,7 @@ async function main() {
         isChain,
         seriesName,
         astriteReward,
-        priceOverride,
+        priceOverride: effectiveOverride,
         flatPrice,
         categoryId,
         isSequential: false,
@@ -303,7 +319,7 @@ async function main() {
         isChain,
         seriesName,
         astriteReward,
-        priceOverride,
+        priceOverride: effectiveOverride,
         flatPrice,
         categoryId,
         isSequential: false,
@@ -334,11 +350,19 @@ async function main() {
     const priceOverride = normalizePriceOverride(data['priceOverride']);
 
     const categoryId = await getOrCreateCategoryId(data['Region'], 'EXPLORATION');
+    const existing = await prisma.quest.findUnique({
+      where: { name: data['Quest Name'] },
+      select: { priceOverride: true },
+    });
+    const effectiveOverride =
+      existing?.priceOverride !== null && existing?.priceOverride !== undefined
+        ? existing.priceOverride
+        : priceOverride;
     const flatPrice = calculateFlatPrice({
       name: data['Quest Name'],
       categoryType: 'EXPLORATION',
       astriteReward,
-      priceOverride,
+      priceOverride: effectiveOverride,
     });
 
     const result = await prisma.quest.upsert({
@@ -348,7 +372,7 @@ async function main() {
         isChain,
         seriesName,
         astriteReward,
-        priceOverride,
+        priceOverride: effectiveOverride,
         flatPrice,
         categoryId,
         isSequential: false,
@@ -359,7 +383,7 @@ async function main() {
         isChain,
         seriesName,
         astriteReward,
-        priceOverride,
+        priceOverride: effectiveOverride,
         flatPrice,
         categoryId,
         isSequential: false,

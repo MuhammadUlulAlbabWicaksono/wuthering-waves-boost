@@ -3,38 +3,38 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi | Apiao Boost",
-  description: "Bagaimana Apiao Boost mengumpulkan, menggunakan, dan melindungi data Anda.",
+  description: "Bagaimana Apiao Boost mengumpulkan, menggunakan, dan melindungi data pribadi serta akun game Anda.",
 };
 
 const SECTIONS = [
   {
     title: "1. Data yang Kami Kumpulkan",
-    body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    body: "Saat Anda melakukan pemesanan di Apiao Boost, kami hanya mengumpulkan informasi minimum yang diperlukan untuk memproses transaksi dan pengerjaan layanan, yaitu: email akun game, pilihan server game, Nomor WhatsApp aktif, catatan opsional (seperti username Discord atau jadwal bermain), serta rincian layanan yang dipesan. Apabila Anda masuk menggunakan Google, kami hanya membaca profil dasar (nama, email, foto profil) untuk keperluan sesi login.",
   },
   {
     title: "2. Penggunaan Data",
-    body: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    body: "Informasi yang dikumpulkan digunakan semata-mata untuk: (a) menerbitkan tagihan pembayaran melalui Midtrans, (b) menghubungi Anda melalui WhatsApp guna koordinasi akses login/OTP akun game setelah pembayaran berhasil, (c) menjalankan pengerjaan layanan joki sesuai pesanan Anda, dan (d) menampilkan status pengerjaan pesanan secara transparan.",
   },
   {
-    title: "3. Penyimpanan & Keamanan",
-    body: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+    title: "3. Perlindungan Data & Kerahasiaan",
+    body: "Pada halaman publik seperti Invoice dan Lacak Pesanan, alamat email dan Nomor WhatsApp Anda secara otomatis disamarkan (masked) agar tidak dapat dibaca secara utuh oleh pihak luar. Kami tidak pernah menyimpan kata sandi akun game maupun nomor kartu/rekening pembayaran Anda di server kami; seluruh proses pembayaran ditangani langsung oleh sistem terenkripsi Midtrans.",
   },
   {
-    title: "4. Berbagi dengan Pihak Ketiga",
-    body: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.",
+    title: "4. Penyimpanan Lokal (LocalStorage) & Layanan Pihak Ketiga",
+    body: "Website Apiao Boost menggunakan penyimpanan lokal pada peramban (localStorage) untuk mengingat pilihan layanan sementara sebelum Anda menyelesaikan checkout agar tidak hilang saat halaman dimuat ulang. Kami tidak menjual, menyewakan, atau membagikan data kontak pelanggan kepada pihak ketiga mana pun untuk tujuan pemasaran.",
   },
   {
-    title: "5. Hak Anda",
-    body: "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.",
+    title: "5. Hak Pelanggan",
+    body: "Anda berhak meminta pembaruan informasi kontak pada pesanan yang sedang aktif atau meminta penghapusan data kontak pribadi setelah seluruh pesanan selesai dikerjakan dengan menghubungi tim operasional resmi Apiao Boost.",
   },
 ];
 
 export default function KebijakanPrivasiPage() {
   return (
-    <main className="max-w-3xl mx-auto py-24 px-4 text-white">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-3">Legal</p>
+    <div className="max-w-3xl mx-auto py-28 px-4 sm:px-6 text-white">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-3">Legal · Apiao Boost</p>
       <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Kebijakan Privasi</h1>
-      <p className="text-sm text-slate-500 mb-12">Terakhir diperbarui: 3 Oktober 2026</p>
+      <p className="text-sm text-slate-400 mb-12">Komitmen perlindungan data pelanggan Apiao Boost</p>
 
       <div className="space-y-10">
         {SECTIONS.map((s) => (
@@ -52,6 +52,6 @@ export default function KebijakanPrivasiPage() {
         </Link>
         .
       </div>
-    </main>
+    </div>
   );
 }

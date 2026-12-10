@@ -10,11 +10,11 @@ const prismaClientSingleton = () => {
 
 declare global {
   // Naikkan versi key setiap kali schema berubah agar dev server tidak memakai client lama
-  var prisma_v3: undefined | ReturnType<typeof prismaClientSingleton>;
+  var prisma_v6: undefined | ReturnType<typeof prismaClientSingleton>;
 }
 
-const prisma = globalThis.prisma_v3 ?? prismaClientSingleton();
+const prisma = globalThis.prisma_v6 ?? prismaClientSingleton();
 
 export default prisma;
 
-if (process.env.NODE_ENV !== 'production') globalThis.prisma_v3 = prisma;
+if (process.env.NODE_ENV !== 'production') globalThis.prisma_v6 = prisma;

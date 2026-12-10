@@ -1,34 +1,94 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
+const STICKY_CHANGE_EVENT = 'apiao-sticky-state-change';
+
+/**
+ * Menyinkronkan state React dengan window.localStorage tanpa memanggil setState di dalam useEffect
+ * (bebas cascading render & mematuhi aturan React 19 / React Compiler).
+ * Saat SSR & hydration pertama, getServerSnapshot selalu mengembalikan defaultValue.
+ */
 export function useStickyState<T>(
-  defaultValue: T, 
+  defaultValue: T,
   key: string,
   serialize: (value: T) => string = JSON.stringify,
-  deserialize: (str: string) => T = JSON.parse
-): [T, React.Dispatch<React.SetStateAction<T>>] {
-  // Selalu gunakan defaultValue di render pertama (server/hydration)
-  const [value, setValue] = useState<T>(defaultValue);
-  const [isMounted, setIsMounted] = useState(false);
+  deserialize: (str: string) => T = JSON.parse,
+): [T, (next: T | ((prev: T) => T)) => void] {
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      if (typeof window === 'undefined') return () => {};
+      const onStorage = (e: StorageEvent) => {
+        if (e.key === null || e.key === key) onStoreChange();
+      };
+      const onCustom = (e: Event) => {
+        const detail = (e as CustomEvent<string>).detail;
+        if (!detail || detail === key) onStoreChange();
+      };
+      window.addEventListener('storage', onStorage);
+      window.addEventListener(STICKY_CHANGE_EVENT, onCustom);
+      return () => {
+        window.removeEventListener('storage', onStorage);
+        window.removeEventListener(STICKY_CHANGE_EVENT, onCustom);
+      };
+    },
+    [key],
+  );
 
-  // Setelah mount, ambil dari localStorage (Hanya berjalan di Client)
-  useEffect(() => {
-    setIsMounted(true);
-    const stickyValue = window.localStorage.getItem(key);
-    if (stickyValue !== null) {
+  const getRawSnapshot = useCallback(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }, [key]);
+
+  const raw = useSyncExternalStore(subscribe, getRawSnapshot, () => null);
+
+  let value: T = defaultValue;
+  if (raw !== null) {
+    try {
+      value = deserialize(raw);
+    } catch (e) {
+      console.error(`Gagal melakukan parse localStorage untuk key "${key}":`, e);
+      value = defaultValue;
+    }
+  }
+
+  const setValue = useCallback(
+    (next: T | ((prev: T) => T)) => {
+      if (typeof window === 'undefined') return;
+      let current: T = defaultValue;
       try {
-        setValue(deserialize(stickyValue));
-      } catch (e) {
-        console.error(`Gagal melakukan parse localStorage untuk key "${key}":`, e);
+        const existingRaw = window.localStorage.getItem(key);
+        if (existingRaw !== null) {
+          current = deserialize(existingRaw);
+        }
+      } catch {
+        current = defaultValue;
       }
-    }
-  }, [key]); // eslint-disable-next-line react-hooks/exhaustive-deps
 
-  // Setiap kali value berubah, simpan ke localStorage
-  useEffect(() => {
-    if (isMounted) {
-      window.localStorage.setItem(key, serialize(value));
-    }
-  }, [key, value, isMounted]); // eslint-disable-next-line react-hooks/exhaustive-deps
+      const resolved = typeof next === 'function' ? (next as (prev: T) => T)(current) : next;
+      try {
+        window.localStorage.setItem(key, serialize(resolved));
+        window.dispatchEvent(new CustomEvent(STICKY_CHANGE_EVENT, { detail: key }));
+      } catch (e) {
+        console.error(`Gagal menyimpan localStorage untuk key "${key}":`, e);
+      }
+    },
+    [key, defaultValue, serialize, deserialize],
+  );
 
   return [value, setValue];
+}
+
+export function clearStickyKeys(keys: string[]): void {
+  if (typeof window === 'undefined') return;
+  for (const key of keys) {
+    try {
+      window.localStorage.removeItem(key);
+      window.dispatchEvent(new CustomEvent(STICKY_CHANGE_EVENT, { detail: key }));
+    } catch {
+      // ignore storage quota / privacy errors
+    }
+  }
 }

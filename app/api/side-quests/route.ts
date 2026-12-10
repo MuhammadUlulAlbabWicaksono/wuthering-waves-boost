@@ -24,10 +24,11 @@ export async function GET() {
       summary,
       data,
     });
-  } catch (error: any) {
+  } catch (error) {
+    // Detail error (termasuk stack) hanya di log server, jangan dikirim ke klien
     console.error('Error fetching side quests:', error);
     return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to fetch side quests', stack: error?.stack },
+      { success: false, error: 'Failed to fetch side quests' },
       { status: 500 }
     );
   }

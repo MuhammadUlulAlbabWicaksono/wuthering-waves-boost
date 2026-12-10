@@ -8,33 +8,33 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   {
-    title: "1. Ketentuan Umum",
-    body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    title: "1. Cakupan Layanan",
+    body: "Apiao Boost menyediakan layanan bantuan pengerjaan konten dalam game Wuthering Waves secara manual (100% tanpa cheat, bot, makro ilegal, atau modifikasi klien), meliputi Eksplorasi Map, Penyelesaian Quest, Build Karakter, dan konten End-Game sesuai rincian pesanan yang tertera pada halaman Invoice resmi.",
   },
   {
-    title: "2. Akun & Keamanan",
-    body: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    title: "2. Keamanan Akun & Koordinasi Pengerjaan",
+    body: "Apiao Boost tidak pernah meminta atau menyimpan kata sandi akun game Anda melalui formulir website. Setelah pembayaran terkonfirmasi lunas, tim booster resmi kami akan menghubungi Nomor WhatsApp yang Anda cantumkan pada pesanan untuk melakukan koordinasi login atau kode verifikasi (OTP). Selama status pesanan sedang dikerjakan (PROCESSING), pelanggan dimohon tidak melakukan login ke dalam game tanpa konfirmasi terlebih dahulu agar progres tidak terputus.",
   },
   {
     title: "3. Pemesanan & Pembayaran",
-    body: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+    body: "Seluruh harga layanan dihitung secara otomatis oleh sistem server Apiao Boost dalam mata uang Rupiah (IDR) dan diproses melalui gerbang pembayaran resmi Midtrans. Tagihan yang belum dibayar hingga melewati batas waktu 24 jam akan otomatis kedaluwarsa (EXPIRED), dan pelanggan dapat membuat pesanan baru kapan saja melalui halaman katalog.",
   },
   {
-    title: "4. Pengembalian Dana",
-    body: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.",
+    title: "4. Kebijakan Pembatalan & Pengembalian Dana (Refund)",
+    body: "Pengembalian dana penuh hanya dapat diajukan apabila pesanan telah dibayar namun pengerjaan belum dimulai sama sekali oleh tim booster kami dalam waktu lebih dari 24 jam sejak konfirmasi akses akun diberikan. Apabila pengerjaan telah dimulai, pengembalian dana penuh tidak berlaku; namun jika terdapat kendala teknis dari pihak Apiao Boost yang membuat pesanan tidak dapat diselesaikan, pengembalian dana akan dihitung secara proporsional berdasarkan sisa layanan yang belum dikerjakan.",
   },
   {
-    title: "5. Perubahan Ketentuan",
-    body: "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae.",
+    title: "5. Pembatasan Tanggung Jawab & Perubahan Ketentuan",
+    body: "Pelanggan bertanggung jawab memastikan akun game tidak sedang dalam status pelanggaran sebelum diserahkan kepada kami, serta disarankan mengganti kata sandi secara berkala setelah pesanan selesai (COMPLETED). Apiao Boost berhak memperbarui Syarat & Ketentuan ini sewaktu-waktu, dan ketentuan yang berlaku pada suatu pesanan adalah ketentuan yang tercantum pada saat transaksi dibuat.",
   },
 ];
 
 export default function SyaratKetentuanPage() {
   return (
-    <main className="max-w-3xl mx-auto py-24 px-4 text-white">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-3">Legal</p>
+    <div className="max-w-3xl mx-auto py-28 px-4 sm:px-6 text-white">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400 mb-3">Legal · Apiao Boost</p>
       <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">Syarat &amp; Ketentuan</h1>
-      <p className="text-sm text-slate-500 mb-12">Terakhir diperbarui: 3 Oktober 2026</p>
+      <p className="text-sm text-slate-400 mb-12">Berlaku efektif untuk seluruh transaksi di Apiao Boost</p>
 
       <div className="space-y-10">
         {SECTIONS.map((s) => (
@@ -52,6 +52,6 @@ export default function SyaratKetentuanPage() {
         </Link>
         .
       </div>
-    </main>
+    </div>
   );
 }

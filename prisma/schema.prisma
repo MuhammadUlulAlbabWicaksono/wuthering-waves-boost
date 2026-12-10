@@ -43,19 +43,81 @@ model Quest {
   orderItems     OrderItem[]
 }
 
+model PromoCode {
+  id             String    @id @default(uuid())
+  code           String    @unique
+  description    String?
+  discountType   String    // "PERCENT" | "FIXED"
+  discountValue  Int
+  maxDiscount    Int?
+  minOrderAmount Int       @default(0)
+  maxUses        Int?
+  usedCount      Int       @default(0)
+  validFrom      DateTime  @default(now())
+  validUntil     DateTime?
+  isActive       Boolean   @default(true)
+  orders         Order[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([code, isActive])
+}
+
+model Booster {
+  id        String   @id @default(uuid())
+  name      String
+  discordTag String?
+  whatsapp  String?
+  specialty String?
+  isActive  Boolean  @default(true)
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ServicePriceConfig {
+  key       String   @id
+  label     String
+  category  String   // "BUILD" | "ENDGAME" | "MAINTENANCE"
+  price     Int
+  updatedAt DateTime @updatedAt
+}
+
 model Order {
-  id              String      @id @default(uuid())
-  totalAmount     Int
-  status          String      @default("PENDING")
-  paymentMethod   String      @default("")
-  loginMethod     String      @default("")
-  gameEmail       String      @default("")
-  gameServer      String      @default("")
-  paymentDeadline DateTime    @default(now())
-  paymentUrl      String?
-  paymentRef      String?
-  items           OrderItem[]
-  createdAt       DateTime    @default(now())
+  id                String      @id @default(uuid())
+  totalAmount       Int
+  discountAmount    Int         @default(0)
+  promoCodeId       String?
+  promoCode         PromoCode?  @relation(fields: [promoCodeId], references: [id])
+  userEmail         String?
+  status            String      @default("PENDING")
+  progress          Int         @default(0)
+  paymentMethod     String      @default("")
+  loginMethod       String      @default("")
+  gameEmail         String      @default("")
+  gameServer        String      @default("")
+  contactWhatsapp   String      @default("")
+  customerNote      String?
+  paymentDeadline   DateTime    @default(now())
+  paymentUrl        String?
+  paymentRef        String?
+  rating            Int?
+  reviewText        String?
+  proofImageUrl     String?
+  completedAt       DateTime?
+  assignedBoosterId String?
+  assignedBooster   Booster?    @relation(fields: [assignedBoosterId], references: [id])
+  /// Detail konfigurasi non-quest (Build / End-Game / Maintenance / Multi-Service Cart), divalidasi server.
+  metadata          Json?
+  items             OrderItem[]
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @default(now()) @updatedAt
+
+  @@index([status, createdAt])
+  @@index([promoCodeId])
+  @@index([userEmail, createdAt])
+  @@index([assignedBoosterId])
+  @@index([status, completedAt])
 }
 
 model OrderItem {
@@ -65,6 +127,8 @@ model OrderItem {
   questId            String
   quest              Quest    @relation(fields: [questId], references: [id])
   priceAtTimeOfOrder Int
+
+  @@index([orderId])
 }
 
 /// Sonata utama / elemen Resonator
