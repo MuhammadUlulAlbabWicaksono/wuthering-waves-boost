@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { signIn, useSession, signOut } from "next-auth/react";
 import {
   Menu,
@@ -26,6 +27,7 @@ export default function Navbar() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!isLoginOpen && !isSidebarOpen) return;
@@ -257,14 +259,28 @@ export default function Navbar() {
       </aside>
 
       {/* Modal Login Google */}
-      {isLoginOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="navbar-login-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
-        >
-          <div className="w-full max-w-md bg-[#11151E] border border-white/[0.1] rounded-2xl overflow-hidden flex flex-col relative">
+      <AnimatePresence>
+        {isLoginOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="navbar-login-title"
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setIsLoginOpen(false);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          >
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97, y: 6 }}
+              transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+              className="w-full max-w-md bg-[#11151E] border border-white/[0.1] rounded-2xl overflow-hidden flex flex-col relative shadow-2xl"
+            >
             <button
               type="button"
               aria-label="Tutup dialog masuk"
@@ -308,9 +324,10 @@ export default function Navbar() {
                 Masuk dengan Google
               </button>
             </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

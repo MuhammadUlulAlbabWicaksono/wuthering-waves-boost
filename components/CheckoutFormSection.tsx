@@ -94,7 +94,7 @@ export default function CheckoutFormSection({
               placeholder="email@example.com"
               value={accountEmail}
               onChange={(e) => onAccountEmailChange(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
             />
           </div>
           <div>
@@ -125,15 +125,16 @@ export default function CheckoutFormSection({
             <input
               id={`${idPrefix}-whatsapp`}
               type="tel"
+              inputMode="tel"
               placeholder="081234567890"
               value={contactWhatsapp}
               onChange={(e) => onContactWhatsappChange(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
             />
           </div>
           <div>
-            <label htmlFor={`${idPrefix}-note`} className="block text-xs font-semibold text-slate-100 mb-1.5">
-              ID Discord / Catatan Tambahan <span className="text-slate-400 font-normal">(Opsional)</span>
+            <label htmlFor={`${idPrefix}-note`} className="block text-xs font-semibold text-[#F4F2EC] mb-1.5">
+              ID Discord / Catatan Tambahan <span className="text-[#9CA6BA] font-normal">(Opsional)</span>
             </label>
             <input
               id={`${idPrefix}-note`}
@@ -142,7 +143,7 @@ export default function CheckoutFormSection({
               placeholder="Contoh: Discord username / jam online"
               value={customerNote}
               onChange={(e) => onCustomerNoteChange(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
             />
           </div>
         </div>
@@ -151,8 +152,8 @@ export default function CheckoutFormSection({
       {/* ─── KODE PROMO ─── */}
       <div className={cardClass}>
         <h2 className={`${headingClass} mb-3`}>
-          <Tag className="h-4 w-4 text-cyan-400" />
-          Kode Promo <span className="text-slate-400 font-normal normal-case tracking-normal text-xs">(Opsional)</span>
+          <Tag className="h-4 w-4 text-[#E5B95C]" />
+          Kode Promo <span className="text-[#9CA6BA] font-normal normal-case tracking-normal text-xs">(Opsional)</span>
         </h2>
         <div className="flex flex-col sm:flex-row gap-3">
           <label htmlFor={`${idPrefix}-promo-code`} className="sr-only">
@@ -161,10 +162,12 @@ export default function CheckoutFormSection({
           <input
             id={`${idPrefix}-promo-code`}
             type="text"
+            autoCapitalize="characters"
+            autoCorrect="off"
             value={promoInput}
             onChange={(e) => onPromoInputChange(e.target.value.toUpperCase())}
             placeholder="Masukkan kode promo (contoh: WUWA10)"
-            className="flex-1 rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-sm font-mono uppercase text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
+            className="flex-1 rounded-lg border border-white/10 bg-[#090B10] px-3.5 py-2.5 text-sm font-mono uppercase text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
           />
           {activePromoCode ? (
             <button

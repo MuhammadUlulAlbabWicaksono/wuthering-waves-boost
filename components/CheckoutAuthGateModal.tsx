@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { signIn } from "next-auth/react";
 import { ShieldCheck, X } from "lucide-react";
 
@@ -12,6 +13,8 @@ export default function CheckoutAuthGateModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const prefersReducedMotion = useReducedMotion();
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -21,21 +24,34 @@ export default function CheckoutAuthGateModal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
 
-  if (!open) return null;
-
   const handleGoogleLogin = () => {
     const callbackUrl = typeof window !== "undefined" ? window.location.href : "/dashboard";
     signIn("google", { callbackUrl });
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="checkout-auth-gate-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
-    >
-      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#11151E] text-[#F4F2EC] shadow-2xl overflow-hidden relative">
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="checkout-auth-gate-title"
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+          transition={{ duration: 0.16, ease: "easeOut" }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+        >
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97, y: 6 }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+            className="w-full max-w-md rounded-2xl border border-white/10 bg-[#11151E] text-[#F4F2EC] shadow-2xl overflow-hidden relative"
+          >
         <button
           type="button"
           aria-label="Tutup dialog login checkout"
@@ -110,7 +126,9 @@ export default function CheckoutAuthGateModal({
             </button>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

@@ -2,9 +2,9 @@
 
 import { useState, useCallback, useMemo, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import { useSession } from "next-auth/react";
-import { Plus, X, Check, MousePointerClick, ShoppingCart, AlertTriangle, LogIn } from "lucide-react";
+import { Plus, X, Check, MousePointerClick, ShoppingCart, LogIn } from "lucide-react";
 import toast from "react-hot-toast";
 import { CHARACTERS_BY_ELEMENT, type Sonata } from "@/lib/data/characters";
 import { HOLOGRAM_BOSSES } from "@/lib/data/bosses";
@@ -15,6 +15,7 @@ import { useCart } from "@/context/CartContext";
 import CartDrawer from "@/components/CartDrawer";
 import CheckoutAuthGateModal from "@/components/CheckoutAuthGateModal";
 import CheckoutFormSection from "@/components/CheckoutFormSection";
+import OrderConfirmModal from "@/components/OrderConfirmModal";
 import {
   AtmosphericBackdrop,
   BossEmblem,
@@ -396,6 +397,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
   const { status: authStatus } = useSession();
   const { addItem, itemCount, setIsOpen: setCartOpen } = useCart();
 
@@ -728,22 +730,39 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
           </p>
         </div>
 
-        {/* ─── Mode Tabs ─── */}
+        {/* ─── Mode Tabs (Sliding layoutId pill) ─── */}
         <div className="flex flex-wrap gap-2">
-          {modes.map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => switchMode(mode)}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 border cursor-pointer ${activeMode === mode
-                ? "bg-[#E5B95C] text-[#090B10] border-[#E5B95C] font-bold"
-                : "bg-[#11151E] hover:bg-[#181E2B] text-[#9CA6BA] hover:text-[#F4F2EC] border-white/[0.08]"
+          {modes.map((mode) => {
+            const isActive = activeMode === mode;
+            return (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => switchMode(mode)}
+                className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-150 border cursor-pointer active:scale-[0.98] ${
+                  isActive
+                    ? "text-[#090B10] border-[#E5B95C] font-bold"
+                    : "bg-[#11151E] hover:bg-[#181E2B] text-[#9CA6BA] hover:text-[#F4F2EC] border-white/[0.08]"
                 }`}
-            >
-              {MODE_ICONS[mode]}
-              {mode}
-            </button>
-          ))}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="planner-mode-pill"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 520, damping: 38 }
+                    }
+                    className="absolute inset-0 rounded-[11px] bg-[#E5B95C]"
+                  />
+                )}
+                <span className="relative z-10 flex items-center gap-2">
+                  {MODE_ICONS[mode]}
+                  {mode}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* ─── TACTICAL HOLOGRAM (Hologram only, above Character Roster) ─── */}
@@ -973,7 +992,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
         {/* ─── STICKY FOOTER NAVIGASI PESANAN ─── */}
       </div>
 
-      <div className="fixed bottom-0 left-0 w-full z-50 border-t border-white/[0.1] bg-[#0D1119]/95 backdrop-blur-md py-2.5 sm:py-3.5">
+      <div className="fixed bottom-0 left-0 w-full z-50 border-t border-white/[0.1] bg-[#0D1119]/95 backdrop-blur-md pt-2.5 sm:pt-3.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:pb-[calc(0.875rem+env(safe-area-inset-bottom))]">
         <div className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6">
           <div className="flex flex-col min-w-0">
             <span className="text-[#9CA6BA] text-[11px] sm:text-xs font-medium truncate">
@@ -1027,100 +1046,19 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
         </div>
       </div>
 
-      {/* ─── MODAL KONFIRMASI ORDER ─── */}
-      {isConfirmOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="plan-confirm-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
-        >
-          <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden">
-            {/* Modal Header */}
-            <div className="bg-slate-800 px-6 py-4 flex items-center justify-between">
-              <h3 id="plan-confirm-title" className="text-lg font-bold text-white flex items-center gap-2">
-                <ShoppingCart className="h-5 w-5" />
-                KONFIRMASI ORDER
-              </h3>
-              <button type="button" aria-label="Tutup konfirmasi order" onClick={() => setIsConfirmOpen(false)} className="text-slate-400 hover:text-white transition-colors">
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-6 space-y-4">
-              {/* Order Summary */}
-              <div className="space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Ringkasan Pesanan</h4>
-                <div className="rounded-lg border border-slate-200 bg-slate-50 divide-y divide-slate-200">
-                  {orderSummaryItems.map((item, idx) => (
-                    <div key={idx} className="flex items-center justify-between px-4 py-2.5">
-                      <span className="text-sm text-slate-600">{item.label}</span>
-                      <span className="text-sm font-semibold text-slate-800">{item.detail}</span>
-                    </div>
-                  ))}
-                  {activePromoCode && activePromoDiscount > 0 && (
-                    <div className="flex items-center justify-between px-4 py-2.5">
-                      <span className="text-sm text-emerald-700 font-medium">Promo ({activePromoCode})</span>
-                      <span className="text-sm font-bold text-emerald-600">
-                        -{new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(activePromoDiscount)}
-                      </span>
-                    </div>
-                  )}
-                  <div className="flex items-center justify-between px-4 py-2.5">
-                    <span className="text-sm text-slate-600">Metode Pembayaran</span>
-                    <span className="text-sm font-semibold text-blue-600">{paymentMethod}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Total */}
-              <div className="flex items-center justify-between rounded-lg bg-blue-50 border border-blue-200 px-4 py-3">
-                <span className="text-sm font-semibold text-slate-700">Total Pembayaran</span>
-                <span className="text-xl font-bold text-blue-700">{new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(finalPayablePrice)}</span>
-              </div>
-
-              {/* T&C Warning */}
-              <div className="flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3">
-                <AlertTriangle className="h-4 w-4 text-amber-500 mt-0.5 shrink-0" />
-                <p className="text-xs text-amber-700 leading-relaxed">
-                  Dengan menekan &quot;BELI SEKARANG&quot;, Anda menyetujui{" "}
-                  <Link href="/syarat-ketentuan" target="_blank" className="font-semibold underline hover:text-amber-900">
-                    Syarat &amp; Ketentuan
-                  </Link>{" "}
-                  Apiao Boost. Proses joki dimulai setelah pembayaran berhasil dikonfirmasi.
-                </p>
-              </div>
-
-              {/* Buttons */}
-              <div className="flex gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setIsConfirmOpen(false)}
-                  className="flex-1 rounded-xl border border-slate-300 bg-white py-3 text-sm font-bold text-slate-600 hover:bg-slate-50 transition-colors"
-                >
-                  BATAL
-                </button>
-                <button
-                  type="button"
-                  onClick={handleConfirmPurchase}
-                  disabled={isSubmitting}
-                  className="flex-1 rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-500 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                >
-                  {isSubmitting ? (
-                    <span className="inline-block h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <ShoppingCart className="h-4 w-4" />
-                      BELI SEKARANG
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* ─── MODAL KONFIRMASI ORDER (Obsidian Resonance + AnimatePresence) ─── */}
+      <OrderConfirmModal
+        open={isConfirmOpen}
+        titleId="plan-confirm-title"
+        rows={orderSummaryItems}
+        promoCode={activePromoCode}
+        promoDiscount={activePromoDiscount}
+        paymentMethod={paymentMethod}
+        finalPayablePrice={finalPayablePrice}
+        isSubmitting={isSubmitting}
+        onClose={() => setIsConfirmOpen(false)}
+        onConfirm={handleConfirmPurchase}
+      />
 
       <CheckoutAuthGateModal open={isAuthGateOpen} onClose={() => setIsAuthGateOpen(false)} />
 
@@ -1139,8 +1077,8 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
 export default function PlannerClient({ priceOverrides }: { priceOverrides?: PriceOverrideMap }) {
   return (
     <Suspense fallback={
-      <div className="flex min-h-screen items-center justify-center bg-slate-900 text-white">
-        Loading...
+      <div className="flex min-h-screen items-center justify-center bg-[#090B10] text-[#F4F2EC]">
+        Memuat planner...
       </div>
     }>
       <PlannerContent priceOverrides={priceOverrides} />

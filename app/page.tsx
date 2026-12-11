@@ -3,6 +3,7 @@ import { extractServiceItemsFromOrder } from "@/lib/order-summary";
 import { getServicePriceOverrides } from "@/lib/pricing-server";
 import type { PriceOverrideMap } from "@/lib/pricing";
 import LandingClient, {
+  type PublicPromoDTO,
   type PublicStatsDTO,
   type PublicTestimonialDTO,
 } from "@/components/LandingClient";
@@ -17,43 +18,87 @@ export default async function HomePage() {
   };
   let testimonials: PublicTestimonialDTO[] = [];
   let priceOverrides: PriceOverrideMap = {};
+  let activePromo: PublicPromoDTO | null = null;
 
   try {
-    const [completedCount, ratingAgg, recentCompleted, overrides] = await Promise.all([
-      prisma.order.count({ where: { status: "COMPLETED" } }),
-      prisma.order.aggregate({
-        where: { status: "COMPLETED", rating: { not: null } },
-        _avg: { rating: true },
-        _count: { rating: true },
-      }),
-      prisma.order.findMany({
-        where: {
-          status: "COMPLETED",
-          OR: [{ rating: { not: null } }, { proofImageUrl: { not: null } }],
-        },
-        orderBy: [{ completedAt: "desc" }, { updatedAt: "desc" }],
-        take: 6,
-        select: {
-          id: true,
-          gameServer: true,
-          rating: true,
-          reviewText: true,
-          proofImageUrl: true,
-          completedAt: true,
-          updatedAt: true,
-          metadata: true,
-          items: {
-            select: {
-              priceAtTimeOfOrder: true,
-              quest: { select: { name: true, region: true } },
+    const now = new Date();
+    const [completedCount, ratingAgg, recentCompleted, overrides, candidatePromos] =
+      await Promise.all([
+        prisma.order.count({ where: { status: "COMPLETED" } }),
+        prisma.order.aggregate({
+          where: { status: "COMPLETED", rating: { not: null } },
+          _avg: { rating: true },
+          _count: { rating: true },
+        }),
+        prisma.order.findMany({
+          where: {
+            status: "COMPLETED",
+            OR: [{ rating: { not: null } }, { proofImageUrl: { not: null } }],
+          },
+          orderBy: [{ completedAt: "desc" }, { updatedAt: "desc" }],
+          take: 6,
+          select: {
+            id: true,
+            gameServer: true,
+            rating: true,
+            reviewText: true,
+            proofImageUrl: true,
+            completedAt: true,
+            updatedAt: true,
+            metadata: true,
+            items: {
+              select: {
+                priceAtTimeOfOrder: true,
+                quest: { select: { name: true, region: true } },
+              },
             },
           },
-        },
-      }),
-      getServicePriceOverrides(),
-    ]);
+        }),
+        getServicePriceOverrides(),
+        prisma.promoCode.findMany({
+          where: {
+            isActive: true,
+            validFrom: { lte: now },
+            OR: [{ validUntil: null }, { validUntil: { gt: now } }],
+          },
+          orderBy: { createdAt: "desc" },
+          take: 5,
+          select: {
+            code: true,
+            description: true,
+            discountType: true,
+            discountValue: true,
+            maxDiscount: true,
+            minOrderAmount: true,
+            maxUses: true,
+            usedCount: true,
+            validUntil: true,
+          },
+        }),
+      ]);
 
     priceOverrides = overrides;
+
+    const availablePromo = candidatePromos.find(
+      (p) => p.maxUses === null || p.usedCount < p.maxUses,
+    );
+    if (availablePromo) {
+      activePromo = {
+        code: availablePromo.code,
+        description: availablePromo.description,
+        discountType: availablePromo.discountType === "FIXED" ? "FIXED" : "PERCENT",
+        discountValue: availablePromo.discountValue,
+        maxDiscount: availablePromo.maxDiscount,
+        minOrderAmount: availablePromo.minOrderAmount,
+        remainingUses:
+          availablePromo.maxUses !== null
+            ? Math.max(availablePromo.maxUses - availablePromo.usedCount, 0)
+            : null,
+        validUntilIso: availablePromo.validUntil
+          ? availablePromo.validUntil.toISOString()
+          : null,
+      };
+    }
 
     stats = {
       totalCompletedOrders: completedCount,
@@ -82,7 +127,7 @@ export default async function HomePage() {
       };
     });
   } catch (err) {
-    console.warn("[HomePage] Gagal memuat statistik/testimoni publik:", err);
+    console.warn("[HomePage] Gagal memuat data publik landing page:", err);
   }
 
   return (
@@ -90,6 +135,7 @@ export default async function HomePage() {
       stats={stats}
       testimonials={testimonials}
       priceOverrides={priceOverrides}
+      activePromo={activePromo}
     />
   );
 }

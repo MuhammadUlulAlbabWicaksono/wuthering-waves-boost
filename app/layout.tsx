@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -28,6 +28,12 @@ const siteUrl = (
 const siteTitle = "Apiao Boost | Jasa Joki Wuthering Waves Profesional";
 const siteDescription =
   "Apiao Boost adalah layanan joki game Wuthering Waves profesional, aman, dan terpercaya. Eksplorasi 100%, penyelesaian quest, build karakter, dan endgame selesai tepat waktu.";
+
+export const viewport: Viewport = {
+  themeColor: "#090B10",
+  colorScheme: "dark",
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -65,10 +71,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-slate-950 text-slate-100">
+      <body className="flex min-h-full flex-col bg-[#090B10] text-[#F4F2EC]">
         <Providers>
           <Navbar />
-          <Toaster position="top-center" />
+          <Toaster
+            position="top-center"
+            toastOptions={{
+              style: {
+                background: "#11151E",
+                color: "#F4F2EC",
+                border: "1px solid rgba(255, 255, 255, 0.12)",
+                borderRadius: "12px",
+                fontSize: "13px",
+              },
+              success: {
+                iconTheme: { primary: "#2DD4BF", secondary: "#090B10" },
+              },
+              error: {
+                iconTheme: { primary: "#F87171", secondary: "#090B10" },
+              },
+            }}
+          />
           <main className="flex-1">{children}</main>
           <Footer />
           <WhatsAppWidget />
