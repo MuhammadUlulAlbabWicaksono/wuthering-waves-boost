@@ -50,15 +50,15 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 backdrop-blur-md bg-[#090B10]/85 border-b border-white/[0.08] text-[#F4F2EC] h-16 flex items-center px-4 md:px-8 justify-between">
+      <nav className="fixed top-0 w-full z-50 backdrop-blur-md bg-[#090B10]/85 border-b border-white/[0.08] text-[#F4F2EC] h-16 flex items-center px-3 sm:px-4 md:px-8 justify-between">
         {/* Kiri: Menu & Logo */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           <button
             type="button"
             aria-label="Buka menu kategori layanan"
             aria-expanded={isSidebarOpen}
             onClick={() => setIsSidebarOpen(true)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#9CA6BA] hover:bg-white/[0.06] hover:text-[#F4F2EC] transition-colors cursor-pointer"
+            className="inline-flex h-10 w-8 sm:w-10 items-center justify-center rounded-lg text-[#9CA6BA] hover:bg-white/[0.06] hover:text-[#F4F2EC] transition-colors cursor-pointer"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -66,16 +66,16 @@ export default function Navbar() {
             <Image
               src="/apiao-boost-logo.svg"
               alt="Apiao Boost"
-              width={148}
-              height={36}
-              className="object-contain shrink-0 h-8 w-auto"
+              width={735}
+              height={140}
+              className="h-auto w-28 min-[380px]:w-32 sm:w-40"
               priority
             />
           </Link>
         </div>
 
         {/* Kanan: Navigasi & Akun */}
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-4">
           {status === "authenticated" && session?.user?.role === "ADMIN" && (
             <Link
               href="/admin/orders"
@@ -106,7 +106,7 @@ export default function Navbar() {
           )}
           <Link
             href="/lacak-pesanan"
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 sm:px-2.5 py-2 text-xs sm:text-sm font-medium text-[#9CA6BA] hover:text-[#F4F2EC] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-lg px-1 min-[380px]:px-2 sm:px-2.5 py-2 text-xs sm:text-sm font-medium text-[#9CA6BA] hover:text-[#F4F2EC] transition-colors whitespace-nowrap shrink-0"
           >
             <FileText className="h-4 w-4 shrink-0" />
             <span className="hidden sm:inline">Lacak Pesanan</span>
@@ -146,7 +146,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsLoginOpen(true)}
-              className="inline-flex items-center gap-2 bg-[#E5B95C] hover:bg-[#EFC974] active:scale-[0.98] text-[#090B10] px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#E5B95C] hover:bg-[#EFC974] active:scale-[0.98] text-[#090B10] px-2.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer"
             >
               <LogIn className="h-4 w-4" />
               <span>Masuk</span>
@@ -294,9 +294,9 @@ export default function Navbar() {
               <Image
                 src="/apiao-boost-logo.svg"
                 alt="Apiao Boost Logo"
-                width={150}
-                height={38}
-                className="h-9 w-auto object-contain"
+                width={735}
+                height={140}
+                className="h-auto w-40"
               />
             </div>
 

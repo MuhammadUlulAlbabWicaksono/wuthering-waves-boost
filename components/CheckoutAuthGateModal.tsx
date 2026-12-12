@@ -65,9 +65,9 @@ export default function CheckoutAuthGateModal({
           <Image
             src="/apiao-boost-logo.svg"
             alt="Apiao Boost Logo"
-            width={150}
-            height={38}
-            className="h-9 w-auto object-contain"
+            width={735}
+            height={140}
+            className="h-auto w-40"
           />
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2DD4BF]/25 bg-[#2DD4BF]/10 px-3 py-1 text-[11px] font-medium text-[#2DD4BF]">
             <ShieldCheck className="h-3.5 w-3.5" />
