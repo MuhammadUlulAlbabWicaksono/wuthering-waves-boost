@@ -10,7 +10,6 @@ import {
   Check,
   Compass,
   Hammer,
-  Plus,
   ShoppingCart,
   Swords,
   Tag,
@@ -20,8 +19,13 @@ import {
   ElementEmblem,
   ResonatorMonogram,
 } from "@/components/brand/OriginalVisuals";
+import { SectionReveal } from "@/components/motion/SectionReveal";
+import { TestimonialMarquee } from "@/components/ui/testimonial-marquee";
 import { formatRupiah } from "@/lib/format";
-import type { PublicPromoDTO } from "@/components/LandingClient";
+import type {
+  PublicPromoDTO,
+  PublicTestimonialDTO,
+} from "@/components/LandingClient";
 
 interface CarouselCardSpec {
   id: string;
@@ -36,97 +40,16 @@ interface CarouselCardSpec {
   renderPreview: () => React.ReactNode;
 }
 
-type MarqueeToken =
-  | { kind: "pill"; label: string; accent?: "gold" | "teal" }
-  | { kind: "spacer"; widthClass: string };
-
-const MARQUEE_LANE_1: MarqueeToken[] = [
-  { kind: "pill", label: "Huanglong 100%", accent: "gold" },
-  { kind: "spacer", widthClass: "w-20" },
-  { kind: "pill", label: "Rinascita Full Map" },
-  { kind: "spacer", widthClass: "w-14" },
-  { kind: "pill", label: "Tower of Adversity", accent: "teal" },
-  { kind: "spacer", widthClass: "w-24" },
-  { kind: "pill", label: "Ascension Rank 1–6" },
-  { kind: "spacer", widthClass: "w-16" },
-  { kind: "pill", label: "Diskon 10% Sub-Region", accent: "gold" },
-  { kind: "spacer", widthClass: "w-20" },
-];
-
-const MARQUEE_LANE_2: MarqueeToken[] = [
-  { kind: "spacer", widthClass: "w-16" },
-  { kind: "pill", label: "Daily 240 Waveplate", accent: "teal" },
-  { kind: "spacer", widthClass: "w-24" },
-  { kind: "pill", label: "Tactical Hologram" },
-  { kind: "spacer", widthClass: "w-14" },
-  { kind: "pill", label: "Farming & Tuning Echo", accent: "gold" },
-  { kind: "spacer", widthClass: "w-20" },
-  { kind: "pill", label: "Whimpering Wastes" },
-  { kind: "spacer", widthClass: "w-16" },
-  { kind: "pill", label: "Koordinasi OTP via WA", accent: "teal" },
-];
-
-function MarqueeStrip({
-  tokens,
-  direction,
-}: {
-  tokens: MarqueeToken[];
-  direction: "left" | "right";
-}) {
-  const renderGroup = (suffix: string) => (
-    <div className="flex shrink-0 items-center gap-3 pr-3" aria-hidden={suffix === "b"}>
-      {tokens.map((token, idx) =>
-        token.kind === "spacer" ? (
-          <span
-            key={`${suffix}-s-${idx}`}
-            aria-hidden="true"
-            className={`${token.widthClass} h-9 rounded-full border border-white/[0.05] bg-white/[0.015] shrink-0`}
-          />
-        ) : (
-          <span
-            key={`${suffix}-p-${idx}`}
-            className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-xs font-medium whitespace-nowrap shrink-0 ${
-              token.accent === "gold"
-                ? "border-[#E5B95C]/30 bg-[#E5B95C]/[0.08] text-[#F4F2EC]"
-                : token.accent === "teal"
-                  ? "border-[#2DD4BF]/30 bg-[#2DD4BF]/[0.08] text-[#F4F2EC]"
-                  : "border-white/[0.09] bg-[#11151E] text-[#9CA6BA]"
-            }`}
-          >
-            <Plus
-              className={`h-3 w-3 shrink-0 ${
-                token.accent === "gold"
-                  ? "text-[#E5B95C]"
-                  : token.accent === "teal"
-                    ? "text-[#2DD4BF]"
-                    : "text-[#667085]"
-              }`}
-            />
-            {token.label}
-          </span>
-        ),
-      )}
-    </div>
-  );
-
-  return (
-    <div className="marquee-viewport marquee-mask w-full overflow-hidden">
-      <div className={direction === "left" ? "marquee-track-left" : "marquee-track-right"}>
-        {renderGroup("a")}
-        {renderGroup("b")}
-      </div>
-    </div>
-  );
-}
-
 export default function ServiceCarouselShowcase({
   maintDailyPrice,
   matrixPrice,
   activePromo,
+  testimonials,
 }: {
   maintDailyPrice: number;
   matrixPrice: number;
   activePromo?: PublicPromoDTO | null;
+  testimonials?: PublicTestimonialDTO[];
 }) {
   const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
@@ -432,10 +355,14 @@ export default function ServiceCarouselShowcase({
   return (
     <section
       id="layanan"
-      className="relative z-10 w-full border-t border-white/[0.08] bg-[#090B10]/94 py-20 sm:py-24 overflow-x-clip"
+      className="relative z-20 w-full bg-[#090B10]/94 py-20 sm:py-24 overflow-x-clip"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.12] to-transparent"
+      />
       {/* Header */}
-      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
+      <SectionReveal className="w-full max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
         <div className="space-y-2 max-w-xl">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[#F4F2EC] text-balance">
             Pilih target akun yang mau Anda bereskan.
@@ -463,7 +390,7 @@ export default function ServiceCarouselShowcase({
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
-      </div>
+      </SectionReveal>
 
       {/* Infinite Horizontal Circular Carousel Stage */}
       <div
@@ -621,10 +548,9 @@ export default function ServiceCarouselShowcase({
         </div>
       </div>
 
-      {/* ZEN-Inspired 2-Lane Infinite Capability Marquee */}
-      <div className="mt-14 space-y-3">
-        <MarqueeStrip tokens={MARQUEE_LANE_1} direction="left" />
-        <MarqueeStrip tokens={MARQUEE_LANE_2} direction="right" />
+      {/* Dual-Row Infinite Testimonial Marquee */}
+      <div className="mt-14 w-full max-w-6xl mx-auto px-5 sm:px-8">
+        <TestimonialMarquee testimonials={testimonials} />
       </div>
     </section>
   );

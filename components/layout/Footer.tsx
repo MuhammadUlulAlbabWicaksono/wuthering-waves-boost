@@ -1,6 +1,23 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { MotionFooter } from "@/components/ui/motion-footer";
+
+const MOTION_FOOTER_ROUTES = new Set([
+  "/",
+  "/lacak-pesanan",
+  "/syarat-ketentuan",
+  "/kebijakan-privasi",
+]);
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  if (pathname && MOTION_FOOTER_ROUTES.has(pathname)) {
+    return <MotionFooter />;
+  }
+
   return (
     <footer className="relative z-10 w-full border-t border-white/[0.08] bg-[#090B10] py-10 pb-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-6">

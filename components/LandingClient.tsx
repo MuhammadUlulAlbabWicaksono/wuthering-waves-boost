@@ -1,26 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import toast from "react-hot-toast";
 import {
   ArrowRight,
   Check,
   CheckCircle2,
-  ChevronDown,
   Copy,
-  ImageIcon,
   Lock,
   ShieldCheck,
-  Star,
   Tag,
 } from "lucide-react";
 import { SceneMount } from "@/components/three/SceneMount";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { CountUp } from "@/components/motion/CountUp";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 import ServiceCarouselShowcase from "@/components/landing/ServiceCarouselShowcase";
+import AboutSection from "@/components/landing/AboutSection";
+import WorkflowBentoSection from "@/components/landing/WorkflowBentoSection";
+import ComparisonCard from "@/components/ui/card-21";
+import FAQs from "@/components/ui/text-reveal-faqs";
 import {
   ENDGAME_MODE_PRICES,
   getEffectivePrice,
@@ -55,38 +60,19 @@ export interface PublicPromoDTO {
   validUntilIso: string | null;
 }
 
-const WORKFLOW_STEPS = [
-  {
-    num: "01",
-    title: "Pilih layanan & lihat total pasti",
-    body: "Susun satu layanan atau gabungkan beberapa paket sekaligus di Keranjang tanpa biaya tersembunyi.",
-  },
-  {
-    num: "02",
-    title: "Login Google & bayar via Midtrans",
-    body: "Invoice terkunci ke akun Google Anda. Mendukung QRIS, E-Wallet, Virtual Account, dan Transfer Bank.",
-  },
-  {
-    num: "03",
-    title: "Koordinasi OTP di WA & pantau progres",
-    body: "Booster menghubungi WhatsApp Anda untuk sesi login lalu mengirim bukti screenshot saat target beres.",
-  },
-] as const;
+function subscribeDesktop(cb: () => void) {
+  const mq = window.matchMedia("(min-width: 768px)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
 
-const FAQ_ITEMS = [
-  {
-    q: "Apakah saya harus mengetik password akun game di website?",
-    a: "Tidak pernah. Form checkout hanya meminta email akun game, server, dan nomor WhatsApp aktif. Koordinasi login/OTP dilakukan langsung via WhatsApp saat giliran pengerjaan.",
-  },
-  {
-    q: "Apakah pengerjaan aman dari risiko banned?",
-    a: "Setiap order dimainkan 100% manual oleh booster manusia tanpa cheat, skrip, atau makro. Anda juga bisa menitipkan catatan jadwal jam main agar sesi login tidak bentrok.",
-  },
-  {
-    q: "Berapa lama estimasi selesai dan bagaimana cara pantau progres?",
-    a: "Maintenance harian selesai di hari yang sama, sedangkan eksplorasi penuh atau End-Game rata-rata 1–2 hari kerja. Progres dan bukti screenshot bisa dicek kapan saja lewat Pesanan Saya atau Lacak Pesanan.",
-  },
-] as const;
+function getDesktopSnapshot() {
+  return window.matchMedia("(min-width: 768px)").matches;
+}
+
+function getDesktopServerSnapshot() {
+  return false;
+}
 
 export default function LandingClient({
   stats,
@@ -100,7 +86,21 @@ export default function LandingClient({
   activePromo?: PublicPromoDTO | null;
 }) {
   const prefersReducedMotion = useReducedMotion();
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot,
+  );
+  const aboutRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: curtainProgress } = useScroll({
+    target: aboutRef,
+    offset: ["start end", "start start"],
+  });
+  const heroScale = useTransform(curtainProgress, [0, 1], [1, 0.96]);
+  const heroOpacity = useTransform(curtainProgress, [0, 1], [1, 0.35]);
+  const heroY = useTransform(curtainProgress, [0, 1], [0, -28]);
+  const enableCurtain = isDesktop && !prefersReducedMotion;
+
   const [copiedCode, setCopiedCode] = useState(false);
 
   const maintDailyPrice = getEffectivePrice("maintenance.daily", 15000, priceOverrides);
@@ -109,8 +109,6 @@ export default function LandingClient({
     ENDGAME_MODE_PRICES.Matrix,
     priceOverrides,
   );
-
-  const hasSocialProof = stats.totalCompletedOrders >= 5 || testimonials.length > 0;
 
   const handleCopyPromo = async (code: string) => {
     try {
@@ -139,16 +137,25 @@ export default function LandingClient({
         <SceneMount />
 
         <div className="relative z-10 min-h-screen w-full overflow-x-clip flex flex-col">
-          {/* ─── SECTION 1: HERO EDITORIAL + KARTU PROMO DINAMIS ─── */}
-          <section
-            id="hero"
-            className="relative z-10 w-full min-h-[100svh] flex items-center pt-24 pb-20"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(62%_56%_at_26%_50%,rgba(9,11,16,0.8)_0%,rgba(9,11,16,0.38)_55%,transparent_100%)]"
-            />
-            <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8">
+          {/* ─── HERO → ABOUT US STICKY DEPTH CURTAIN + AXIS SPLIT & RACK FOCUS ─── */}
+          <div className="relative">
+            {/* ─── SECTION 1: HERO EDITORIAL + KARTU PROMO DINAMIS ─── */}
+            <section
+              id="hero"
+              className="relative md:sticky md:top-0 z-10 w-full min-h-[100svh] flex items-center pt-24 pb-20"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(62%_56%_at_26%_50%,rgba(9,11,16,0.8)_0%,rgba(9,11,16,0.38)_55%,transparent_100%)]"
+              />
+              <motion.div
+                style={
+                  enableCurtain
+                    ? { scale: heroScale, opacity: heroOpacity, y: heroY }
+                    : undefined
+                }
+                className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 will-change-transform"
+              >
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -293,202 +300,62 @@ export default function LandingClient({
                   </div>
                 </div>
               </motion.div>
+              </motion.div>
+            </section>
+
+            {/* ─── SECTION 2: TENTANG APIAO BOOST (Axis Split + Gold Spine + Rack Focus) ─── */}
+            <AboutSection sectionRef={aboutRef} />
+          </div>
+
+          {/* ─── SECTION 3: PERBANDINGAN APIAO BOOST VS JOKI MEDSOS MANUAL ─── */}
+          <section
+            id="perbandingan"
+            className="relative z-20 w-full bg-[#090B10]/95 py-20 sm:py-24"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.12] to-transparent"
+            />
+            <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+              <SectionReveal className="mx-auto max-w-2xl text-center space-y-3">
+                <h2 className="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[#F4F2EC] text-balance">
+                  Kenapa pilih Apiao Boost dibanding joki medsos manual?
+                </h2>
+                <p className="text-sm sm:text-base text-[#9CA6BA] leading-relaxed">
+                  Bandingkan langsung kenyamanan, keamanan akun, dan transparansi transaksi sebelum Anda order.
+                </p>
+              </SectionReveal>
+
+              <SectionReveal delay={0.06}>
+                <ComparisonCard />
+              </SectionReveal>
             </div>
           </section>
 
-          {/* ─── SECTION 2: INFINITE HORIZONTAL SERVICE CAROUSEL + CAPABILITY MARQUEE (ZEN-Inspired) ─── */}
+          {/* ─── SECTION 3: INFINITE HORIZONTAL SERVICE CAROUSEL + TESTIMONIAL MARQUEE ─── */}
           <ServiceCarouselShowcase
             maintDailyPrice={maintDailyPrice}
             matrixPrice={matrixPrice}
             activePromo={activePromo}
+            testimonials={testimonials}
           />
 
-          {/* ─── SECTION 3: ALUR 3 LANGKAH + BUKTI KEPERCAYAAN (Tanpa Angka 0) ─── */}
-          <section
-            id="alur"
-            className="relative z-10 w-full border-t border-white/[0.08] bg-[#0C1018]/94 py-20"
-          >
-            <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-              <div className="max-w-xl space-y-2.5">
-                <h2 className="text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[#F4F2EC] text-balance">
-                  Tiga langkah dari order sampai bukti selesai.
-                </h2>
-              </div>
+          {/* ─── SECTION 4: ALUR 3 LANGKAH + STANDAR KEAMANAN BENTO ─── */}
+          <WorkflowBentoSection stats={stats} />
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-                {WORKFLOW_STEPS.map((step, idx) => (
-                  <motion.div
-                    key={step.num}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.24, delay: idx * 0.06, ease: [0.23, 1, 0.32, 1] }}
-                    className="space-y-2.5 border-t border-white/[0.1] pt-5"
-                  >
-                    <span className="font-mono text-xs font-bold text-[#E5B95C] tabular-nums">
-                      {step.num}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-[#F4F2EC]">{step.title}</h3>
-                    <p className="text-sm text-[#9CA6BA] leading-relaxed">{step.body}</p>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Kondisional Social Proof: hanya tampilkan angka & ulasan bila ada data selesai nyata */}
-              {hasSocialProof ? (
-                <div className="space-y-6 pt-4 border-t border-white/[0.08]">
-                  <div className="flex flex-wrap items-center justify-between gap-4">
-                    <h3 className="text-lg font-bold text-[#F4F2EC]">Ulasan Pelanggan Terbaru</h3>
-                    <div className="flex items-center gap-5 text-sm">
-                      <span className="font-mono font-bold text-[#F4F2EC] tabular-nums">
-                        <CountUp to={stats.totalCompletedOrders} />{" "}
-                        <span className="font-sans font-normal text-xs text-[#9CA6BA]">
-                          pesanan selesai
-                        </span>
-                      </span>
-                      {stats.avgRating !== null && (
-                        <span className="inline-flex items-center gap-1 font-mono font-bold text-[#E5B95C] tabular-nums">
-                          {stats.avgRating.toFixed(1)}
-                          <Star className="h-4 w-4 fill-[#E5B95C] text-[#E5B95C]" />
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {testimonials.length > 0 && (
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                      {testimonials.slice(0, 3).map((t) => (
-                        <article
-                          key={t.idShort}
-                          className="rounded-2xl border border-white/[0.08] bg-[#11151E] p-5 flex flex-col justify-between gap-3"
-                        >
-                          <div className="space-y-2.5">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-semibold text-[#F4F2EC]">
-                                {t.customerMask}
-                              </span>
-                              {t.rating !== null && (
-                                <div
-                                  className="flex items-center gap-0.5"
-                                  aria-label={`Rating ${t.rating} dari 5`}
-                                >
-                                  {Array.from({ length: 5 }).map((_, idx) => (
-                                    <Star
-                                      key={idx}
-                                      className={`h-3.5 w-3.5 ${
-                                        idx < t.rating!
-                                          ? "fill-[#E5B95C] text-[#E5B95C]"
-                                          : "text-white/15"
-                                      }`}
-                                    />
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                            <p className="text-xs font-medium text-[#2DD4BF]">{t.serviceSummary}</p>
-                            {t.reviewText && (
-                              <p className="text-sm text-[#9CA6BA] leading-relaxed">
-                                &ldquo;{t.reviewText}&rdquo;
-                              </p>
-                            )}
-                            {t.proofImageUrl && (
-                              <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-white/[0.08] bg-[#090B10]">
-                                <Image
-                                  src={t.proofImageUrl}
-                                  alt={`Bukti selesai pesanan #${t.idShort}`}
-                                  fill
-                                  sizes="(max-width: 768px) 100vw, 33vw"
-                                  className="object-cover"
-                                />
-                                <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-[#090B10]/85 px-2 py-0.5 text-[10px] font-semibold text-[#2DD4BF]">
-                                  <ImageIcon className="h-3 w-3" />
-                                  Terverifikasi
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                          <span className="text-[11px] text-[#667085] font-mono pt-2 border-t border-white/[0.06]">
-                            #{t.idShort}
-                          </span>
-                        </article>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="rounded-2xl border border-white/[0.08] bg-[#11151E] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-start gap-3">
-                    <ShieldCheck className="h-5 w-5 text-[#2DD4BF] shrink-0 mt-0.5" />
-                    <p className="text-sm text-[#C3CBD9] leading-relaxed">
-                      Setiap pesanan dilengkapi{" "}
-                      <strong className="text-[#F4F2EC]">invoice privat terikat akun Google</strong>{" "}
-                      serta bukti screenshot hasil pengerjaan sebelum status ditandai selesai.
-                    </p>
-                  </div>
-                  <Link
-                    href="/dashboard"
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-[#E5B95C]/40 bg-[#E5B95C]/10 hover:bg-[#E5B95C]/20 px-4 py-2 text-xs font-bold text-[#E5B95C] transition-colors shrink-0"
-                  >
-                    <span>Coba Hitung Harga</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* ─── SECTION 4: FAQ MINI (3 PERTANYAAN KRITIS) + CTA PENUTUP ─── */}
+          {/* ─── SECTION 5: FAQ TEXT-REVEAL + CTA PENUTUP ─── */}
           <section
             id="faq"
-            className="relative z-10 w-full border-t border-white/[0.08] bg-[#090B10]/96 py-20"
+            className="relative z-20 w-full bg-[#090B10]/96 py-20 sm:py-24"
           >
-            <div className="w-full max-w-4xl mx-auto px-5 sm:px-8 space-y-10">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#F4F2EC]">
-                Pertanyaan yang sering ditanyakan.
-              </h2>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.12] to-transparent"
+            />
+            <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
+              <FAQs />
 
-              <div className="divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-[#11151E]">
-                {FAQ_ITEMS.map((item, idx) => {
-                  const isOpen = openFaq === idx;
-                  return (
-                    <div key={item.q}>
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4.5 text-left hover:bg-white/[0.02] transition-colors cursor-pointer"
-                      >
-                        <span className="text-sm sm:text-base font-semibold text-[#F4F2EC]">
-                          {item.q}
-                        </span>
-                        <ChevronDown
-                          className={`h-4 w-4 shrink-0 text-[#9CA6BA] transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-[#E5B95C]" : ""
-                          }`}
-                        />
-                      </button>
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            key="content"
-                            initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={prefersReducedMotion ? undefined : { height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <div className="px-5 sm:px-6 pb-5 text-sm text-[#9CA6BA] leading-relaxed">
-                              {item.a}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="rounded-2xl border border-[#E5B95C]/25 bg-[#11151E] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <SectionReveal delay={0.08} className="rounded-2xl border border-[#E5B95C]/25 bg-[#11151E] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div className="space-y-1">
                   <h3 className="text-lg sm:text-xl font-bold text-[#F4F2EC]">
                     Siap bereskan target akun Anda hari ini?
@@ -504,7 +371,7 @@ export default function LandingClient({
                   <span>Pilih Layanan Sekarang</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-              </div>
+              </SectionReveal>
             </div>
           </section>
         </div>
