@@ -48,11 +48,11 @@ export const ELEMENT_STYLE: Record<
     hex: "#FDA4AF",
   },
   Spectro: {
-    text: "text-[#E5B95C]",
-    bg: "bg-[#E5B95C]/12",
-    border: "border-[#E5B95C]/40",
-    ring: "ring-[#E5B95C]/25",
-    hex: "#E5B95C",
+    text: "text-[#D1A450]",
+    bg: "bg-[#D1A450]/12",
+    border: "border-[#D1A450]/40",
+    ring: "ring-[#D1A450]/25",
+    hex: "#D1A450",
   },
 };
 
@@ -95,8 +95,8 @@ export function AtmosphericBackdrop() {
         preserveAspectRatio="xMidYMid slice"
         fill="none"
       >
-        <circle cx="1180" cy="140" r="360" stroke="#E5B95C" strokeWidth="0.75" strokeOpacity="0.45" />
-        <circle cx="1180" cy="140" r="520" stroke="#E5B95C" strokeWidth="0.5" strokeOpacity="0.22" />
+        <circle cx="1180" cy="140" r="360" stroke="#D1A450" strokeWidth="0.75" strokeOpacity="0.45" />
+        <circle cx="1180" cy="140" r="520" stroke="#D1A450" strokeWidth="0.5" strokeOpacity="0.22" />
         <circle cx="220" cy="780" r="320" stroke="#2DD4BF" strokeWidth="0.75" strokeOpacity="0.35" />
         <path
           d="M-80 620 C 320 480, 760 760, 1520 520"
@@ -107,7 +107,7 @@ export function AtmosphericBackdrop() {
         <defs>
           <linearGradient id="apiao-resonance-arc" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0" />
-            <stop offset="50%" stopColor="#E5B95C" stopOpacity="0.8" />
+            <stop offset="50%" stopColor="#D1A450" stopOpacity="0.8" />
             <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -206,13 +206,13 @@ export function ResonatorMonogram({
   return (
     <div
       className={`relative flex shrink-0 select-none flex-col items-center justify-center border ${sizeClasses} ${st.bg} ${
-        isFiveStar ? "border-[#E5B95C]/45" : "border-violet-400/40"
+        isFiveStar ? "border-[#D1A450]/45" : "border-violet-400/40"
       } ${className}`}
     >
       <span className={`font-bold tracking-tight ${st.text}`}>{initials}</span>
       <span
         className={`mt-0.5 text-[9px] font-semibold uppercase tracking-wider ${
-          isFiveStar ? "text-[#E5B95C]" : "text-violet-300"
+          isFiveStar ? "text-[#D1A450]" : "text-violet-300"
         }`}
       >
         {isFiveStar ? "5★" : "4★"}
@@ -246,7 +246,7 @@ export function BossEmblem({
     <div
       className={`relative flex shrink-0 select-none flex-col items-center justify-center border ${sizeCls} ${
         isCalamity
-          ? "border-[#E5B95C]/45 bg-[#E5B95C]/10 text-[#E5B95C]"
+          ? "border-[#D1A450]/45 bg-[#D1A450]/10 text-[#D1A450]"
           : "border-teal-400/35 bg-teal-500/10 text-teal-300"
       }`}
     >
@@ -286,5 +286,5 @@ export function GameModeIcon({
  * Ikon orisinal untuk reward Astrite pada daftar quest (pengganti astrite.webp).
  */
 export function AstriteGlyph({ className = "h-3.5 w-3.5" }: { className?: string }) {
-  return <Sparkles className={`${className} text-[#E5B95C] shrink-0`} aria-hidden="true" />;
+  return <Sparkles className={`${className} text-[#D1A450] shrink-0`} aria-hidden="true" />;
 }

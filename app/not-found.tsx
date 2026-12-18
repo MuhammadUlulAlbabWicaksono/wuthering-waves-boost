@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <div className="min-h-screen bg-[#090B10] text-[#F4F2EC] flex items-center justify-center px-4 pt-24 pb-16">
       <div className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#11151E] p-8 text-center space-y-6">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5B95C]/10 border border-[#E5B95C]/30 text-[#E5B95C]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D1A450]/10 border border-[#D1A450]/30 text-[#D1A450]">
           <Compass className="h-7 w-7" />
         </div>
 
@@ -26,7 +26,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/dashboard"
-            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] text-[#090B10] font-bold py-2.5 px-4 text-sm transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] text-[#090B10] font-bold py-2.5 px-4 text-sm transition-colors"
           >
             <ShoppingBag className="h-4 w-4" />
             Buka Katalog

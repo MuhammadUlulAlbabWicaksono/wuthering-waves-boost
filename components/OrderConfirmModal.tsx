@@ -62,7 +62,7 @@ export default function OrderConfirmModal({
             {/* Header */}
             <div className="bg-[#090B10] border-b border-white/[0.08] px-6 py-4 flex items-center justify-between">
               <h3 id={titleId} className="text-base font-bold text-[#F4F2EC] flex items-center gap-2">
-                <ShoppingCart className="h-4 w-4 text-[#E5B95C]" />
+                <ShoppingCart className="h-4 w-4 text-[#D1A450]" />
                 Konfirmasi Pesanan
               </h3>
               <button
@@ -92,7 +92,7 @@ export default function OrderConfirmModal({
                       <span
                         className={`text-xs sm:text-sm font-semibold text-right ${
                           row.accent === "gold"
-                            ? "text-[#E5B95C]"
+                            ? "text-[#D1A450]"
                             : row.accent === "teal"
                               ? "text-[#2DD4BF]"
                               : "text-[#F4F2EC]"
@@ -114,7 +114,7 @@ export default function OrderConfirmModal({
                   )}
                   <div className="flex items-center justify-between px-4 py-2.5 gap-3">
                     <span className="text-xs sm:text-sm text-[#9CA6BA]">Metode Pembayaran</span>
-                    <span className="text-xs sm:text-sm font-semibold text-[#E5B95C]">
+                    <span className="text-xs sm:text-sm font-semibold text-[#D1A450]">
                       {paymentMethod}
                     </span>
                   </div>
@@ -122,22 +122,22 @@ export default function OrderConfirmModal({
               </div>
 
               {/* Total */}
-              <div className="flex items-center justify-between rounded-xl border border-[#E5B95C]/30 bg-[#E5B95C]/[0.08] px-4 py-3.5">
+              <div className="flex items-center justify-between rounded-xl border border-[#D1A450]/30 bg-[#D1A450]/[0.08] px-4 py-3.5">
                 <span className="text-sm font-semibold text-[#F4F2EC]">Total Pembayaran</span>
-                <span className="text-xl font-bold font-mono text-[#E5B95C] tabular-nums">
+                <span className="text-xl font-bold font-mono text-[#D1A450] tabular-nums">
                   {formatRupiah(finalPayablePrice)}
                 </span>
               </div>
 
               {/* T&C Note */}
               <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#090B10]/70 px-4 py-3">
-                <AlertTriangle className="h-4 w-4 text-[#E5B95C] mt-0.5 shrink-0" />
+                <AlertTriangle className="h-4 w-4 text-[#D1A450] mt-0.5 shrink-0" />
                 <p className="text-xs text-[#9CA6BA] leading-relaxed">
                   Dengan menekan &quot;Beli Sekarang&quot;, Anda menyetujui{" "}
                   <Link
                     href="/syarat-ketentuan"
                     target="_blank"
-                    className="font-semibold text-[#F4F2EC] underline hover:text-[#E5B95C]"
+                    className="font-semibold text-[#F4F2EC] underline hover:text-[#D1A450]"
                   >
                     Syarat &amp; Ketentuan
                   </Link>{" "}
@@ -159,7 +159,7 @@ export default function OrderConfirmModal({
                   type="button"
                   onClick={onConfirm}
                   disabled={isSubmitting}
-                  className="flex-1 min-h-[46px] rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] py-3 text-sm font-bold text-[#090B10] transition-all active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 min-h-[46px] rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] py-3 text-sm font-bold text-[#090B10] transition-all active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <span className="inline-block h-4 w-4 border-2 border-[#090B10]/30 border-t-[#090B10] rounded-full animate-spin" />

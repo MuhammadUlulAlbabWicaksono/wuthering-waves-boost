@@ -79,7 +79,7 @@ export default function Navbar() {
           {status === "authenticated" && session?.user?.role === "ADMIN" && (
             <Link
               href="/admin/orders"
-              className="hidden md:inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#E5B95C] hover:bg-[#E5B95C]/10 transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#D1A450] hover:bg-[#D1A450]/10 transition-colors"
             >
               <ShieldCheck className="h-4 w-4 shrink-0" />
               <span>Admin</span>
@@ -121,10 +121,10 @@ export default function Navbar() {
                   <img
                     src={session.user.image}
                     alt={session.user.name || "User"}
-                    className="h-7 w-7 rounded-full border border-[#E5B95C]/40 object-cover"
+                    className="h-7 w-7 rounded-full border border-[#D1A450]/40 object-cover"
                   />
                 ) : (
-                  <div className="h-7 w-7 rounded-full bg-[#E5B95C]/15 flex items-center justify-center text-xs font-bold text-[#E5B95C] border border-[#E5B95C]/40">
+                  <div className="h-7 w-7 rounded-full bg-[#D1A450]/15 flex items-center justify-center text-xs font-bold text-[#D1A450] border border-[#D1A450]/40">
                     {session.user.name?.[0]?.toUpperCase() || "U"}
                   </div>
                 )}
@@ -146,7 +146,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsLoginOpen(true)}
-              className="inline-flex items-center gap-2 bg-[#E5B95C] hover:bg-[#EFC974] active:scale-[0.98] text-[#090B10] px-2.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] text-[#090B10] px-2.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer"
             >
               <LogIn className="h-4 w-4" />
               <span>Masuk</span>
@@ -187,7 +187,7 @@ export default function Navbar() {
             className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <Map className="h-4 w-4 text-[#E5B95C]" />
+            <Map className="h-4 w-4 text-[#D1A450]" />
             <span>Eksplorasi Map</span>
           </Link>
           <Link
@@ -195,7 +195,7 @@ export default function Navbar() {
             className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <BookOpen className="h-4 w-4 text-[#E5B95C]" />
+            <BookOpen className="h-4 w-4 text-[#D1A450]" />
             <span>Penyelesaian Quest</span>
           </Link>
           <Link
@@ -203,7 +203,7 @@ export default function Navbar() {
             className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <Calendar className="h-4 w-4 text-[#E5B95C]" />
+            <Calendar className="h-4 w-4 text-[#D1A450]" />
             <span>Maintenance Akun</span>
           </Link>
           <Link
@@ -211,7 +211,7 @@ export default function Navbar() {
             className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <Hammer className="h-4 w-4 text-[#E5B95C]" />
+            <Hammer className="h-4 w-4 text-[#D1A450]" />
             <span>Build Karakter</span>
           </Link>
           <Link
@@ -219,7 +219,7 @@ export default function Navbar() {
             className="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] transition-colors"
             onClick={() => setIsSidebarOpen(false)}
           >
-            <Trophy className="h-4 w-4 text-[#E5B95C]" />
+            <Trophy className="h-4 w-4 text-[#D1A450]" />
             <span>End-Game Planner</span>
           </Link>
 
@@ -227,7 +227,7 @@ export default function Navbar() {
             <div className="mt-3 pt-3 border-t border-white/[0.08] flex flex-col gap-1.5">
               <Link
                 href="/pesanan-saya"
-                className="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-white/[0.08] bg-[#11151E] text-sm text-[#F4F2EC] hover:border-[#E5B95C]/40 transition-colors"
+                className="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-white/[0.08] bg-[#11151E] text-sm text-[#F4F2EC] hover:border-[#D1A450]/40 transition-colors"
                 onClick={() => setIsSidebarOpen(false)}
               >
                 <ShoppingBag className="h-4 w-4 text-[#2DD4BF]" />
@@ -246,7 +246,7 @@ export default function Navbar() {
               {session.user.role === "ADMIN" && (
                 <Link
                   href="/admin/orders"
-                  className="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-[#E5B95C]/25 bg-[#E5B95C]/10 text-sm text-[#E5B95C] hover:bg-[#E5B95C]/15 transition-colors"
+                  className="flex items-center gap-3 px-3.5 py-3 rounded-xl border border-[#D1A450]/25 bg-[#D1A450]/10 text-sm text-[#D1A450] hover:bg-[#D1A450]/15 transition-colors"
                   onClick={() => setIsSidebarOpen(false)}
                 >
                   <ShieldCheck className="h-4 w-4" />

@@ -166,7 +166,7 @@ function TestimonialCard({ item }: { item: MarqueeReviewItem }) {
                 className={cn(
                   "h-3.5 w-3.5",
                   starIdx < item.rating
-                    ? "fill-[#E5B95C] text-[#E5B95C]"
+                    ? "fill-[#D1A450] text-[#D1A450]"
                     : "text-white/15",
                 )}
               />
@@ -199,7 +199,7 @@ function TestimonialCard({ item }: { item: MarqueeReviewItem }) {
             "h-8 w-8 shrink-0 rounded-full border flex items-center justify-center text-[11px] font-bold tracking-wide",
             item.isSample
               ? "border-white/[0.10] bg-[#181E2B] text-[#C3CBD9]"
-              : "border-[#E5B95C]/35 bg-[#E5B95C]/12 text-[#E5B95C]",
+              : "border-[#D1A450]/35 bg-[#D1A450]/12 text-[#D1A450]",
           )}
         >
           {initials}
@@ -237,7 +237,7 @@ export function TestimonialMarquee({
     <div className={cn("w-full max-w-full overflow-hidden space-y-4", className)}>
       {/* Compact header row */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E5B95C]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D1A450]">
           Ulasan &amp; Pengalaman Pemain
         </p>
         {hasSamples && (

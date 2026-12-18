@@ -16,7 +16,7 @@ export default function InvoiceRestrictedView({
   return (
     <div className="min-h-screen bg-[#090B10] px-4 pt-28 pb-16 flex items-center justify-center">
       <div className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#11151E] p-6 sm:p-8 text-center space-y-5 shadow-2xl">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#E5B95C]/30 bg-[#E5B95C]/10 text-[#E5B95C]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D1A450]/30 bg-[#D1A450]/10 text-[#D1A450]">
           <Lock className="h-6 w-6" />
         </div>
 
@@ -36,7 +36,7 @@ export default function InvoiceRestrictedView({
             <button
               type="button"
               onClick={() => signIn("google", { callbackUrl: `/invoice/${orderId}` })}
-              className="w-full min-h-[44px] rounded-xl bg-[#E5B95C] hover:bg-[#EED08B] text-[#090B10] font-semibold py-3 px-4 text-sm inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full min-h-[44px] rounded-xl bg-[#D1A450] hover:bg-[#EED08B] text-[#090B10] font-semibold py-3 px-4 text-sm inline-flex items-center justify-center gap-2 transition-colors"
             >
               <LogIn className="h-4 w-4" />
               Masuk dengan Google
@@ -45,7 +45,7 @@ export default function InvoiceRestrictedView({
             <>
               <Link
                 href="/pesanan-saya"
-                className="w-full min-h-[44px] rounded-xl bg-[#E5B95C] hover:bg-[#EED08B] text-[#090B10] font-semibold py-2.5 px-4 text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+                className="w-full min-h-[44px] rounded-xl bg-[#D1A450] hover:bg-[#EED08B] text-[#090B10] font-semibold py-2.5 px-4 text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" />
                 Ke Pesanan Saya

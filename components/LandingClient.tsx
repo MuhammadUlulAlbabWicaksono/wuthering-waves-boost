@@ -21,6 +21,7 @@ import {
 import { SceneMount } from "@/components/three/SceneMount";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { SectionReveal } from "@/components/motion/SectionReveal";
+import { ApiaoIntroReveal } from "@/components/motion/ApiaoIntroReveal";
 import ServiceCarouselShowcase from "@/components/landing/ServiceCarouselShowcase";
 import AboutSection from "@/components/landing/AboutSection";
 import WorkflowBentoSection from "@/components/landing/WorkflowBentoSection";
@@ -130,6 +131,7 @@ export default function LandingClient({
   return (
     <SmoothScroll>
       <>
+        <ApiaoIntroReveal />
         <div
           aria-hidden="true"
           className="obsidian-atmosphere pointer-events-none fixed inset-0 z-0"
@@ -146,7 +148,7 @@ export default function LandingClient({
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(62%_56%_at_26%_50%,rgba(9,11,16,0.8)_0%,rgba(9,11,16,0.38)_55%,transparent_100%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(62%_56%_at_26%_50%,rgba(9, 11, 16,0.8)_0%,rgba(9, 11, 16,0.38)_55%,transparent_100%)]"
               />
               <motion.div
                 style={
@@ -174,7 +176,7 @@ export default function LandingClient({
                   <div className="mt-8 flex flex-wrap items-center gap-3.5">
                     <Link
                       href="/dashboard"
-                      className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] active:scale-[0.98] px-6 py-3.5 text-sm sm:text-base font-bold text-[#090B10] transition-all"
+                      className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] px-6 py-3.5 text-sm sm:text-base font-bold text-[#090B10] transition-all"
                     >
                       <span>Pilih Layanan &amp; Cek Harga</span>
                       <ArrowRight className="h-4 w-4" />
@@ -193,7 +195,7 @@ export default function LandingClient({
                       100% Manual
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Lock className="h-4 w-4 text-[#E5B95C]" />
+                      <Lock className="h-4 w-4 text-[#D1A450]" />
                       Koordinasi OTP via WA
                     </span>
                     <span className="inline-flex items-center gap-1.5">
@@ -205,9 +207,9 @@ export default function LandingClient({
 
                 {/* Kanan: 1 Kartu Promo Dinamis (/admin/promos atau fallback Diskon 10% Full Sub-Region) */}
                 <div className="lg:col-span-5">
-                  <div className="rounded-2xl border border-[#E5B95C]/30 bg-[#11151E]/92 backdrop-blur-md p-6 sm:p-7 space-y-5 shadow-2xl shadow-black/45">
+                  <div className="rounded-2xl border border-[#D1A450]/30 bg-[#11151E]/92 backdrop-blur-md p-6 sm:p-7 space-y-5 shadow-2xl shadow-black/45">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E5B95C]/30 bg-[#E5B95C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#E5B95C]">
+                      <span className="inline-flex items-center gap-1.5 rounded-md border border-[#D1A450]/30 bg-[#D1A450]/10 px-2.5 py-1 text-[11px] font-semibold text-[#D1A450]">
                         <Tag className="h-3.5 w-3.5" />
                         {activePromo ? "Promo Aktif" : "Penawaran Otomatis"}
                       </span>
@@ -234,13 +236,13 @@ export default function LandingClient({
                     {activePromo ? (
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-3 rounded-xl border border-white/[0.1] bg-[#090B10]/90 px-4 py-3">
-                          <span className="font-mono text-base font-bold tracking-wider text-[#E5B95C]">
+                          <span className="font-mono text-base font-bold tracking-wider text-[#D1A450]">
                             {activePromo.code}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleCopyPromo(activePromo.code)}
-                            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#181E2B] hover:border-[#E5B95C]/50 px-3 py-1.5 text-xs font-semibold text-[#F4F2EC] transition-colors cursor-pointer"
+                            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#181E2B] hover:border-[#D1A450]/50 px-3 py-1.5 text-xs font-semibold text-[#F4F2EC] transition-colors cursor-pointer"
                           >
                             {copiedCode ? (
                               <>
@@ -249,7 +251,7 @@ export default function LandingClient({
                               </>
                             ) : (
                               <>
-                                <Copy className="h-3.5 w-3.5 text-[#E5B95C]" />
+                                <Copy className="h-3.5 w-3.5 text-[#D1A450]" />
                                 Salin Kode
                               </>
                             )}
@@ -282,7 +284,7 @@ export default function LandingClient({
                     ) : (
                       <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#090B10]/80 px-4 py-3 text-xs">
                         <span className="text-[#9CA6BA]">Paket satuan mulai dari</span>
-                        <span className="font-mono text-base font-bold text-[#E5B95C] tabular-nums">
+                        <span className="font-mono text-base font-bold text-[#D1A450] tabular-nums">
                           Rp 6.000
                         </span>
                       </div>
@@ -290,7 +292,7 @@ export default function LandingClient({
 
                     <Link
                       href={activePromo ? "/dashboard" : "/dashboard?tab=eksplorasi"}
-                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#E5B95C]/50 hover:text-[#E5B95C] py-3 px-4 text-xs sm:text-sm font-bold text-[#F4F2EC] transition-colors"
+                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#D1A450]/50 hover:text-[#D1A450] py-3 px-4 text-xs sm:text-sm font-bold text-[#F4F2EC] transition-colors"
                     >
                       <span>
                         {activePromo ? "Pakai Promo di Katalog" : "Cek Harga Eksplorasi & Quest"}
@@ -355,7 +357,7 @@ export default function LandingClient({
             <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
               <FAQs />
 
-              <SectionReveal delay={0.08} className="rounded-2xl border border-[#E5B95C]/25 bg-[#11151E] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <SectionReveal delay={0.08} className="rounded-2xl border border-[#D1A450]/25 bg-[#11151E] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div className="space-y-1">
                   <h3 className="text-lg sm:text-xl font-bold text-[#F4F2EC]">
                     Siap bereskan target akun Anda hari ini?
@@ -366,7 +368,7 @@ export default function LandingClient({
                 </div>
                 <Link
                   href="/dashboard"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] px-6 py-3 text-sm font-bold text-[#090B10] transition-colors shrink-0"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] px-6 py-3 text-sm font-bold text-[#090B10] transition-colors shrink-0"
                 >
                   <span>Pilih Layanan Sekarang</span>
                   <ArrowRight className="h-4 w-4" />

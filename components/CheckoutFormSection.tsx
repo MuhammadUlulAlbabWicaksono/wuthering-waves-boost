@@ -79,7 +79,7 @@ export default function CheckoutFormSection({
               id={`${idPrefix}-login-method`}
               value={loginMethod}
               onChange={(e) => onLoginMethodChange(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
             >
               <option value="Kuro Games">Kuro Games</option>
             </select>
@@ -94,7 +94,7 @@ export default function CheckoutFormSection({
               placeholder="email@example.com"
               value={accountEmail}
               onChange={(e) => onAccountEmailChange(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
             />
           </div>
           <div>
@@ -105,7 +105,7 @@ export default function CheckoutFormSection({
               id={`${idPrefix}-server`}
               value={server}
               onChange={(e) => onServerChange(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
             >
               <option value="">Pilih Server...</option>
               {SERVERS.map((s) => (
@@ -129,7 +129,7 @@ export default function CheckoutFormSection({
               placeholder="081234567890"
               value={contactWhatsapp}
               onChange={(e) => onContactWhatsappChange(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
             />
           </div>
           <div>
@@ -143,7 +143,7 @@ export default function CheckoutFormSection({
               placeholder="Contoh: Discord username / jam online"
               value={customerNote}
               onChange={(e) => onCustomerNoteChange(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
             />
           </div>
         </div>
@@ -152,7 +152,7 @@ export default function CheckoutFormSection({
       {/* ─── KODE PROMO ─── */}
       <div className={cardClass}>
         <h2 className={`${headingClass} mb-3`}>
-          <Tag className="h-4 w-4 text-[#E5B95C]" />
+          <Tag className="h-4 w-4 text-[#D1A450]" />
           Kode Promo <span className="text-[#9CA6BA] font-normal normal-case tracking-normal text-xs">(Opsional)</span>
         </h2>
         <div className="flex flex-col sm:flex-row gap-3">
@@ -167,7 +167,7 @@ export default function CheckoutFormSection({
             value={promoInput}
             onChange={(e) => onPromoInputChange(e.target.value.toUpperCase())}
             placeholder="Masukkan kode promo (contoh: WUWA10)"
-            className="flex-1 rounded-lg border border-white/10 bg-[#090B10] px-3.5 py-2.5 text-sm font-mono uppercase text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C] transition-colors"
+            className="flex-1 rounded-lg border border-white/10 bg-[#090B10] px-3.5 py-2.5 text-sm font-mono uppercase text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
           />
           {activePromoCode ? (
             <button
@@ -182,7 +182,7 @@ export default function CheckoutFormSection({
               type="button"
               disabled={promoLoading || promoDisabled}
               onClick={onApplyPromo}
-              className="rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] disabled:opacity-45 text-[#090B10] font-bold px-6 py-2.5 text-sm transition-colors shrink-0 cursor-pointer"
+              className="rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] disabled:opacity-45 text-[#090B10] font-bold px-6 py-2.5 text-sm transition-colors shrink-0 cursor-pointer"
             >
               {promoLoading ? "Memeriksa..." : "Terapkan"}
             </button>
@@ -214,11 +214,11 @@ export default function CheckoutFormSection({
               onClick={() => onPaymentMethodChange(method)}
               className={`flex flex-col items-center gap-2 rounded-xl border p-4 text-sm font-semibold transition-all duration-150 cursor-pointer ${
                 paymentMethod === method
-                  ? "border-[#E5B95C] bg-[#E5B95C]/12 text-[#E5B95C]"
+                  ? "border-[#D1A450] bg-[#D1A450]/12 text-[#D1A450]"
                   : "border-white/[0.08] bg-[#090B10] text-[#9CA6BA] hover:border-white/[0.2] hover:text-[#F4F2EC]"
               }`}
             >
-              <CreditCard className={`h-5 w-5 ${paymentMethod === method ? "text-[#E5B95C]" : "text-[#667085]"}`} />
+              <CreditCard className={`h-5 w-5 ${paymentMethod === method ? "text-[#D1A450]" : "text-[#667085]"}`} />
               {method}
             </button>
           ))}

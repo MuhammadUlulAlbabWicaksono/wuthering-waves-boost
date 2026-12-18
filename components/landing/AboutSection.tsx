@@ -37,11 +37,11 @@ export default function AboutSection({ sectionRef: externalRef }: AboutSectionPr
       {/* Soft top luminous gold seam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E5B95C]/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D1A450]/35 to-transparent"
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8 relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        {/* Growing center vertical gold-to-teal spine on desktop */}
+        {/* Growing center vertical Champagne Gold to Teal spine on desktop */}
         <motion.div
           aria-hidden="true"
           style={
@@ -49,7 +49,7 @@ export default function AboutSection({ sectionRef: externalRef }: AboutSectionPr
               ? { scaleY: spineScaleY, transformOrigin: "top" }
               : { scaleY: 1, transformOrigin: "top" }
           }
-          className="hidden lg:block pointer-events-none absolute left-1/2 top-4 bottom-4 w-px -translate-x-1/2 bg-gradient-to-b from-[#E5B95C]/70 via-[#2DD4BF]/45 to-transparent"
+          className="hidden lg:block pointer-events-none absolute left-1/2 top-4 bottom-4 w-px -translate-x-1/2 bg-gradient-to-b from-[#D1A450]/75 via-[#2DD4BF]/45 to-transparent"
         />
 
         {/* Kolom Kiri: Profil & Misi Apiao Boost */}
@@ -61,7 +61,7 @@ export default function AboutSection({ sectionRef: externalRef }: AboutSectionPr
           }
           className="lg:col-span-6 lg:pr-6 space-y-5 will-change-transform"
         >
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#E5B95C]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#D1A450]">
             <Image
               src="/apiao-boost-symbol.svg"
               alt=""
@@ -90,7 +90,7 @@ export default function AboutSection({ sectionRef: externalRef }: AboutSectionPr
           }
           className="lg:col-span-6 lg:pl-6 will-change-transform"
         >
-          <div className="rounded-2xl border border-[#E5B95C]/25 bg-[#11151E] p-6 sm:p-7 space-y-5 shadow-2xl shadow-black/50">
+          <div className="rounded-2xl border border-[#D1A450]/25 bg-[#11151E] p-6 sm:p-7 space-y-5 shadow-2xl shadow-black/50">
             <div className="flex items-center justify-between gap-3">
               <Image
                 src="/apiao-boost-logo.svg"
@@ -110,7 +110,7 @@ export default function AboutSection({ sectionRef: externalRef }: AboutSectionPr
                 <span>Tim booster berpengalaman Wuthering Waves tanpa cheat/makro</span>
               </p>
               <p className="flex items-center gap-2.5">
-                <Lock className="h-4 w-4 text-[#E5B95C] shrink-0" />
+                <Lock className="h-4 w-4 text-[#D1A450] shrink-0" />
                 <span>Zero password tersimpan di web — koordinasi OTP via WA</span>
               </p>
               <p className="flex items-center gap-2.5">

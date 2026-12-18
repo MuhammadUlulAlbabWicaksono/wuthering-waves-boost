@@ -12,8 +12,8 @@ export interface SpotlightCardProps extends HTMLAttributes<HTMLDivElement> {
 
 const SPOTLIGHT_RGBA: Record<"gold" | "teal", { surface: string; border: string }> = {
   gold: {
-    surface: "rgba(229, 185, 92, 0.11)",
-    border: "rgba(229, 185, 92, 0.42)",
+    surface: "rgba(209, 164, 80, 0.12)",
+    border: "rgba(242, 215, 164, 0.44)",
   },
   teal: {
     surface: "rgba(45, 212, 191, 0.11)",

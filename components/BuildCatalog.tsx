@@ -72,7 +72,7 @@ function Select({ id, label, value, onChange, children }: {
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2.5 text-sm text-[#F4F2EC] transition-colors hover:border-white/20 focus:outline-none focus:border-[#E5B95C] focus:ring-1 focus:ring-[#E5B95C]"
+        className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2.5 text-sm text-[#F4F2EC] transition-colors hover:border-white/20 focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450]"
       >
         {children}
       </select>
@@ -89,7 +89,7 @@ function CheckRow({ id, checked, onToggle, label, price, discount = false }: {
       htmlFor={id}
       className={`group flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition-[background-color,border-color,transform] duration-150 ease-out active:scale-[0.98] ${
         checked
-          ? accent === "teal" ? "border-[#2DD4BF]/45 bg-[#2DD4BF]/10 text-[#F4F2EC]" : "border-[#E5B95C]/45 bg-[#E5B95C]/10 text-[#F4F2EC]"
+          ? accent === "teal" ? "border-[#2DD4BF]/45 bg-[#2DD4BF]/10 text-[#F4F2EC]" : "border-[#D1A450]/45 bg-[#D1A450]/10 text-[#F4F2EC]"
           : "border-white/[0.06] bg-[#090B10]/60 text-[#9CA6BA] hover:border-white/15 hover:text-[#F4F2EC]"
       }`}
     >
@@ -103,7 +103,7 @@ function CheckRow({ id, checked, onToggle, label, price, discount = false }: {
       <span className="flex items-center gap-2.5">
         <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
           checked
-            ? accent === "teal" ? "border-[#2DD4BF] bg-[#2DD4BF]" : "border-[#E5B95C] bg-[#E5B95C]"
+            ? accent === "teal" ? "border-[#2DD4BF] bg-[#2DD4BF]" : "border-[#D1A450] bg-[#D1A450]"
             : "border-white/25 group-hover:border-white/40"
         }`}>
           {checked && <Check className="h-3 w-3 text-[#090B10]" strokeWidth={3} />}
@@ -111,7 +111,7 @@ function CheckRow({ id, checked, onToggle, label, price, discount = false }: {
         {label}
       </span>
       <span className={`shrink-0 text-xs font-semibold font-mono tabular-nums text-right min-w-[70px] ${
-        checked ? (accent === "teal" ? "text-[#2DD4BF]" : "text-[#E5B95C]") : "text-[#667085]"
+        checked ? (accent === "teal" ? "text-[#2DD4BF]" : "text-[#D1A450]") : "text-[#667085]"
       }`}>
         {discount 
           ? (checked ? `Hemat ${formatRupiah(price)}` : `−${formatRupiah(price)}`) 
@@ -126,10 +126,10 @@ function BuildCard({ icon, title, subtitle, note, price, children, footer }: {
 }) {
   const active = price > 0;
   return (
-    <div className={`glass flex flex-col rounded-2xl p-5 transition-colors duration-200 ${active ? "!border-[#E5B95C]/40" : ""}`}>
+    <div className={`glass flex flex-col rounded-2xl p-5 transition-colors duration-200 ${active ? "!border-[#D1A450]/40" : ""}`}>
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${active ? "bg-[#E5B95C]/15 text-[#E5B95C]" : "bg-white/[0.04] text-[#9CA6BA]"}`}>
+          <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${active ? "bg-[#D1A450]/15 text-[#D1A450]" : "bg-white/[0.04] text-[#9CA6BA]"}`}>
             {icon}
           </div>
           <div className="flex flex-col flex-1 min-w-0">
@@ -143,7 +143,7 @@ function BuildCard({ icon, title, subtitle, note, price, children, footer }: {
             )}
           </div>
         </div>
-        <span className={`shrink-0 rounded-md px-2 py-1 text-xs font-bold font-mono tabular-nums transition-colors ${active ? "bg-[#E5B95C] text-[#090B10]" : "bg-white/[0.04] text-[#667085]"}`}>
+        <span className={`shrink-0 rounded-md px-2 py-1 text-xs font-bold font-mono tabular-nums transition-colors ${active ? "bg-[#D1A450] text-[#090B10]" : "bg-white/[0.04] text-[#667085]"}`}>
           {active ? formatRupiah(price) : "—"}
         </span>
       </div>
@@ -168,7 +168,7 @@ function RankBreakdown({ from, to, priceOverrides }: { from: number; to: number;
         const isActive = s.rank > from && s.rank <= to;
         const effectiveRankPrice = getEffectivePrice(`build.rank.${s.rank}`, s.price, priceOverrides);
         return (
-          <span key={s.rank} className={`flex items-center gap-1.5 rounded px-2 py-1 transition-colors ${isActive ? "bg-[#E5B95C]/15 text-[#E5B95C] border border-[#E5B95C]/30" : "bg-[#090B10] text-[#667085] border border-transparent"}`}>
+          <span key={s.rank} className={`flex items-center gap-1.5 rounded px-2 py-1 transition-colors ${isActive ? "bg-[#D1A450]/15 text-[#D1A450] border border-[#D1A450]/30" : "bg-[#090B10] text-[#667085] border border-transparent"}`}>
             R{s.rank} <span className={isActive ? "text-[#F4F2EC] font-medium" : "text-[#667085]"}>+{formatRupiah(effectiveRankPrice)}</span>
           </span>
         );
@@ -480,7 +480,7 @@ export default function BuildCatalog({ characters, onProductChange, priceOverrid
           title={
             <span className="flex flex-col gap-1">
               <span>Ascension Resonator</span>
-              <span className="text-xs font-semibold font-mono text-[#E5B95C]">
+              <span className="text-xs font-semibold font-mono text-[#D1A450]">
                 Rank {config.rankFrom} → {config.rankTo} · Lv. {ASCENSION_RANKS.find(r => r.rank === config.rankFrom)?.level} → {ASCENSION_RANKS.find(r => r.rank === config.rankTo)?.level}
               </span>
             </span>
@@ -507,7 +507,7 @@ export default function BuildCatalog({ characters, onProductChange, priceOverrid
           title={
             <span className="flex flex-col gap-1">
               <span>Weapon Ascension</span>
-              <span className="text-xs font-semibold font-mono text-[#E5B95C]">
+              <span className="text-xs font-semibold font-mono text-[#D1A450]">
                 Rank {config.weaponFrom} → {config.weaponTo} · Lv. {ASCENSION_RANKS.find(r => r.rank === config.weaponFrom)?.level} → {ASCENSION_RANKS.find(r => r.rank === config.weaponTo)?.level}
               </span>
             </span>

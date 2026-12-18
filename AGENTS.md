@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -29,3 +29,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   - Di `app/api/payment/webhook/route.ts`, verifikasi tanda tangan `SHA-512` (`timingSafeEqual`) wajib dijalankan sebelum rate limiter (`webhook-bad:<ip>`) agar retry sah dari Midtrans tidak pernah terkena HTTP `429`.
   - `/pesanan-saya` wajib hanya men-query `Order.userEmail` (dari sesi Google server-side), tidak pernah `Order.gameEmail` (anti-IDOR), dan `prisma/seed.ts` wajib mempertahankan nilai non-null `Quest.priceOverride` saat re-seed.
 - **Adaptasi Komponen UI (`21st.dev` / shadcn) & Obsidian Resonance**: Setiap integrasi komponen eksternal ke `components/ui/` wajib diadaptasi ke tema gelap **Obsidian Resonance** (`#090B10`, `#11151E`, `#181E2B`, `#F4F2EC`, `#9CA6BA`, `#E5B95C`, `#2DD4BF`), memakai notifikasi `react-hot-toast` (bukan `sonner`), menghindari penambahan paket `@radix-ui/*` yang tidak perlu, menghormati `prefers-reduced-motion: reduce`, dan bebas horizontal overflow (`0px`) di mobile `390px`. Lihat skill `apiao-ui-components` untuk panduan & checklist QA lengkap.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

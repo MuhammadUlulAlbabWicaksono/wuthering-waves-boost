@@ -27,7 +27,7 @@ export default function AdminNav({ adminEmail }: { adminEmail: string }) {
               href={tab.href}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
                 active
-                  ? "bg-[#E5B95C] text-[#090B10]"
+                  ? "bg-[#D1A450] text-[#090B10]"
                   : "text-[#9CA6BA] hover:bg-[#181E2B] hover:text-[#F4F2EC]"
               }`}
             >

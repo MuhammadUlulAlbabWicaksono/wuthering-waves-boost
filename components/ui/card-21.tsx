@@ -50,7 +50,7 @@ interface ShineBorderProps {
 export function ShineBorder({
   borderWidth = 2,
   duration = 4,
-  shineColor = "#E5B95C",
+  shineColor = "#D1A450",
   radius = "1.5rem",
   className,
 }: ShineBorderProps) {
@@ -154,22 +154,22 @@ export default function ComparisonCard({
             </div>
 
             {/* Right column — Apiao Boost featured card with ShineBorder */}
-            <div className="relative min-w-0 overflow-hidden rounded-3xl border border-[#E5B95C]/25 bg-[#090B10] px-5 py-6 sm:px-7 sm:py-7">
+            <div className="relative min-w-0 overflow-hidden rounded-3xl border border-[#D1A450]/25 bg-[#090B10] px-5 py-6 sm:px-7 sm:py-7">
               <ShineBorder
                 borderWidth={2}
                 duration={4}
-                shineColor="#E5B95C"
+                shineColor="#D1A450"
                 radius="1.5rem"
               />
 
               {/* Subtle Champagne Gold atmospheric ellipse */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[#E5B95C]/20 blur-3xl"
+                className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[#D1A450]/20 blur-3xl"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-20 -left-12 h-44 w-44 rounded-full bg-[#E5B95C]/10 blur-3xl"
+                className="pointer-events-none absolute -bottom-20 -left-12 h-44 w-44 rounded-full bg-[#D1A450]/10 blur-3xl"
               />
 
               <div className="relative z-10 flex min-w-0 flex-col">

@@ -95,7 +95,7 @@ export default function CheckoutAuthGateModal({
             <button
               type="button"
               onClick={handleGoogleLogin}
-              className="w-full min-h-[44px] rounded-xl bg-[#E5B95C] hover:bg-[#EED08B] text-[#090B10] font-semibold py-3 px-4 text-sm flex items-center justify-center gap-2.5 transition-colors"
+              className="w-full min-h-[44px] rounded-xl bg-[#D1A450] hover:bg-[#EED08B] text-[#090B10] font-semibold py-3 px-4 text-sm flex items-center justify-center gap-2.5 transition-colors"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path

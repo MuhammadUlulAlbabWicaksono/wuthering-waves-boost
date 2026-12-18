@@ -147,7 +147,7 @@ export function MotionFooter({ className }: { className?: string }) {
         className="pointer-events-none absolute -top-28 left-1/2 h-[340px] w-[min(920px,95vw)] -translate-x-1/2 rounded-full opacity-55 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle at 30% 40%, rgba(229,185,92,0.14), transparent 55%), radial-gradient(circle at 72% 45%, rgba(45,212,191,0.12), transparent 55%)",
+            "radial-gradient(circle at 30% 40%, rgba(209, 164, 80, 0.16), transparent 55%), radial-gradient(circle at 72% 45%, rgba(45, 212, 191, 0.12), transparent 55%)",
         }}
       />
 
@@ -184,7 +184,7 @@ export function MotionFooter({ className }: { className?: string }) {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <MagneticPillLink
                 href="/dashboard"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#E5B95C] px-6 py-3 text-sm font-semibold text-[#090B10] shadow-lg shadow-[#E5B95C]/15 transition-colors hover:bg-[#ecc776] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B95C]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10]"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#D1A450] px-6 py-3 text-sm font-semibold text-[#090B10] shadow-lg shadow-[#D1A450]/15 transition-colors hover:bg-[#ecc776] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D1A450]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10]"
               >
                 <span>Mulai Pilih Layanan</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -243,7 +243,7 @@ export function MotionFooter({ className }: { className?: string }) {
                         className="group inline-flex items-center gap-1 text-sm text-[#C3CBD9] transition-colors hover:text-[#F4F2EC]"
                       >
                         <span>{item.label}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#667085] opacity-0 -translate-x-0.5 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#E5B95C]" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#667085] opacity-0 -translate-x-0.5 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#D1A450]" />
                       </Link>
                     </li>
                   ))}

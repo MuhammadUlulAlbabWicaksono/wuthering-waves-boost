@@ -425,10 +425,10 @@ export default async function InvoicePage({
 
           <Link
             href={`/lacak-pesanan?id=${order.id}`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#11151E] px-3.5 py-2 text-xs font-semibold text-[#F4F2EC] hover:border-[#E5B95C]/40 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#11151E] px-3.5 py-2 text-xs font-semibold text-[#F4F2EC] hover:border-[#D1A450]/40 transition-colors"
           >
             Lacak Status Real-Time
-            <ExternalLink className="h-3.5 w-3.5 text-[#E5B95C]" />
+            <ExternalLink className="h-3.5 w-3.5 text-[#D1A450]" />
           </Link>
         </div>
 
@@ -474,7 +474,7 @@ export default async function InvoicePage({
                   href={order.paymentUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full flex items-center justify-center gap-2 bg-[#E5B95C] hover:bg-[#EFC974] text-[#090B10] font-bold py-3.5 rounded-xl transition-colors text-sm"
+                  className="w-full flex items-center justify-center gap-2 bg-[#D1A450] hover:bg-[#F2D7A4] text-[#090B10] font-bold py-3.5 rounded-xl transition-colors text-sm"
                 >
                   <CreditCard className="h-5 w-5" />
                   Bayar Tagihan Sekarang

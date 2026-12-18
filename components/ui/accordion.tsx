@@ -114,7 +114,7 @@ function AccordionTrigger({
         data-state={item.isOpen ? "open" : "closed"}
         onClick={() => accordion.toggleValue(item.value)}
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 py-4.5 text-left text-sm sm:text-base font-medium text-[#F4F2EC] transition-colors hover:text-[#E5B95C] cursor-pointer",
+          "flex flex-1 items-center justify-between gap-4 py-4.5 text-left text-sm sm:text-base font-medium text-[#F4F2EC] transition-colors hover:text-[#D1A450] cursor-pointer",
           className,
         )}
         {...props}
@@ -124,7 +124,7 @@ function AccordionTrigger({
           aria-hidden="true"
           className={cn(
             "h-4 w-4 shrink-0 text-[#9CA6BA] transition-transform duration-200",
-            item.isOpen && "rotate-180 text-[#E5B95C]",
+            item.isOpen && "rotate-180 text-[#D1A450]",
           )}
         />
       </button>

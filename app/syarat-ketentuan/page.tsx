@@ -50,7 +50,7 @@ export default function SyaratKetentuanPage() {
 
       <div className="mt-16 border-t border-white/10 pt-8 text-sm text-[#9CA6BA]">
         Lihat juga{" "}
-        <Link href="/kebijakan-privasi" className="text-[#E5B95C] hover:text-[#EFC974] underline underline-offset-4 transition-colors">
+        <Link href="/kebijakan-privasi" className="text-[#D1A450] hover:text-[#F2D7A4] underline underline-offset-4 transition-colors">
           Kebijakan Privasi
         </Link>
         .

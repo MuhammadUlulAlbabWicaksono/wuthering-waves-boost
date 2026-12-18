@@ -38,7 +38,7 @@ export default function Error({
           <button
             type="button"
             onClick={() => retry()}
-            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] text-[#090B10] font-bold py-2.5 px-4 text-sm transition-colors cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] text-[#090B10] font-bold py-2.5 px-4 text-sm transition-colors cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             Coba Lagi

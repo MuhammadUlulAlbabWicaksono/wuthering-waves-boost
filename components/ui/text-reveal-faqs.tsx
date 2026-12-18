@@ -72,12 +72,12 @@ export default function FAQs({ items = APIAO_FAQ_ITEMS }: { items?: FaqItem[] })
       href={support.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-[#E5B95C] font-medium hover:underline"
+      className="text-[#D1A450] font-medium hover:underline"
     >
       tim CS WhatsApp Apiao Boost
     </a>
   ) : (
-    <Link href={support.href} className="text-[#E5B95C] font-medium hover:underline">
+    <Link href={support.href} className="text-[#D1A450] font-medium hover:underline">
       halaman bantuan Apiao Boost
     </Link>
   );
@@ -86,7 +86,7 @@ export default function FAQs({ items = APIAO_FAQ_ITEMS }: { items?: FaqItem[] })
     <div className="mx-auto w-full max-w-6xl">
       <div className="grid gap-8 md:grid-cols-5 md:gap-12">
         <SectionReveal className="md:col-span-2">
-          <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#E5B95C]">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#D1A450]">
             FAQ
           </span>
           <h2 className="mt-2 text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-[#F4F2EC] text-balance leading-[1.15]">

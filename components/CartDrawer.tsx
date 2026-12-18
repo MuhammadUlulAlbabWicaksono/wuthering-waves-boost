@@ -175,7 +175,7 @@ export default function CartDrawer({
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] bg-[#090B10]">
               <h3 id="cart-drawer-title" className="text-base font-bold flex items-center gap-2">
-                <ShoppingCart className="h-5 w-5 text-[#E5B95C]" />
+                <ShoppingCart className="h-5 w-5 text-[#D1A450]" />
                 Keranjang Layanan ({items.length})
               </h3>
               <button
@@ -288,11 +288,11 @@ export default function CartDrawer({
           <div className="border-t border-white/[0.08] bg-[#090B10] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="text-[#9CA6BA]">Estimasi Total ({items.length} layanan)</span>
-              <span className="text-xl font-bold font-mono text-[#E5B95C] tabular-nums">{formatRupiah(finalTotal)}</span>
+              <span className="text-xl font-bold font-mono text-[#D1A450] tabular-nums">{formatRupiah(finalTotal)}</span>
             </div>
             <p className="text-[11px] text-[#9CA6BA]">
               Dengan checkout, Anda menyetujui{" "}
-              <Link href="/syarat-ketentuan" target="_blank" className="underline text-[#E5B95C]">
+              <Link href="/syarat-ketentuan" target="_blank" className="underline text-[#D1A450]">
                 Syarat &amp; Ketentuan
               </Link>{" "}
               Apiao Boost. Harga final dihitung ulang di server.
@@ -318,7 +318,7 @@ export default function CartDrawer({
                       callbackUrl: typeof window !== "undefined" ? window.location.href : "/dashboard",
                     })
                   }
-                  className="flex-1 rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] text-[#090B10] font-bold py-3 px-3 text-xs sm:text-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] text-[#090B10] font-bold py-3 px-3 text-xs sm:text-sm transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <LogIn className="h-4 w-4 shrink-0" />
                   <span>Masuk Google &amp; Checkout</span>
@@ -328,7 +328,7 @@ export default function CartDrawer({
                   type="button"
                   disabled={isSubmitting}
                   onClick={handleCheckoutCart}
-                  className="flex-1 rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] disabled:opacity-60 text-[#090B10] font-bold py-3 text-sm transition-all active:scale-[0.98] cursor-pointer"
+                  className="flex-1 rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] disabled:opacity-60 text-[#090B10] font-bold py-3 text-sm transition-all active:scale-[0.98] cursor-pointer"
                 >
                   {isSubmitting ? "Memproses..." : "Checkout Keranjang"}
                 </button>

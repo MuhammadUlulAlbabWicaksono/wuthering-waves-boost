@@ -81,7 +81,7 @@ function SidebarProfile({ stats }: { stats: DashboardStatsDTO }) {
     <aside className="lg:col-span-3">
       <div className="rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-6 sticky top-24">
         <div className="flex flex-col items-center gap-3.5">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#E5B95C]/30 bg-[#E5B95C]/10 text-[#E5B95C]">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D1A450]/30 bg-[#D1A450]/10 text-[#D1A450]">
             <User className="h-8 w-8" />
           </div>
           <div className="text-center">
@@ -90,7 +90,7 @@ function SidebarProfile({ stats }: { stats: DashboardStatsDTO }) {
           </div>
           <div className="flex items-center gap-1">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-[#E5B95C] text-[#E5B95C]" />
+              <Star key={i} className="h-3.5 w-3.5 fill-[#D1A450] text-[#D1A450]" />
             ))}
             <span className="ml-1 text-xs font-semibold text-[#F4F2EC] tabular-nums">{ratingText}</span>
           </div>
@@ -129,7 +129,7 @@ function CategoryTabs({ active, onChange }: { active: Category; onChange: (c: Ca
             onClick={() => onChange(cat)}
             className={`relative rounded-xl px-4 py-2.5 text-sm font-semibold border transition-colors duration-150 cursor-pointer flex items-center gap-2 active:scale-[0.98] ${
               isActive
-                ? "text-[#090B10] border-[#E5B95C] font-bold"
+                ? "text-[#090B10] border-[#D1A450] font-bold"
                 : "bg-[#090B10] border-white/[0.08] text-[#9CA6BA] hover:bg-[#181E2B] hover:text-[#F4F2EC]"
             }`}
           >
@@ -141,7 +141,7 @@ function CategoryTabs({ active, onChange }: { active: Category; onChange: (c: Ca
                     ? { duration: 0 }
                     : { type: "spring", stiffness: 520, damping: 38 }
                 }
-                className="absolute inset-0 rounded-[11px] bg-[#E5B95C]"
+                className="absolute inset-0 rounded-[11px] bg-[#D1A450]"
               />
             )}
             <span className="relative z-10">{cat}</span>
@@ -497,7 +497,7 @@ function DashboardContent({
           {/* ─── BAGIAN 1: PILIH PRODUK ─── */}
           <div className="rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-6">
             <h2 className="text-sm font-bold tracking-tight text-[#F4F2EC] flex items-center gap-2 mb-5">
-              <ShoppingBag className="h-4 w-4 text-[#E5B95C]" />
+              <ShoppingBag className="h-4 w-4 text-[#D1A450]" />
               Pilih Layanan Joki
             </h2>
             <div className="mb-8">
@@ -516,7 +516,7 @@ function DashboardContent({
                         onClick={() => setSelectedQuestType(type)}
                         className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors duration-200 border cursor-pointer ${
                           selectedQuestType === type
-                            ? "bg-[#E5B95C] text-[#090B10] border-[#E5B95C]"
+                            ? "bg-[#D1A450] text-[#090B10] border-[#D1A450]"
                             : "bg-[#090B10] text-[#9CA6BA] border-white/[0.08] hover:border-white/20 hover:text-[#F4F2EC]"
                         }`}
                       >
@@ -631,7 +631,7 @@ function DashboardContent({
             </span>
             <div className="flex items-center gap-1.5 sm:gap-2 mt-0.5">
               <span className="hidden sm:inline text-[#9CA6BA] text-xs">Total:</span>
-              <span className="text-[#E5B95C] text-base sm:text-xl font-bold font-mono tracking-tight tabular-nums whitespace-nowrap">
+              <span className="text-[#D1A450] text-base sm:text-xl font-bold font-mono tracking-tight tabular-nums whitespace-nowrap">
                 {selectedProduct ? formatRupiah(finalPayablePrice) : "Rp 0"}
               </span>
               {activePromoDiscount > 0 && selectedProduct && (
@@ -646,13 +646,13 @@ function DashboardContent({
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#E5B95C]/40 text-[#F4F2EC] font-semibold px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="relative rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#D1A450]/40 text-[#F4F2EC] font-semibold px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Buka Keranjang Layanan"
             >
-              <ShoppingCart className="h-4 w-4 text-[#E5B95C]" />
+              <ShoppingCart className="h-4 w-4 text-[#D1A450]" />
               <span className="hidden md:inline">Keranjang</span>
               {itemCount > 0 && (
-                <span className="rounded-full bg-[#E5B95C] text-[#090B10] text-[10px] font-extrabold px-1.5 py-0.5 leading-none tabular-nums">
+                <span className="rounded-full bg-[#D1A450] text-[#090B10] text-[10px] font-extrabold px-1.5 py-0.5 leading-none tabular-nums">
                   {itemCount}
                 </span>
               )}
@@ -686,7 +686,7 @@ function DashboardContent({
                 }
                 setIsConfirmOpen(true);
               }}
-              className="bg-[#E5B95C] hover:bg-[#EFC974] active:scale-[0.98] text-[#090B10] font-bold px-3 sm:px-6 py-2.5 rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer"
+              className="bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] text-[#090B10] font-bold px-3 sm:px-6 py-2.5 rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer"
             >
               {authStatus !== "authenticated" && <LogIn className="h-4 w-4 shrink-0" />}
               <span className="hidden sm:inline">{authStatus !== "authenticated" ? "Masuk & Order!" : "Order Sekarang!"}</span>

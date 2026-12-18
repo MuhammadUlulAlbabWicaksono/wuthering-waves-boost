@@ -84,8 +84,8 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
       <div className="mx-auto w-full max-w-6xl space-y-10 px-5 sm:space-y-12 sm:px-8">
         {/* Header */}
         <SectionReveal className="max-w-2xl space-y-3">
-          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#E5B95C]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#E5B95C]" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#D1A450]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#D1A450]" aria-hidden="true" />
             Alur &amp; Standar Keamanan
           </p>
           <h2 className="text-balance text-2xl font-bold tracking-[-0.025em] text-[#F4F2EC] sm:text-4xl">
@@ -110,7 +110,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9CA6BA]">
                     Alur Pemesanan Interaktif
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5B95C]/30 bg-[#E5B95C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#E5B95C]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D1A450]/30 bg-[#D1A450]/10 px-2.5 py-1 text-[11px] font-semibold text-[#D1A450]">
                     Langkah {activeStep.num} / 03
                   </span>
                 </div>
@@ -128,7 +128,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                         className={cn(
                           "group/step flex min-w-0 flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-all duration-200 cursor-pointer",
                           isActive
-                            ? "border-[#E5B95C]/60 bg-[#181E2B] shadow-[0_0_24px_-12px_rgba(229,185,92,0.45)]"
+                            ? "border-[#D1A450]/60 bg-[#181E2B] shadow-[0_0_24px_-12px_rgba(209, 164, 80,0.45)]"
                             : "border-white/[0.08] bg-[#090B10]/70 hover:border-white/[0.16] hover:bg-[#181E2B]/60",
                         )}
                       >
@@ -136,7 +136,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                           <span
                             className={cn(
                               "font-mono text-xs font-bold tabular-nums transition-colors",
-                              isActive ? "text-[#E5B95C]" : "text-[#667085] group-hover/step:text-[#C3CBD9]",
+                              isActive ? "text-[#D1A450]" : "text-[#667085] group-hover/step:text-[#C3CBD9]",
                             )}
                           >
                             {step.num}
@@ -144,7 +144,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                           <span
                             className={cn(
                               "h-1.5 w-1.5 rounded-full transition-colors",
-                              isActive ? "bg-[#E5B95C]" : "bg-white/[0.12]",
+                              isActive ? "bg-[#D1A450]" : "bg-white/[0.12]",
                             )}
                             aria-hidden="true"
                           />
@@ -175,7 +175,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E5B95C]/30 bg-[#E5B95C]/10 text-[#E5B95C]">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D1A450]/30 bg-[#D1A450]/10 text-[#D1A450]">
                             <ActiveIcon className="h-4 w-4" />
                           </span>
                           <h3 className="text-sm font-bold text-[#F4F2EC] sm:text-base">
@@ -196,7 +196,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                         {activeStep.highlights.map((item) => (
                           <span key={item} className="inline-flex items-center gap-1.5">
                             <span
-                              className="h-1 w-1 rounded-full bg-[#E5B95C]"
+                              className="h-1 w-1 rounded-full bg-[#D1A450]"
                               aria-hidden="true"
                             />
                             {item}
@@ -267,7 +267,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
               <div className="flex h-full flex-col justify-between gap-5">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5B95C]/30 bg-[#E5B95C]/10 text-[#E5B95C]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D1A450]/30 bg-[#D1A450]/10 text-[#D1A450]">
                       <Gamepad2 className="h-5 w-5" />
                     </span>
                     <span className="rounded-md border border-white/[0.08] bg-[#181E2B] px-2.5 py-1 text-[11px] font-medium text-[#C3CBD9]">
@@ -287,7 +287,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                 </div>
 
                 <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#090B10]/80 p-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B95C]" />
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#D1A450]" />
                   <p className="text-xs leading-relaxed text-[#C3CBD9]">
                     Tulis <span className="font-semibold text-[#F4F2EC]">catatan jam main</span>{" "}
                     saat checkout agar jadwal booster tidak bentrok dengan waktu login Anda.
@@ -306,7 +306,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
               <div className="flex h-full flex-col justify-between gap-6 sm:flex-row sm:items-center">
                 <div className="min-w-0 flex-1 space-y-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E5B95C]/30 bg-[#E5B95C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#E5B95C]">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#D1A450]/30 bg-[#D1A450]/10 px-2.5 py-1 text-[11px] font-semibold text-[#D1A450]">
                       <Lock className="h-3.5 w-3.5" />
                       Invoice Privat Google
                     </span>
@@ -333,7 +333,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                       Akses khusus pemilik email
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <FileCheck2 className="h-4 w-4 text-[#E5B95C]" />
+                      <FileCheck2 className="h-4 w-4 text-[#D1A450]" />
                       Arsip bukti permanen
                     </span>
                   </div>
@@ -352,7 +352,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                     </div>
                   ) : (
                     <div className="space-y-1 border-b border-white/[0.08] pb-3.5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E5B95C]">
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#D1A450]">
                         Siap Mulai?
                       </p>
                       <p className="text-xs leading-relaxed text-[#9CA6BA]">
@@ -363,7 +363,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
 
                   <Link
                     href="/dashboard"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#E5B95C] px-4 py-2.5 text-xs font-bold text-[#090B10] transition-colors hover:bg-[#efc873] sm:text-sm"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#D1A450] px-4 py-2.5 text-xs font-bold text-[#090B10] transition-colors hover:bg-[#efc873] sm:text-sm"
                   >
                     <span>Coba Hitung Harga</span>
                     <ArrowRight className="h-4 w-4" />

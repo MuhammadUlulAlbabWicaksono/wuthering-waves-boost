@@ -1,27 +1,28 @@
 @import "tailwindcss";
 
 /* ===================================================
-   APIAO BOOST — OBSIDIAN RESONANCE DESIGN SYSTEM
-   Dark Editorial Luxury · 100% Original Visual System
+   APIAO BOOST — OBSIDIAN RESONANCE × CHAMPAGNE GOLD
+   Crisp Neutral Obsidian Surfaces + #D1A450 / #F2D7A4 Gold + #2DD4BF Teal
    =================================================== */
 
 @theme inline {
-  /* Core surfaces */
+  /* Core surfaces (crisp dark obsidian) */
   --color-obsidian: #090B10;
   --color-surface: #11151E;
   --color-elevated: #181E2B;
   --color-surface-subtle: #0D1119;
 
-  /* Legacy aliases mapped cleanly to Obsidian Resonance */
+  /* Legacy aliases mapped cleanly */
   --color-bg-primary: #090B10;
   --color-bg-secondary: #11151E;
   --color-bg-tertiary: #181E2B;
   --color-bg-card: #11151E;
   --color-bg-card-hover: #181E2B;
 
-  /* Brand accents */
-  --color-gold: #E5B95C;
-  --color-gold-hover: #EFC974;
+  /* Brand accents (05. Champagne Gold + Resonance Teal) */
+  --color-bronze: #A66B2E;
+  --color-gold: #D1A450;
+  --color-gold-hover: #F2D7A4;
   --color-teal: #2DD4BF;
   --color-danger: #F87171;
 
@@ -30,7 +31,7 @@
   --color-ink-muted: #9CA6BA;
   --color-ink-subtle: #667085;
   --color-border-hairline: rgba(255, 255, 255, 0.08);
-  --color-border-gold: rgba(229, 185, 92, 0.35);
+  --color-border-gold: rgba(209, 164, 80, 0.38);
 
   /* Self-hosted fonts (next/font/local) */
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
@@ -85,7 +86,7 @@ a {
   }
 }
 
-/* Browser surfaces themed to Obsidian Resonance */
+/* Browser surfaces themed to Obsidian Resonance × Champagne Gold */
 * {
   scrollbar-width: thin;
   scrollbar-color: #252C3D #090B10;
@@ -113,18 +114,18 @@ body {
   background-color: #090B10;
   color: #F4F2EC;
   font-family: var(--font-sans);
-  caret-color: #E5B95C;
+  caret-color: #D1A450;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: rgba(229, 185, 92, 0.28);
+  background: rgba(209, 164, 80, 0.3);
   color: #F4F2EC;
 }
 
 :focus-visible {
-  outline: 2px solid #E5B95C;
+  outline: 2px solid #D1A450;
   outline-offset: 3px;
 }
 
@@ -140,7 +141,7 @@ select.appearance-none {
 .obsidian-atmosphere {
   background-color: #090B10;
   background-image:
-    radial-gradient(62% 48% at 78% 12%, rgba(229, 185, 92, 0.085), transparent 68%),
+    radial-gradient(62% 48% at 78% 12%, rgba(209, 164, 80, 0.095), transparent 68%),
     radial-gradient(50% 42% at 14% 78%, rgba(45, 212, 191, 0.065), transparent 70%),
     linear-gradient(180deg, #090B10 0%, #0C1018 52%, #090B10 100%);
 }
@@ -148,7 +149,7 @@ select.appearance-none {
 /* Fallback for Three.js scene when WebGL or reduced-motion disables canvas */
 .scene-fallback {
   background:
-    radial-gradient(56% 46% at 72% 36%, rgba(229, 185, 92, 0.1), transparent 70%),
+    radial-gradient(56% 46% at 72% 36%, rgba(209, 164, 80, 0.11), transparent 70%),
     radial-gradient(42% 40% at 18% 82%, rgba(45, 212, 191, 0.07), transparent 70%);
 }
 

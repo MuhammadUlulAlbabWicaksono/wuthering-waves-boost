@@ -50,7 +50,7 @@ export default async function PesananSayaPage() {
           </div>
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#E5B95C] hover:bg-[#EFC974] text-[#090B10] font-bold px-4 py-2.5 text-xs sm:text-sm transition-colors self-start sm:self-auto"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] text-[#090B10] font-bold px-4 py-2.5 text-xs sm:text-sm transition-colors self-start sm:self-auto"
           >
             <ShoppingBag className="h-4 w-4" />
             Pesan Layanan Baru

@@ -374,7 +374,7 @@ function SelectedBossItem({
   onRemove: () => void;
 }) {
   return (
-    <div className="group relative flex items-center gap-3 rounded-xl border border-white/[0.1] bg-[#181E2B] p-2 pr-8 transition-colors hover:border-[#E5B95C]/40">
+    <div className="group relative flex items-center gap-3 rounded-xl border border-white/[0.1] bg-[#181E2B] p-2 pr-8 transition-colors hover:border-[#D1A450]/40">
       <BossEmblem name={boss.name} category={boss.category} size="sm" />
       <span className="text-xs font-medium text-[#F4F2EC]">{boss.name}</span>
       <button
@@ -741,7 +741,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
                 onClick={() => switchMode(mode)}
                 className={`relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors duration-150 border cursor-pointer active:scale-[0.98] ${
                   isActive
-                    ? "text-[#090B10] border-[#E5B95C] font-bold"
+                    ? "text-[#090B10] border-[#D1A450] font-bold"
                     : "bg-[#11151E] hover:bg-[#181E2B] text-[#9CA6BA] hover:text-[#F4F2EC] border-white/[0.08]"
                 }`}
               >
@@ -753,7 +753,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
                         ? { duration: 0 }
                         : { type: "spring", stiffness: 520, damping: 38 }
                     }
-                    className="absolute inset-0 rounded-[11px] bg-[#E5B95C]"
+                    className="absolute inset-0 rounded-[11px] bg-[#D1A450]"
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">
@@ -777,7 +777,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
                   Klik boss untuk menambahkan ke daftar target
                 </p>
               </div>
-              <span className="rounded-md border border-[#E5B95C]/30 bg-[#E5B95C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#E5B95C] tabular-nums">
+              <span className="rounded-md border border-[#D1A450]/30 bg-[#D1A450]/10 px-2.5 py-1 text-[11px] font-semibold text-[#D1A450] tabular-nums">
                 {selectedBosses.length} Target
               </span>
             </div>
@@ -825,7 +825,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
             </div>
             <div className="flex items-center gap-2">
               {activeTeamIndex === null && (
-                <span className="flex items-center gap-1 rounded-md border border-[#E5B95C]/30 bg-[#E5B95C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#E5B95C]">
+                <span className="flex items-center gap-1 rounded-md border border-[#D1A450]/30 bg-[#D1A450]/10 px-2.5 py-1 text-[11px] font-semibold text-[#D1A450]">
                   <MousePointerClick className="h-3 w-3" />
                   Pilih tim dulu
                 </span>
@@ -846,7 +846,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
                 type="button"
                 onClick={() => setActiveFilter(el)}
                 className={`flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 border cursor-pointer ${activeFilter === el
-                  ? "bg-[#E5B95C] text-[#090B10] border-[#E5B95C]"
+                  ? "bg-[#D1A450] text-[#090B10] border-[#D1A450]"
                   : "bg-[#090B10] hover:bg-[#181E2B] text-[#9CA6BA] hover:text-[#F4F2EC] border-white/[0.08]"
                   }`}
               >
@@ -882,7 +882,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
 
         {/* ─── TARGET BOSS HOLOGRAM (Hologram only) ─── */}
         {activeMode === "Hologram" && selectedBosses.length > 0 && (
-          <section className="rounded-2xl border border-[#E5B95C]/25 bg-[#11151E]/95 p-5">
+          <section className="rounded-2xl border border-[#D1A450]/25 bg-[#11151E]/95 p-5">
             <div className="mb-4 flex items-end justify-between">
               <div>
                 <h2 className="text-sm font-bold text-[#F4F2EC]">
@@ -893,7 +893,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="rounded-md border border-white/10 bg-[#090B10] px-2.5 py-1 text-[11px] font-semibold text-[#E5B95C]">
+                <span className="rounded-md border border-white/10 bg-[#090B10] px-2.5 py-1 text-[11px] font-semibold text-[#D1A450]">
                   {selectedBosses.length} Boss
                 </span>
                 <button
@@ -1001,7 +1001,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
             </span>
             <div className="flex items-center gap-1.5 mt-0.5">
               <span className="hidden sm:inline text-[#9CA6BA] text-xs">Total:</span>
-              <span className="text-[#E5B95C] text-base sm:text-xl font-bold font-mono tracking-tight tabular-nums whitespace-nowrap">
+              <span className="text-[#D1A450] text-base sm:text-xl font-bold font-mono tracking-tight tabular-nums whitespace-nowrap">
                 {formatRupiah(finalPayablePrice)}
               </span>
             </div>
@@ -1011,13 +1011,13 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#E5B95C]/40 text-[#F4F2EC] font-semibold px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="relative rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#D1A450]/40 text-[#F4F2EC] font-semibold px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Buka Keranjang Layanan"
             >
-              <ShoppingCart className="h-4 w-4 text-[#E5B95C]" />
+              <ShoppingCart className="h-4 w-4 text-[#D1A450]" />
               <span className="hidden md:inline">Keranjang</span>
               {itemCount > 0 && (
-                <span className="rounded-full bg-[#E5B95C] text-[#090B10] text-[10px] font-extrabold px-1.5 py-0.5 leading-none tabular-nums">
+                <span className="rounded-full bg-[#D1A450] text-[#090B10] text-[10px] font-extrabold px-1.5 py-0.5 leading-none tabular-nums">
                   {itemCount}
                 </span>
               )}
@@ -1036,7 +1036,7 @@ function PlannerContent({ priceOverrides }: { priceOverrides?: PriceOverrideMap 
             <button
               type="button"
               onClick={handleCheckout}
-              className="bg-[#E5B95C] hover:bg-[#EFC974] active:scale-[0.98] text-[#090B10] font-bold px-3 sm:px-6 py-2.5 rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer"
+              className="bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] text-[#090B10] font-bold px-3 sm:px-6 py-2.5 rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer"
             >
               {authStatus !== "authenticated" && <LogIn className="h-4 w-4 shrink-0" />}
               <span className="hidden sm:inline">{authStatus !== "authenticated" ? "Masuk & Order!" : "Order Sekarang!"}</span>
