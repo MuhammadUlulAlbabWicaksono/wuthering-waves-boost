@@ -563,7 +563,7 @@ function DashboardContent({
                         onSelectionChange={setQuestSelectedIds}
                       />
                     ) : (
-                      <div className="p-8 border border-dashed border-slate-700 rounded-xl bg-slate-800/40 text-slate-400 text-center text-sm">
+                      <div className="p-8 border border-dashed border-white/[0.12] rounded-xl bg-[#090B10]/60 text-[#9CA6BA] text-center text-sm">
                         Pilih jenis quest di atas untuk melihat katalog.
                       </div>
                     )}

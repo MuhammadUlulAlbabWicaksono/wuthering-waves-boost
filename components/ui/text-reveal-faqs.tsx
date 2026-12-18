@@ -153,7 +153,7 @@ export const BlurredStagger = ({
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.022,
+        staggerChildren: 0.008,
       },
     },
   };
@@ -161,8 +161,8 @@ export const BlurredStagger = ({
   const wordAnimation = {
     hidden: {
       opacity: 0,
-      filter: "blur(8px)",
-      y: 3,
+      filter: "blur(4px)",
+      y: 2,
     },
     show: {
       opacity: 1,
@@ -183,7 +183,7 @@ export const BlurredStagger = ({
           <motion.span
             key={`${word}-${index}`}
             variants={wordAnimation}
-            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="inline-block mr-[0.3em]"
           >
             {word}

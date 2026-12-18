@@ -36,27 +36,25 @@
   /* Self-hosted fonts (next/font/local) */
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-
-  /* Accordion transitions */
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
 }
 
-@keyframes accordion-down {
-  from {
-    height: 0;
+@keyframes rotating-beam {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
   }
-  to {
-    height: var(--radix-accordion-content-height);
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
-@keyframes accordion-up {
-  from {
-    height: var(--radix-accordion-content-height);
-  }
-  to {
-    height: 0;
+.animate-rotating-beam {
+  animation: rotating-beam var(--shine-duration, 4s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rotating-beam {
+    animation: none;
+    opacity: 0.45;
   }
 }
 

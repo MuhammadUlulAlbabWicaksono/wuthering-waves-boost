@@ -184,7 +184,7 @@ export function MotionFooter({ className }: { className?: string }) {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <MagneticPillLink
                 href="/dashboard"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#D1A450] px-6 py-3 text-sm font-semibold text-[#090B10] shadow-lg shadow-[#D1A450]/15 transition-colors hover:bg-[#ecc776] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D1A450]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10]"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#D1A450] px-6 py-3 text-sm font-semibold text-[#090B10] shadow-lg shadow-[#D1A450]/15 transition-colors hover:bg-[#F2D7A4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D1A450]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10]"
               >
                 <span>Mulai Pilih Layanan</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -192,7 +192,7 @@ export function MotionFooter({ className }: { className?: string }) {
 
               <MagneticPillLink
                 href="/lacak-pesanan"
-                className="group inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#181E2B]/80 px-5 py-3 text-sm font-medium text-[#F4F2EC] transition-colors hover:border-white/[0.22] hover:bg-[#181E2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10]"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/[0.12] bg-[#181E2B]/80 px-5 py-3 text-sm font-medium text-[#F4F2EC] transition-colors hover:border-white/[0.22] hover:bg-[#181E2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10]"
               >
                 <Search className="h-4 w-4 text-[#9CA6BA] transition-colors group-hover:text-[#2DD4BF]" />
                 <span>Lacak Pesanan</span>

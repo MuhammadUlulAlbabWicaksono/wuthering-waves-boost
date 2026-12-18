@@ -10,76 +10,12 @@ export interface MarqueeReviewItem {
   serviceSummary: string;
   rating: number;
   reviewText: string;
-  isSample?: boolean;
 }
 
 export interface TestimonialMarqueeProps {
   testimonials?: PublicTestimonialDTO[];
   className?: string;
 }
-
-// ============================================================================
-// TODO: HAPUS SAMPLE_REVIEWS SEBELUM HOSTING / PRODUCTION
-// Data contoh di bawah ini hanya ditampilkan saat ulasan order nyata di DB
-// masih kurang dari 3 entri, dan otomatis digantikan ketika >= 3 ulasan nyata
-// tersedia.
-// ============================================================================
-const SAMPLE_REVIEWS: MarqueeReviewItem[] = [
-  {
-    id: "sample-rinascita",
-    customerMask: "R***a",
-    serviceSummary: "Eksplorasi Rinascita 100%",
-    rating: 5,
-    reviewText:
-      "Semua chest, Sonance Casket, dan puzzle Rinascita beres 100% dalam sehari. Laporan screenshot per area rapi, Astrite langsung ngumpul buat banner berikutnya.",
-    isSample: true,
-  },
-  {
-    id: "sample-toa",
-    customerMask: "D***n",
-    serviceSummary: "Clear Tower of Adversity",
-    rating: 5,
-    reviewText:
-      "Full 30/30 Crest di Hazard Zone padahal build Resonator saya belum maksimal. Booster komunikatif via WA, koordinasi OTP aman tanpa bentrok jam main.",
-    isSample: true,
-  },
-  {
-    id: "sample-build",
-    customerMask: "K***i",
-    serviceSummary: "Build Resonator & Echo",
-    rating: 5,
-    reviewText:
-      "Tuning Echo dan substat Crit Rate/DMG Resonator utama naik drastis. Material Forte serta Ascension juga dirapikan tanpa boros Waveplate.",
-    isSample: true,
-  },
-  {
-    id: "sample-daily",
-    customerMask: "A***f",
-    serviceSummary: "Maintenance Daily 7 Hari",
-    rating: 5,
-    reviewText:
-      "Pas lagi sibuk kerja seminggu penuh, semua Daily Activity, Waveplate, dan event harian aman terkendali. Tiap malam selalu dikirimi rekap progres.",
-    isSample: true,
-  },
-  {
-    id: "sample-hologram",
-    customerMask: "F***z",
-    serviceSummary: "Tactical Hologram",
-    rating: 5,
-    reviewText:
-      "Difficulty VI Crownless sama Tempest Mephis yang bikin pusing akhirnya tembus murni manual. Proses cepat, aman, dan tanpa skrip aneh-aneh.",
-    isSample: true,
-  },
-  {
-    id: "sample-huanglong",
-    customerMask: "N***a",
-    serviceSummary: "Eksplorasi Huanglong",
-    rating: 5,
-    reviewText:
-      "Sisa map Huanglong dari 60% dibabat habis sampai 100% di semua sub-region. Harga transparan sesuai kalkulator, tidak ada biaya tambahan di belakang.",
-    isSample: true,
-  },
-];
 
 function mapDbTestimonials(
   testimonials: PublicTestimonialDTO[],
@@ -98,7 +34,6 @@ function mapDbTestimonials(
       reviewText:
         item.reviewText?.trim() ||
         "Pengerjaan rapi, koordinasi OTP lancar via WhatsApp, dan bukti screenshot selesai lengkap.",
-      isSample: false,
     };
   });
 }
@@ -173,16 +108,10 @@ function TestimonialCard({ item }: { item: MarqueeReviewItem }) {
             ))}
           </div>
 
-          {item.isSample ? (
-            <span className="inline-flex items-center rounded-full border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 text-[10px] font-medium text-[#9CA6BA]">
-              Contoh Ulasan
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#2DD4BF]/25 bg-[#2DD4BF]/10 px-2 py-0.5 text-[10px] font-semibold text-[#2DD4BF]">
-              <BadgeCheck className="h-3 w-3 shrink-0" />
-              Terverifikasi
-            </span>
-          )}
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#2DD4BF]/25 bg-[#2DD4BF]/10 px-2 py-0.5 text-[10px] font-semibold text-[#2DD4BF]">
+            <BadgeCheck className="h-3 w-3 shrink-0" />
+            Terverifikasi
+          </span>
         </div>
 
         {/* Quote text */}
@@ -195,12 +124,7 @@ function TestimonialCard({ item }: { item: MarqueeReviewItem }) {
       <div className="flex items-center gap-3 pt-2.5 border-t border-white/[0.06] min-w-0">
         <div
           aria-hidden="true"
-          className={cn(
-            "h-8 w-8 shrink-0 rounded-full border flex items-center justify-center text-[11px] font-bold tracking-wide",
-            item.isSample
-              ? "border-white/[0.10] bg-[#181E2B] text-[#C3CBD9]"
-              : "border-[#D1A450]/35 bg-[#D1A450]/12 text-[#D1A450]",
-          )}
+          className="h-8 w-8 shrink-0 rounded-full border border-[#D1A450]/35 bg-[#D1A450]/12 text-[#D1A450] flex items-center justify-center text-[11px] font-bold tracking-wide"
         >
           {initials}
         </div>
@@ -222,15 +146,12 @@ export function TestimonialMarquee({
   className,
 }: TestimonialMarqueeProps) {
   const realReviews = mapDbTestimonials(testimonials);
-  const hasSamples = realReviews.length < 3;
-  const activeReviews = hasSamples
-    ? [...realReviews, ...SAMPLE_REVIEWS]
-    : realReviews;
+  if (realReviews.length === 0) return null;
 
-  const row1Slots = buildRowSlots(activeReviews, 0);
+  const row1Slots = buildRowSlots(realReviews, 0);
   const row2Slots = buildRowSlots(
-    activeReviews,
-    Math.ceil(activeReviews.length / 2),
+    realReviews,
+    Math.ceil(realReviews.length / 2),
   );
 
   return (
@@ -240,11 +161,6 @@ export function TestimonialMarquee({
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D1A450]">
           Ulasan &amp; Pengalaman Pemain
         </p>
-        {hasSamples && (
-          <p className="text-[11px] text-[#8591A6] leading-snug">
-            Termasuk contoh ulasan (akan diganti otomatis oleh ulasan order nyata)
-          </p>
-        )}
       </div>
 
       {/* Dual-row opposite-direction infinite marquee */}

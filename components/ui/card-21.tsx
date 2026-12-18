@@ -55,53 +55,32 @@ export function ShineBorder({
   className,
 }: ShineBorderProps) {
   return (
-    <>
-      <style>{`
-        @keyframes rotating-beam {
-          0% {
-            transform: translate(-50%, -50%) rotate(0deg);
-          }
-          100% {
-            transform: translate(-50%, -50%) rotate(360deg);
-          }
-        }
-        .animate-rotating-beam {
-          animation: rotating-beam var(--shine-duration, 4s) linear infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-rotating-beam {
-            animation: none;
-            opacity: 0.45;
-          }
-        }
-      `}</style>
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-0 overflow-hidden",
+        className
+      )}
+      style={{
+        borderRadius: radius,
+        padding: `${borderWidth}px`,
+        WebkitMask:
+          "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+        WebkitMaskComposite: "xor",
+        mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+        maskComposite: "exclude",
+      }}
+    >
       <div
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-0 overflow-hidden",
-          className
-        )}
-        style={{
-          borderRadius: radius,
-          padding: `${borderWidth}px`,
-          WebkitMask:
-            "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-          WebkitMaskComposite: "xor",
-          mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-          maskComposite: "exclude",
-        }}
-      >
-        <div
-          className="animate-rotating-beam absolute left-1/2 top-1/2 aspect-square w-[220%]"
-          style={
-            {
-              "--shine-duration": `${duration}s`,
-              background: `conic-gradient(from 0deg, transparent 0deg, transparent 275deg, ${shineColor} 325deg, #F4F2EC 352deg, transparent 360deg)`,
-            } as React.CSSProperties
-          }
-        />
-      </div>
-    </>
+        className="animate-rotating-beam absolute left-1/2 top-1/2 aspect-square w-[220%]"
+        style={
+          {
+            "--shine-duration": `${duration}s`,
+            background: `conic-gradient(from 0deg, transparent 0deg, transparent 275deg, ${shineColor} 325deg, #F4F2EC 352deg, transparent 360deg)`,
+          } as React.CSSProperties
+        }
+      />
+    </div>
   );
 }
 

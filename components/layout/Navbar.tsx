@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { signIn, useSession, signOut } from "next-auth/react";
 import {
@@ -27,7 +26,6 @@ export default function Navbar() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
-  const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
 
   const closeSidebar = useCallback(() => {
@@ -49,12 +47,7 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isLoginOpen, isSidebarOpen, closeSidebar]);
 
-  let logoTarget = "/";
-  if (pathname === "/dashboard/planner") {
-    logoTarget = "/dashboard";
-  } else if (pathname === "/dashboard") {
-    logoTarget = "/";
-  }
+  const logoTarget = "/";
 
   return (
     <>
@@ -155,7 +148,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsLoginOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-2 bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] text-[#090B10] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] text-[#090B10] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer"
             >
               <LogIn className="h-4 w-4" />
               <span>Masuk</span>

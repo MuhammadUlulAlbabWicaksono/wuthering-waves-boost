@@ -407,7 +407,7 @@ export default function ServiceCarouselShowcase({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative w-full overflow-hidden select-none touch-pan-y focus:outline-none"
+        className="relative w-full overflow-hidden select-none touch-pan-y focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D1A450]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10]"
       >
         {/* Left & Right Glass / Obsidian Edge Vignette Masks (ZEN-inspired depth) */}
         <div
@@ -552,10 +552,12 @@ export default function ServiceCarouselShowcase({
         </div>
       </div>
 
-      {/* Dual-Row Infinite Testimonial Marquee */}
-      <div className="mt-14 w-full max-w-6xl mx-auto px-5 sm:px-8">
-        <TestimonialMarquee testimonials={testimonials} />
-      </div>
+      {/* Dual-Row Infinite Testimonial Marquee (tampil hanya jika ada ulasan terverifikasi di DB) */}
+      {(testimonials?.length ?? 0) > 0 && (
+        <div className="mt-14 w-full max-w-6xl mx-auto px-5 sm:px-8">
+          <TestimonialMarquee testimonials={testimonials} />
+        </div>
+      )}
     </section>
   );
 }

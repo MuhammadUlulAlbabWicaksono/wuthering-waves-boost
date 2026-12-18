@@ -74,14 +74,14 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
   return (
     <section
       id="alur"
-      className="relative z-20 w-full overflow-x-clip bg-[#0C1018]/95 py-20 sm:py-24"
+      className="relative z-20 w-full overflow-x-clip bg-[#0C1018]/95 py-14 sm:py-24"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.12] to-transparent"
       />
 
-      <div className="mx-auto w-full max-w-6xl space-y-10 px-5 sm:space-y-12 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl space-y-7 px-5 sm:space-y-12 sm:px-8">
         {/* Header */}
         <SectionReveal className="max-w-2xl space-y-3">
           <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#D1A450]">
@@ -98,12 +98,12 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
         </SectionReveal>
 
         {/* Asymmetric Bento Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-6 lg:grid-cols-12">
           {/* Tile 1: Large Interactive Stepper (md:col-span-6 lg:col-span-7) */}
           <SectionReveal delay={0.02} className="min-w-0 md:col-span-6 lg:col-span-7">
             <SpotlightCard
               spotlightColor="gold"
-              className="h-full p-5 sm:p-6"
+              className="h-full p-4 sm:p-6"
             >
               <div className="flex h-full flex-col justify-between gap-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -363,7 +363,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
 
                   <Link
                     href="/dashboard"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#D1A450] px-4 py-2.5 text-xs font-bold text-[#090B10] transition-colors hover:bg-[#efc873] sm:text-sm"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#D1A450] px-4 py-2.5 text-xs font-bold text-[#090B10] transition-colors hover:bg-[#F2D7A4] sm:text-sm"
                   >
                     <span>Coba Hitung Harga</span>
                     <ArrowRight className="h-4 w-4" />

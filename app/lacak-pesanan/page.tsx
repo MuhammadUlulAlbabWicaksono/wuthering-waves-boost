@@ -167,7 +167,7 @@ function LacakPesananContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Contoh: 550e8400-e29b-41d4-a716-446655440000"
-                className="w-full pl-11 pr-4 py-4 bg-[#11151E]/90 backdrop-blur-md border border-white/[0.12] rounded-xl text-[#F4F2EC] placeholder-[#8591A6] focus:outline-none focus:border-[#D1A450] transition-colors font-mono text-sm"
+                className="w-full pl-11 pr-4 py-4 bg-[#11151E]/90 backdrop-blur-md border border-white/[0.12] rounded-xl text-[#F4F2EC] placeholder-[#8591A6] focus-visible:outline-none focus-visible:border-[#D1A450] focus-visible:ring-2 focus-visible:ring-[#D1A450]/45 transition-colors font-mono text-sm"
                 required
               />
             </div>

@@ -19,12 +19,12 @@ export default function AboutSection({ sectionRef: externalRef }: AboutSectionPr
     offset: ["start 90%", "center 52%"],
   });
 
-  const leftX = useTransform(scrollYProgress, [0, 1], [-56, 0]);
-  const rightX = useTransform(scrollYProgress, [0, 1], [56, 0]);
-  const filter = useTransform(scrollYProgress, [0, 1], ["blur(10px)", "blur(0px)"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1.03, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.85], [0.15, 1]);
-  const spineScaleY = useTransform(scrollYProgress, [0.05, 0.95], [0, 1]);
+  const leftX = useTransform(scrollYProgress, [0, 0.72], [-44, 0]);
+  const rightX = useTransform(scrollYProgress, [0, 0.72], [44, 0]);
+  const filter = useTransform(scrollYProgress, [0, 0.45], ["blur(6px)", "blur(0px)"]);
+  const scale = useTransform(scrollYProgress, [0, 0.72], [1.02, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [0.25, 1]);
+  const spineScaleY = useTransform(scrollYProgress, [0.05, 0.85], [0, 1]);
 
   const animateMotion = !prefersReducedMotion;
 
@@ -73,7 +73,7 @@ export default function AboutSection({ sectionRef: externalRef }: AboutSectionPr
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#F4F2EC] leading-[1.14] text-balance">
-            Layanan joki yang dibangun dengan standar sistem, bukan sekadar janji di DM.
+            Layanan joki Wuthering Waves berbasis sistem yang transparan dari awal hingga selesai.
           </h2>
 
           <p className="text-sm sm:text-base text-[#9CA6BA] leading-relaxed">
