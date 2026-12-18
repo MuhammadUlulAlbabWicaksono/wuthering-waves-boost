@@ -6,7 +6,6 @@ import { MotionFooter } from "@/components/ui/motion-footer";
 
 const MOTION_FOOTER_ROUTES = new Set([
   "/",
-  "/lacak-pesanan",
   "/syarat-ketentuan",
   "/kebijakan-privasi",
 ]);
@@ -44,7 +43,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <p className="border-t border-white/[0.06] pt-5 text-[11px] leading-relaxed text-[#667085]">
+        <p className="border-t border-white/[0.06] pt-5 text-[11px] leading-relaxed text-[#8591A6]">
           Pernyataan Non-Afiliasi: Apiao Boost adalah penyedia jasa independen pihak ketiga dan tidak berafiliasi dengan, disponsori, atau disetujui secara resmi oleh Kuro Games. Seluruh nama game dan merek dagang terkait merupakan milik pemilik masing-masing. Seluruh elemen visual pada situs ini dibuat secara orisinal.
         </p>
       </div>

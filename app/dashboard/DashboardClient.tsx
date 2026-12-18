@@ -78,7 +78,7 @@ function SidebarProfile({ stats }: { stats: DashboardStatsDTO }) {
       : "Belum ada ulasan";
 
   return (
-    <aside className="lg:col-span-3">
+    <aside className="order-2 lg:order-1 lg:col-span-3">
       <div className="rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-6 sticky top-24">
         <div className="flex flex-col items-center gap-3.5">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D1A450]/30 bg-[#D1A450]/10 text-[#D1A450]">
@@ -493,13 +493,13 @@ function DashboardContent({
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-8 p-4 pt-24 pb-32 lg:grid-cols-12 lg:p-8 lg:pt-28 lg:pb-32">
         <SidebarProfile stats={stats} />
 
-        <section className="lg:col-span-9 space-y-6">
+        <section className="order-1 lg:order-2 lg:col-span-9 space-y-6">
           {/* ─── BAGIAN 1: PILIH PRODUK ─── */}
           <div className="rounded-2xl border border-white/[0.08] bg-[#11151E]/95 text-[#F4F2EC] p-6">
-            <h2 className="text-sm font-bold tracking-tight text-[#F4F2EC] flex items-center gap-2 mb-5">
-              <ShoppingBag className="h-4 w-4 text-[#D1A450]" />
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#F4F2EC] flex items-center gap-2.5 mb-5">
+              <ShoppingBag className="h-5 w-5 text-[#D1A450]" />
               Pilih Layanan Joki
-            </h2>
+            </h1>
             <div className="mb-8">
               <CategoryTabs active={activeCategory} onChange={handleCategoryChange} />
             </div>
@@ -635,7 +635,7 @@ function DashboardContent({
                 {selectedProduct ? formatRupiah(finalPayablePrice) : "Rp 0"}
               </span>
               {activePromoDiscount > 0 && selectedProduct && (
-                <span className="text-xs text-[#667085] line-through tabular-nums hidden sm:inline">
+                <span className="text-xs text-[#8591A6] line-through tabular-nums hidden sm:inline">
                   {formatRupiah(selectedProduct.price)}
                 </span>
               )}
@@ -646,7 +646,8 @@ function DashboardContent({
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="relative rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#D1A450]/40 text-[#F4F2EC] font-semibold px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+              aria-label={`Lihat Keranjang Layanan${itemCount > 0 ? ` (${itemCount} item)` : ""}`}
+              className="relative min-h-[44px] min-w-[44px] rounded-xl border border-white/[0.12] bg-[#181E2B] hover:border-[#D1A450]/40 text-[#F4F2EC] font-semibold px-3 py-2.5 text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               title="Buka Keranjang Layanan"
             >
               <ShoppingCart className="h-4 w-4 text-[#D1A450]" />
@@ -663,10 +664,10 @@ function DashboardContent({
               onClick={handleAddToCart}
               disabled={!selectedProduct}
               aria-label="Tambah ke Keranjang"
-              className="rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] disabled:opacity-40 text-[#F4F2EC] font-semibold px-2.5 sm:px-4 py-2.5 text-xs sm:text-sm transition-colors flex items-center gap-1 cursor-pointer"
+              className="min-h-[44px] min-w-[44px] rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.08] disabled:opacity-40 text-[#F4F2EC] font-semibold px-3 sm:px-4 py-2.5 text-xs sm:text-sm transition-colors flex items-center justify-center gap-1 cursor-pointer"
             >
               <Plus className="h-4 w-4" />
-              <span className="hidden sm:inline">Keranjang</span>
+              <span className="hidden sm:inline">Tambah</span>
             </button>
 
             <button
@@ -686,7 +687,7 @@ function DashboardContent({
                 }
                 setIsConfirmOpen(true);
               }}
-              className="bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] text-[#090B10] font-bold px-3 sm:px-6 py-2.5 rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer"
+              className="min-h-[44px] bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] text-[#090B10] font-bold px-3.5 sm:px-6 py-2.5 rounded-xl transition-all flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm whitespace-nowrap cursor-pointer"
             >
               {authStatus !== "authenticated" && <LogIn className="h-4 w-4 shrink-0" />}
               <span className="hidden sm:inline">{authStatus !== "authenticated" ? "Masuk & Order!" : "Order Sekarang!"}</span>

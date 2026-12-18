@@ -28,7 +28,7 @@ export default function Error({
             Maaf, halaman Apiao Boost mengalami kendala saat memuat data. Silakan coba muat ulang beberapa saat lagi.
           </p>
           {error.digest && (
-            <p className="text-[11px] font-mono text-[#667085] pt-1">
+            <p className="text-[11px] font-mono text-[#8591A6] pt-1">
               Kode Referensi: {error.digest}
             </p>
           )}

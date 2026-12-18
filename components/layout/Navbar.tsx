@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -26,20 +26,28 @@ export default function Navbar() {
   const { data: session, status } = useSession();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
+
+  const closeSidebar = useCallback(() => {
+    setIsSidebarOpen(false);
+    requestAnimationFrame(() => {
+      menuTriggerRef.current?.focus();
+    });
+  }, []);
 
   useEffect(() => {
     if (!isLoginOpen && !isSidebarOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (isSidebarOpen) closeSidebar();
         setIsLoginOpen(false);
-        setIsSidebarOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isLoginOpen, isSidebarOpen]);
+  }, [isLoginOpen, isSidebarOpen, closeSidebar]);
 
   let logoTarget = "/";
   if (pathname === "/dashboard/planner") {
@@ -54,11 +62,12 @@ export default function Navbar() {
         {/* Kiri: Menu & Logo */}
         <div className="flex items-center gap-1 sm:gap-3">
           <button
+            ref={menuTriggerRef}
             type="button"
             aria-label="Buka menu kategori layanan"
             aria-expanded={isSidebarOpen}
             onClick={() => setIsSidebarOpen(true)}
-            className="inline-flex h-10 w-8 sm:w-10 items-center justify-center rounded-lg text-[#9CA6BA] hover:bg-white/[0.06] hover:text-[#F4F2EC] transition-colors cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#9CA6BA] hover:bg-white/[0.06] hover:text-[#F4F2EC] transition-colors cursor-pointer"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -106,7 +115,7 @@ export default function Navbar() {
           )}
           <Link
             href="/lacak-pesanan"
-            className="inline-flex items-center gap-1.5 rounded-lg px-1 min-[380px]:px-2 sm:px-2.5 py-2 text-xs sm:text-sm font-medium text-[#9CA6BA] hover:text-[#F4F2EC] transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 sm:px-2.5 py-2 text-xs sm:text-sm font-medium text-[#9CA6BA] hover:text-[#F4F2EC] transition-colors whitespace-nowrap shrink-0"
           >
             <FileText className="h-4 w-4 shrink-0" />
             <span className="hidden sm:inline">Lacak Pesanan</span>
@@ -136,7 +145,7 @@ export default function Navbar() {
                 type="button"
                 aria-label="Keluar dari akun"
                 onClick={() => signOut()}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-red-500/15 text-[#9CA6BA] hover:text-red-300 transition-colors cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-red-500/15 text-[#9CA6BA] hover:text-red-300 transition-colors cursor-pointer"
                 title="Keluar"
               >
                 <LogOut className="h-4 w-4" />
@@ -146,7 +155,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsLoginOpen(true)}
-              className="inline-flex items-center gap-2 bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] text-[#090B10] px-2.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 bg-[#D1A450] hover:bg-[#F2D7A4] active:scale-[0.98] text-[#090B10] px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer"
             >
               <LogIn className="h-4 w-4" />
               <span>Masuk</span>
@@ -158,16 +167,21 @@ export default function Navbar() {
       {/* Overlay Sidebar */}
       {isSidebarOpen && (
         <div
+          aria-hidden="true"
           className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm transition-opacity"
-          onClick={() => setIsSidebarOpen(false)}
+          onClick={closeSidebar}
         />
       )}
 
       {/* Drawer Kategori */}
       <aside
         aria-label="Kategori Layanan Joki"
-        className={`fixed top-0 left-0 h-full w-72 bg-[#0D1119] border-r border-white/[0.08] text-[#F4F2EC] z-50 transform transition-transform duration-200 ${
-          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        aria-hidden={!isSidebarOpen}
+        inert={!isSidebarOpen}
+        className={`fixed top-0 left-0 h-full w-72 bg-[#0D1119] border-r border-white/[0.08] text-[#F4F2EC] z-50 transform transition-[transform,visibility] duration-200 ${
+          isSidebarOpen
+            ? "translate-x-0 visible pointer-events-auto"
+            : "-translate-x-full invisible pointer-events-none"
         }`}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08]">
@@ -175,8 +189,8 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Tutup menu kategori"
-            onClick={() => setIsSidebarOpen(false)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9CA6BA] hover:bg-white/[0.06] hover:text-[#F4F2EC] transition-colors cursor-pointer"
+            onClick={closeSidebar}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#9CA6BA] hover:bg-white/[0.06] hover:text-[#F4F2EC] transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -285,7 +299,7 @@ export default function Navbar() {
               type="button"
               aria-label="Tutup dialog masuk"
               onClick={() => setIsLoginOpen(false)}
-              className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#9CA6BA] hover:text-[#F4F2EC] hover:bg-white/[0.06] transition-colors cursor-pointer"
+              className="absolute top-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#9CA6BA] hover:text-[#F4F2EC] hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               <X className="h-5 w-5" />
             </button>

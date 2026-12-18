@@ -148,7 +148,7 @@ export default function LandingClient({
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(62%_56%_at_26%_50%,rgba(9, 11, 16,0.8)_0%,rgba(9, 11, 16,0.38)_55%,transparent_100%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(62%_56%_at_26%_50%,rgba(9,11,16,0.8)_0%,rgba(9,11,16,0.38)_55%,transparent_100%)]"
               />
               <motion.div
                 style={
@@ -354,26 +354,8 @@ export default function LandingClient({
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.12] to-transparent"
             />
-            <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
+            <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
               <FAQs />
-
-              <SectionReveal delay={0.08} className="rounded-2xl border border-[#D1A450]/25 bg-[#11151E] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                <div className="space-y-1">
-                  <h3 className="text-lg sm:text-xl font-bold text-[#F4F2EC]">
-                    Siap bereskan target akun Anda hari ini?
-                  </h3>
-                  <p className="text-sm text-[#9CA6BA]">
-                    Cek estimasi biaya langsung di kalkulator Apiao Boost sebelum checkout.
-                  </p>
-                </div>
-                <Link
-                  href="/dashboard"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#D1A450] hover:bg-[#F2D7A4] px-6 py-3 text-sm font-bold text-[#090B10] transition-colors shrink-0"
-                >
-                  <span>Pilih Layanan Sekarang</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </SectionReveal>
             </div>
           </section>
         </div>

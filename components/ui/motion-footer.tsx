@@ -122,7 +122,7 @@ export function MotionFooter({ className }: { className?: string }) {
   return (
     <footer
       className={cn(
-        "relative z-20 w-full overflow-hidden border-t border-white/[0.08] bg-[#090B10] pt-16 sm:pt-20 pb-24 sm:pb-14 text-[#F4F2EC]",
+        "relative z-20 w-full overflow-hidden border-t border-white/[0.08] bg-[#090B10] pt-12 sm:pt-16 pb-20 sm:pb-10 text-[#F4F2EC]",
         className,
       )}
     >
@@ -158,7 +158,7 @@ export function MotionFooter({ className }: { className?: string }) {
           whileInView={revealAnimate}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="relative rounded-2xl border border-white/[0.08] bg-[#11151E]/75 p-7 sm:p-10 md:p-12 backdrop-blur-md"
+          className="relative rounded-2xl border border-white/[0.08] bg-[#11151E]/75 p-6 sm:p-8 md:p-10 backdrop-blur-md"
         >
           <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl space-y-5">
@@ -207,7 +207,7 @@ export function MotionFooter({ className }: { className?: string }) {
           whileInView={revealAnimate}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, delay: prefersReducedMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8"
+          className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8"
         >
           {/* Brand Column */}
           <div className="space-y-4 md:col-span-5">
@@ -232,7 +232,7 @@ export function MotionFooter({ className }: { className?: string }) {
           >
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title} className="space-y-3.5">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#667085]">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8591A6]">
                   {column.title}
                 </h3>
                 <ul className="space-y-2.5">
@@ -243,7 +243,7 @@ export function MotionFooter({ className }: { className?: string }) {
                         className="group inline-flex items-center gap-1 text-sm text-[#C3CBD9] transition-colors hover:text-[#F4F2EC]"
                       >
                         <span>{item.label}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#667085] opacity-0 -translate-x-0.5 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#D1A450]" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#8591A6] opacity-0 -translate-x-0.5 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-[#D1A450]" />
                       </Link>
                     </li>
                   ))}
@@ -256,7 +256,7 @@ export function MotionFooter({ className }: { className?: string }) {
         {/* Oversized Masked Brand Wordmark */}
         <div
           aria-hidden="true"
-          className="mt-12 sm:mt-16 overflow-hidden border-t border-white/[0.06] pt-8 sm:pt-10 text-center"
+          className="mt-8 sm:mt-12 overflow-hidden border-t border-white/[0.06] pt-6 sm:pt-8 text-center"
         >
           <p
             className="select-none pointer-events-none whitespace-nowrap font-bold tracking-[-0.04em] text-[clamp(3rem,11vw,8.5rem)] leading-none text-white/[0.04]"
@@ -273,10 +273,10 @@ export function MotionFooter({ className }: { className?: string }) {
         <div className="mt-6 space-y-4 border-t border-white/[0.06] pt-6">
           <div className="flex flex-col items-start justify-between gap-2 text-xs text-[#9CA6BA] sm:flex-row sm:items-center">
             <p>&copy; {new Date().getFullYear()} Apiao Boost. Seluruh hak cipta dilindungi.</p>
-            <p className="text-[#667085]">Jasa Joki Wuthering Waves Independen</p>
+            <p className="text-[#8591A6]">Jasa Joki Wuthering Waves Independen</p>
           </div>
 
-          <p className="text-[11px] leading-relaxed text-[#667085]">
+          <p className="text-[11px] leading-relaxed text-[#8591A6]">
             {NON_AFFILIATION_DISCLAIMER}
           </p>
         </div>

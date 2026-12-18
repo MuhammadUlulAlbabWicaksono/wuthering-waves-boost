@@ -227,7 +227,7 @@ export default function MaintenanceCatalog({
                 htmlFor="maint-schedule-note"
                 className="block text-xs font-semibold text-[#F4F2EC] mb-1.5"
               >
-                Catatan Target Material / Jam Main <span className="text-[#667085] font-normal">(Opsional)</span>
+                Catatan Target Material / Jam Main <span className="text-[#8591A6] font-normal">(Opsional)</span>
               </label>
               <input
                 id="maint-schedule-note"
@@ -236,7 +236,7 @@ export default function MaintenanceCatalog({
                 value={state.serverTimeNote}
                 onChange={(e) => setState((prev) => ({ ...prev, serverTimeNote: e.target.value }))}
                 placeholder="Contoh: Fokus farming material Jinhsi, jangan login jam 20:00–22:00"
-                className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2.5 text-xs text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#D1A450]"
+                className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2.5 text-xs text-[#F4F2EC] placeholder:text-[#8591A6] focus:outline-none focus:border-[#D1A450]"
               />
             </div>
           </div>

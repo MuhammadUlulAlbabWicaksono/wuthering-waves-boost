@@ -94,7 +94,7 @@ export default function CheckoutFormSection({
               placeholder="email@example.com"
               value={accountEmail}
               onChange={(e) => onAccountEmailChange(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#8591A6] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
             />
           </div>
           <div>
@@ -129,7 +129,7 @@ export default function CheckoutFormSection({
               placeholder="081234567890"
               value={contactWhatsapp}
               onChange={(e) => onContactWhatsappChange(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#8591A6] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
             />
           </div>
           <div>
@@ -143,7 +143,7 @@ export default function CheckoutFormSection({
               placeholder="Contoh: Discord username / jam online"
               value={customerNote}
               onChange={(e) => onCustomerNoteChange(e.target.value)}
-              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
+              className="w-full rounded-lg border border-white/10 bg-[#090B10] px-3 py-2 text-sm text-[#F4F2EC] placeholder:text-[#8591A6] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
             />
           </div>
         </div>
@@ -167,7 +167,7 @@ export default function CheckoutFormSection({
             value={promoInput}
             onChange={(e) => onPromoInputChange(e.target.value.toUpperCase())}
             placeholder="Masukkan kode promo (contoh: WUWA10)"
-            className="flex-1 rounded-lg border border-white/10 bg-[#090B10] px-3.5 py-2.5 text-sm font-mono uppercase text-[#F4F2EC] placeholder:text-[#667085] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
+            className="flex-1 rounded-lg border border-white/10 bg-[#090B10] px-3.5 py-2.5 text-sm font-mono uppercase text-[#F4F2EC] placeholder:text-[#8591A6] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
           />
           {activePromoCode ? (
             <button
@@ -218,7 +218,7 @@ export default function CheckoutFormSection({
                   : "border-white/[0.08] bg-[#090B10] text-[#9CA6BA] hover:border-white/[0.2] hover:text-[#F4F2EC]"
               }`}
             >
-              <CreditCard className={`h-5 w-5 ${paymentMethod === method ? "text-[#D1A450]" : "text-[#667085]"}`} />
+              <CreditCard className={`h-5 w-5 ${paymentMethod === method ? "text-[#D1A450]" : "text-[#8591A6]"}`} />
               {method}
             </button>
           ))}

@@ -111,7 +111,7 @@ function CheckRow({ id, checked, onToggle, label, price, discount = false }: {
         {label}
       </span>
       <span className={`shrink-0 text-xs font-semibold font-mono tabular-nums text-right min-w-[70px] ${
-        checked ? (accent === "teal" ? "text-[#2DD4BF]" : "text-[#D1A450]") : "text-[#667085]"
+        checked ? (accent === "teal" ? "text-[#2DD4BF]" : "text-[#D1A450]") : "text-[#8591A6]"
       }`}>
         {discount 
           ? (checked ? `Hemat ${formatRupiah(price)}` : `−${formatRupiah(price)}`) 
@@ -137,13 +137,13 @@ function BuildCard({ icon, title, subtitle, note, price, children, footer }: {
             {subtitle && <p className="text-xs text-[#9CA6BA] mt-1.5">{subtitle}</p>}
             {note && (
               <p className="flex items-start gap-1.5 mt-2.5 text-xs text-[#9CA6BA] not-italic">
-                <Info className="h-4 w-4 shrink-0 text-[#667085]" />
+                <Info className="h-4 w-4 shrink-0 text-[#8591A6]" />
                 <span>{note}</span>
               </p>
             )}
           </div>
         </div>
-        <span className={`shrink-0 rounded-md px-2 py-1 text-xs font-bold font-mono tabular-nums transition-colors ${active ? "bg-[#D1A450] text-[#090B10]" : "bg-white/[0.04] text-[#667085]"}`}>
+        <span className={`shrink-0 rounded-md px-2 py-1 text-xs font-bold font-mono tabular-nums transition-colors ${active ? "bg-[#D1A450] text-[#090B10]" : "bg-white/[0.04] text-[#8591A6]"}`}>
           {active ? formatRupiah(price) : "—"}
         </span>
       </div>
@@ -168,8 +168,8 @@ function RankBreakdown({ from, to, priceOverrides }: { from: number; to: number;
         const isActive = s.rank > from && s.rank <= to;
         const effectiveRankPrice = getEffectivePrice(`build.rank.${s.rank}`, s.price, priceOverrides);
         return (
-          <span key={s.rank} className={`flex items-center gap-1.5 rounded px-2 py-1 transition-colors ${isActive ? "bg-[#D1A450]/15 text-[#D1A450] border border-[#D1A450]/30" : "bg-[#090B10] text-[#667085] border border-transparent"}`}>
-            R{s.rank} <span className={isActive ? "text-[#F4F2EC] font-medium" : "text-[#667085]"}>+{formatRupiah(effectiveRankPrice)}</span>
+          <span key={s.rank} className={`flex items-center gap-1.5 rounded px-2 py-1 transition-colors ${isActive ? "bg-[#D1A450]/15 text-[#D1A450] border border-[#D1A450]/30" : "bg-[#090B10] text-[#8591A6] border border-transparent"}`}>
+            R{s.rank} <span className={isActive ? "text-[#F4F2EC] font-medium" : "text-[#8591A6]"}>+{formatRupiah(effectiveRankPrice)}</span>
           </span>
         );
       })}
@@ -356,7 +356,7 @@ function ResonatorSearch({ characters, value, onChange }: {
                   <div className="sticky top-0 z-10 flex items-center gap-2 bg-[#090B10]/95 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#9CA6BA]">
                     <ElementEmblem element={g.element} className="h-3.5 w-3.5" />
                     {g.element}
-                    <span className="text-[#667085]">· {g.items.length}</span>
+                    <span className="text-[#8591A6]">· {g.items.length}</span>
                   </div>
                   {g.items.map((c) => {
                     const idx = flat.indexOf(c);

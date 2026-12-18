@@ -159,7 +159,7 @@ function LacakPesananContent() {
                 No Invoice Pesanan
               </label>
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                <Search className="h-5 w-5 text-[#667085]" />
+                <Search className="h-5 w-5 text-[#8591A6]" />
               </div>
               <input
                 id="track-invoice-id"
@@ -167,7 +167,7 @@ function LacakPesananContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Contoh: 550e8400-e29b-41d4-a716-446655440000"
-                className="w-full pl-11 pr-4 py-4 bg-[#11151E]/90 backdrop-blur-md border border-white/[0.12] rounded-xl text-[#F4F2EC] placeholder-[#667085] focus:outline-none focus:border-[#D1A450] transition-colors font-mono text-sm"
+                className="w-full pl-11 pr-4 py-4 bg-[#11151E]/90 backdrop-blur-md border border-white/[0.12] rounded-xl text-[#F4F2EC] placeholder-[#8591A6] focus:outline-none focus:border-[#D1A450] transition-colors font-mono text-sm"
                 required
               />
             </div>
@@ -273,6 +273,12 @@ function LacakPesananContent() {
           </motion.div>
         )}
       </div>
+
+      {/* Smooth fade ke #090B10 agar transisi ke compact footer menyatu tanpa garis potong keras */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative z-[2] -mt-24 h-24 w-full bg-gradient-to-b from-transparent via-[#090B10]/75 to-[#090B10]"
+      />
     </div>
   );
 }
@@ -281,7 +287,7 @@ export default function LacakPesananPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400">
+        <div className="min-h-screen bg-[#090B10] flex items-center justify-center text-[#9CA6BA]">
           Memuat halaman pelacakan...
         </div>
       }

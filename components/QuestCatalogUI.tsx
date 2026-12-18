@@ -342,10 +342,16 @@ export default function QuestCatalogUI({
     });
   };
 
+  const isMapExploration = storageKeyPrefix === "mapExploration";
+
   if (regionData.length === 0) {
     return (
-      <div className="p-8 border border-dashed border-slate-700 rounded-xl bg-slate-800/40 text-slate-400 text-center">
-        <p>Tidak ada Side Quest ditemukan di database.</p>
+      <div className="p-8 border border-dashed border-white/[0.12] rounded-xl bg-[#090B10]/60 text-[#9CA6BA] text-center">
+        <p>
+          {isMapExploration
+            ? "Tidak ada area eksplorasi ditemukan di database."
+            : "Tidak ada quest ditemukan di database."}
+        </p>
       </div>
     );
   }
@@ -370,14 +376,14 @@ export default function QuestCatalogUI({
                   key={leaf.id}
                   type="button"
                   onClick={() => setSelectedRegion(leaf.id)}
-                  className={`shrink-0 rounded-lg px-4 py-2.5 text-sm font-medium border transition-all duration-200 flex items-center ${isActive
-                      ? "bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/20"
-                      : "border-slate-700/50 text-slate-300 hover:bg-slate-700 hover:text-white"
+                  className={`shrink-0 min-h-[44px] rounded-xl px-4 py-2.5 text-sm font-medium border transition-all duration-200 flex items-center cursor-pointer ${isActive
+                      ? "bg-[#D1A450] text-[#090B10] font-bold border-[#D1A450] shadow-[0_6px_20px_-8px_rgba(209,164,80,0.5)]"
+                      : "bg-[#090B10] border-white/[0.08] text-[#9CA6BA] hover:bg-[#181E2B] hover:text-[#F4F2EC]"
                     }`}
                 >
                   <span>{mobileLabel}</span>
-                  <div className={`ml-2 px-2 py-0.5 rounded-full text-xs font-semibold transition-colors ${
-                      isActive ? "bg-white/20 text-white" : "bg-white/10 text-slate-200"
+                  <div className={`ml-2 px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums transition-colors ${
+                      isActive ? "bg-[#090B10]/20 text-[#090B10]" : "bg-white/[0.08] text-[#C3CBD9]"
                   }`}>
                     {selectedCount > 0 ? `${selectedCount}/${regionInfo?.totalQuests || 0}` : (regionInfo?.totalQuests || 0)}
                   </div>
@@ -387,9 +393,9 @@ export default function QuestCatalogUI({
           </div>
 
           {/* Desktop: Vertical Sidebar */}
-          <div className="hidden lg:flex flex-col gap-1.5 rounded-xl border border-slate-700/60 bg-slate-800/40 p-2 sticky top-28">
+          <div className="hidden lg:flex flex-col gap-1.5 rounded-xl border border-white/[0.08] bg-[#090B10]/70 p-2 sticky top-28">
             <div className="px-3 py-2 mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 flex items-center gap-1.5">
+              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#8591A6] flex items-center gap-1.5">
                 <ListFilter className="h-3 w-3" />
                 Region
               </span>
@@ -415,31 +421,31 @@ export default function QuestCatalogUI({
                         setSelectedRegion(node.id);
                       }
                     }}
-                    className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 ${isActive
-                        ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
-                        : "text-slate-300 hover:bg-slate-700/60 hover:text-white border border-transparent"
+                    className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer ${isActive
+                        ? "bg-[#D1A450]/15 text-[#F2D7A4] border border-[#D1A450]/40"
+                        : "text-[#9CA6BA] hover:bg-[#181E2B] hover:text-[#F4F2EC] border border-transparent"
                       }`}
                   >
                     <div className="flex items-center gap-2">
                       <div
-                        className={`shrink-0 w-2 h-2 rounded-full transition-colors ${isActive || hasActiveChild ? "bg-blue-500" : "bg-slate-600"
+                        className={`shrink-0 w-2 h-2 rounded-full transition-colors ${isActive || hasActiveChild ? "bg-[#D1A450]" : "bg-[#8591A6]/50"
                           }`}
                       />
                       <span className="text-left leading-tight">{node.label}</span>
                     </div>
                     <div className="ml-auto flex items-center gap-2">
                       <div
-                        className={`px-2 py-0.5 rounded-full text-xs font-semibold transition-colors ${
+                        className={`px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums transition-colors ${
                           isActive
-                            ? "bg-blue-600 text-white shadow-sm"
-                            : "bg-slate-700 text-slate-200"
+                            ? "bg-[#D1A450] text-[#090B10] shadow-sm"
+                            : "bg-white/[0.06] text-[#C3CBD9]"
                         }`}
                       >
                         {badge}
                       </div>
                       {hasSubs && (
                         <ChevronDown
-                          className="h-4 w-4 text-slate-400 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                          className="h-4 w-4 text-[#8591A6] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
                           style={{ transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)" }}
                         />
                       )}
@@ -457,7 +463,7 @@ export default function QuestCatalogUI({
                           transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: EASE_OUT }}
                           style={{ overflow: "hidden" }}
                         >
-                          <div className="ml-4 pl-3 border-l border-white/10 mt-2 space-y-1">
+                          <div className="ml-4 pl-3 border-l border-white/[0.08] mt-1.5 space-y-1">
                             {node.subRegions!.map((sub) => {
                               const subActive = sub.id === selectedRegion;
                               const subSelected = countSelected(sub.data);
@@ -469,17 +475,17 @@ export default function QuestCatalogUI({
                                     setManualToggle(null);
                                     setSelectedRegion(sub.id);
                                   }}
-                                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 ${subActive
-                                      ? "bg-blue-600/20 text-blue-400 border border-blue-500/30"
-                                      : "text-slate-300 hover:bg-white/5 hover:text-white border border-transparent"
+                                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${subActive
+                                      ? "bg-[#D1A450]/15 text-[#F2D7A4] border border-[#D1A450]/40"
+                                      : "text-[#9CA6BA] hover:bg-white/[0.05] hover:text-[#F4F2EC] border border-transparent"
                                     }`}
                                 >
                                   <span className="text-left leading-tight">{sub.label}</span>
                                   <div
-                                    className={`ml-2 px-2 py-0.5 rounded-full text-xs font-semibold transition-colors ${
+                                    className={`ml-2 px-2 py-0.5 rounded-full text-xs font-semibold tabular-nums transition-colors ${
                                       subActive
-                                        ? "bg-blue-600 text-white shadow-sm"
-                                        : "bg-slate-700 text-slate-200"
+                                        ? "bg-[#D1A450] text-[#090B10] shadow-sm"
+                                        : "bg-white/[0.06] text-[#C3CBD9]"
                                     }`}
                                   >
                                     {subSelected > 0 ? `${subSelected}/${sub.data.totalQuests}` : sub.data.totalQuests}
@@ -504,13 +510,13 @@ export default function QuestCatalogUI({
           <div className="flex flex-col sm:flex-row gap-3">
             {/* Search Bar */}
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8591A6]" />
               <input
                 type="text"
-                placeholder="Cari quest atau series..."
+                placeholder={isMapExploration ? "Cari area atau sub-region..." : "Cari quest atau series..."}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-800 pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                className="w-full min-h-[44px] rounded-xl border border-white/[0.1] bg-[#090B10] pl-10 pr-4 py-2.5 text-sm text-[#F4F2EC] placeholder:text-[#8591A6] focus:outline-none focus:border-[#D1A450] focus:ring-1 focus:ring-[#D1A450] transition-colors"
               />
             </div>
 
@@ -518,42 +524,42 @@ export default function QuestCatalogUI({
             <button
               type="button"
               onClick={toggleSelectAllRegion}
-              className={`flex items-center gap-2 shrink-0 rounded-lg border px-4 py-2.5 text-sm font-medium transition-all duration-200 ${isAllRegionSelected
-                  ? "border-emerald-500/50 bg-emerald-900/30 text-emerald-400"
-                  : "border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+              className={`flex items-center gap-2 shrink-0 min-h-[44px] rounded-xl border px-4 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer ${isAllRegionSelected
+                  ? "border-[#2DD4BF]/50 bg-[#2DD4BF]/12 text-[#2DD4BF]"
+                  : "border-white/[0.1] bg-[#090B10] text-[#C3CBD9] hover:bg-[#181E2B] hover:text-[#F4F2EC]"
                 }`}
             >
               <div
                 className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${isAllRegionSelected
-                    ? "bg-emerald-600 border-emerald-600"
-                    : "border-slate-500"
+                    ? "bg-[#2DD4BF] border-[#2DD4BF]"
+                    : "border-[#8591A6]"
                   }`}
               >
                 {isAllRegionSelected && (
-                  <Check className="w-3 h-3 text-white" />
+                  <Check className="w-3 h-3 text-[#090B10]" />
                 )}
               </div>
               <span>Pilih Semua</span>
-              <span className="text-xs opacity-70">
+              <span className="text-xs opacity-75 tabular-nums">
                 ({selectedInRegionCount}/{allIdsInRegion.size})
               </span>
               {isAllRegionSelected && (
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#2DD4BF]/20 text-[#2DD4BF] border border-[#2DD4BF]/30">
                   -10%
                 </span>
               )}
             </button>
           </div>
 
-          {/* ─── Single Quests Section ─── */}
+          {/* ─── Single Quests / Areas Section ─── */}
           {filteredSingleQuests.length > 0 && (
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="h-px flex-1 bg-slate-700/60" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500">
-                  Quest Individu ({filteredSingleQuests.length})
+                <div className="h-px flex-1 bg-white/[0.08]" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#8591A6]">
+                  {isMapExploration ? "Area Eksplorasi" : "Quest Individu"} ({filteredSingleQuests.length})
                 </span>
-                <div className="h-px flex-1 bg-slate-700/60" />
+                <div className="h-px flex-1 bg-white/[0.08]" />
               </div>
 
               <div className="flex flex-col gap-2">
@@ -564,16 +570,16 @@ export default function QuestCatalogUI({
                       key={quest.id}
                       type="button"
                       onClick={() => toggleQuest(quest.id)}
-                      className={`group flex items-center justify-between rounded-lg border px-4 py-3 transition-all duration-200 ${isSelected
-                          ? "border-blue-500/50 bg-blue-900/30 text-white shadow-[0_0_10px_rgba(37,99,235,0.15)]"
-                          : "border-slate-700/50 bg-slate-900/40 text-slate-300 hover:border-slate-500 hover:bg-slate-800/80"
+                      className={`group flex min-h-[48px] items-center justify-between rounded-xl border px-4 py-3 transition-all duration-200 cursor-pointer ${isSelected
+                          ? "border-[#D1A450]/55 bg-[#D1A450]/12 text-[#F4F2EC] shadow-[0_0_16px_-6px_rgba(209,164,80,0.3)]"
+                          : "border-white/[0.08] bg-[#090B10]/70 text-[#C3CBD9] hover:border-white/[0.18] hover:bg-[#181E2B]"
                         }`}
                     >
                       <div className="flex items-center gap-3 text-left">
                         {isSelected ? (
-                          <CheckSquare className="h-5 w-5 shrink-0 text-blue-500" />
+                          <CheckSquare className="h-5 w-5 shrink-0 text-[#D1A450]" />
                         ) : (
-                          <Square className="h-5 w-5 shrink-0 text-slate-500 group-hover:text-slate-400" />
+                          <Square className="h-5 w-5 shrink-0 text-[#8591A6] group-hover:text-[#C3CBD9]" />
                         )}
                         <span className="text-sm font-medium">
                           {quest.name}
@@ -587,7 +593,7 @@ export default function QuestCatalogUI({
                           </div>
                         )}
                         <span
-                          className={`text-sm font-semibold tracking-wide ${isSelected ? "text-blue-400" : "text-amber-400"
+                          className={`text-sm font-semibold tracking-wide font-mono tabular-nums ${isSelected ? "text-[#F2D7A4]" : "text-[#D1A450]"
                             }`}
                         >
                           {formatRupiah(quest.flatPrice)}
@@ -604,11 +610,11 @@ export default function QuestCatalogUI({
           {filteredChainSeries.length > 0 && (
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="h-px flex-1 bg-slate-700/60" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500">
+                <div className="h-px flex-1 bg-white/[0.08]" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#8591A6]">
                   Chain Quest Series ({filteredChainSeries.length})
                 </span>
-                <div className="h-px flex-1 bg-slate-700/60" />
+                <div className="h-px flex-1 bg-white/[0.08]" />
               </div>
 
               <div className="flex flex-col gap-3">
@@ -625,10 +631,10 @@ export default function QuestCatalogUI({
                     <div
                       key={series.seriesName}
                       className={`rounded-xl border overflow-hidden transition-all duration-200 ${allSeriesSelected
-                          ? "border-blue-500/50 bg-blue-900/20"
+                          ? "border-[#D1A450]/55 bg-[#D1A450]/10"
                           : someSeriesSelected
-                            ? "border-blue-500/30 bg-slate-800/60"
-                            : "border-slate-700/60 bg-slate-800/40"
+                            ? "border-[#D1A450]/30 bg-[#181E2B]/80"
+                            : "border-white/[0.08] bg-[#090B10]/70"
                         }`}
                     >
                       {/* Series Header */}
@@ -637,36 +643,37 @@ export default function QuestCatalogUI({
                           {/* Master Checkbox */}
                           <button
                             type="button"
+                            aria-label={`Pilih semua quest dalam seri ${series.seriesName}`}
                             onClick={() => toggleSeries(series)}
-                            className="shrink-0"
+                            className="shrink-0 inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-white/[0.05] cursor-pointer"
                           >
                             <div
                               className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${allSeriesSelected
-                                  ? "bg-blue-600 border-blue-600"
+                                  ? "bg-[#D1A450] border-[#D1A450]"
                                   : someSeriesSelected
-                                    ? "bg-blue-600/50 border-blue-500"
-                                    : "border-slate-500 hover:border-slate-400"
+                                    ? "bg-[#D1A450]/45 border-[#D1A450]"
+                                    : "border-[#8591A6] hover:border-[#C3CBD9]"
                                 }`}
                             >
                               {(allSeriesSelected || someSeriesSelected) && (
-                                <Check className="w-3.5 h-3.5 text-white" />
+                                <Check className="w-3.5 h-3.5 text-[#090B10]" />
                               )}
                             </div>
                           </button>
 
                           {/* Series Info */}
                           <div className="flex flex-col min-w-0">
-                            <span className="text-sm font-semibold text-slate-100 truncate">
+                            <span className="text-sm font-semibold text-[#F4F2EC] truncate">
                               {series.seriesName}
                             </span>
-                            <span className="text-xs text-slate-400">
+                            <span className="text-xs text-[#9CA6BA]">
                               {series.quests.length} quest dalam seri ini
                             </span>
                           </div>
                         </div>
 
                         {/* Price + Expand Toggle */}
-                        <div className="flex items-center gap-3 shrink-0">
+                        <div className="flex items-center gap-2 shrink-0">
                           <div className="flex items-center gap-2">
                             {series.totalAstrite > 0 && (
                               <div className="flex items-center gap-1 bg-white/[0.06] px-2 py-0.5 rounded border border-white/[0.08]">
@@ -675,9 +682,9 @@ export default function QuestCatalogUI({
                               </div>
                             )}
                             <span
-                              className={`text-sm font-bold tracking-wide ${allSeriesSelected
-                                  ? "text-blue-400"
-                                  : "text-amber-400"
+                              className={`text-sm font-bold tracking-wide font-mono tabular-nums ${allSeriesSelected
+                                  ? "text-[#F2D7A4]"
+                                  : "text-[#D1A450]"
                                 }`}
                             >
                               {formatRupiah(series.totalPrice)}
@@ -685,15 +692,16 @@ export default function QuestCatalogUI({
                           </div>
                           <button
                             type="button"
+                            aria-label={isExpanded ? `Tutup daftar ${series.seriesName}` : `Lihat daftar ${series.seriesName}`}
                             onClick={() =>
                               toggleExpandSeries(series.seriesName)
                             }
-                            className="p-1 rounded-md hover:bg-slate-700/60 transition-colors"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg hover:bg-white/[0.06] transition-colors cursor-pointer"
                           >
                             {isExpanded ? (
-                              <ChevronUp className="h-4 w-4 text-slate-400" />
+                              <ChevronUp className="h-4 w-4 text-[#9CA6BA]" />
                             ) : (
-                              <ChevronDown className="h-4 w-4 text-slate-400" />
+                              <ChevronDown className="h-4 w-4 text-[#9CA6BA]" />
                             )}
                           </button>
                         </div>
@@ -701,7 +709,7 @@ export default function QuestCatalogUI({
 
                       {/* Series Expanded Content (Accordion) */}
                       {isExpanded && (
-                        <div className="border-t border-slate-700/40 px-4 py-3 flex flex-col gap-1.5 animate-in slide-in-from-top-2 fade-in duration-200">
+                        <div className="border-t border-white/[0.08] px-4 py-3 flex flex-col gap-1.5 animate-in slide-in-from-top-2 fade-in duration-200">
                           {series.quests.map((quest) => {
                             const isSelected = selectedIds.has(quest.id);
                             return (
@@ -709,16 +717,16 @@ export default function QuestCatalogUI({
                                 key={quest.id}
                                 type="button"
                                 onClick={() => toggleQuest(quest.id)}
-                                className={`group flex items-center justify-between rounded-lg border px-3 py-2 text-sm transition-all duration-150 ${isSelected
-                                    ? "border-blue-500/40 bg-blue-900/20 text-white"
-                                    : "border-slate-700/30 bg-slate-900/30 text-slate-400 hover:border-slate-600 hover:text-slate-200"
+                                className={`group flex min-h-[44px] items-center justify-between rounded-lg border px-3 py-2 text-sm transition-all duration-150 cursor-pointer ${isSelected
+                                    ? "border-[#D1A450]/45 bg-[#D1A450]/12 text-[#F4F2EC]"
+                                    : "border-white/[0.06] bg-[#11151E]/60 text-[#9CA6BA] hover:border-white/[0.15] hover:text-[#F4F2EC]"
                                   }`}
                               >
                                 <div className="flex items-center gap-2.5 text-left">
                                   {isSelected ? (
-                                    <CheckSquare className="h-4 w-4 shrink-0 text-blue-500" />
+                                    <CheckSquare className="h-4 w-4 shrink-0 text-[#D1A450]" />
                                   ) : (
-                                    <Square className="h-4 w-4 shrink-0 text-slate-600 group-hover:text-slate-400" />
+                                    <Square className="h-4 w-4 shrink-0 text-[#8591A6] group-hover:text-[#C3CBD9]" />
                                   )}
                                   <span className="text-sm">{quest.name}</span>
                                 </div>
@@ -730,9 +738,9 @@ export default function QuestCatalogUI({
                                     </div>
                                   )}
                                   <span
-                                    className={`text-xs font-semibold ${isSelected
-                                        ? "text-blue-400"
-                                        : "text-slate-500 group-hover:text-slate-400"
+                                    className={`text-xs font-semibold font-mono tabular-nums ${isSelected
+                                        ? "text-[#F2D7A4]"
+                                        : "text-[#8591A6] group-hover:text-[#C3CBD9]"
                                       }`}
                                   >
                                     {formatRupiah(quest.flatPrice)}
@@ -753,11 +761,13 @@ export default function QuestCatalogUI({
           {/* Empty Search Results */}
           {filteredSingleQuests.length === 0 &&
             filteredChainSeries.length === 0 && (
-              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-800/40 py-12 text-center">
-                <Search className="h-8 w-8 text-slate-500 mb-3" />
-                <p className="text-sm text-slate-400">
-                  Tidak ada quest yang cocok dengan pencarian{" "}
-                  <span className="font-semibold text-slate-300">
+              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-white/[0.12] bg-[#090B10]/60 py-12 text-center">
+                <Search className="h-8 w-8 text-[#8591A6] mb-3" />
+                <p className="text-sm text-[#9CA6BA]">
+                  {isMapExploration
+                    ? "Tidak ada area yang cocok dengan pencarian"
+                    : "Tidak ada quest yang cocok dengan pencarian"}{" "}
+                  <span className="font-semibold text-[#F4F2EC]">
                     &quot;{searchQuery}&quot;
                   </span>
                 </p>

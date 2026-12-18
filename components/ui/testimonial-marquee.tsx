@@ -241,7 +241,7 @@ export function TestimonialMarquee({
           Ulasan &amp; Pengalaman Pemain
         </p>
         {hasSamples && (
-          <p className="text-[11px] text-[#667085] leading-snug">
+          <p className="text-[11px] text-[#8591A6] leading-snug">
             Termasuk contoh ulasan (akan diganti otomatis oleh ulasan order nyata)
           </p>
         )}

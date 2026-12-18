@@ -251,7 +251,7 @@ function TeamSlot({
 
   return (
     <div className="flex h-[56px] w-[56px] sm:h-[72px] sm:w-[72px] shrink-0 items-center justify-center rounded-xl border border-dashed border-white/[0.16] bg-[#090B10]/60 transition-colors">
-      <Plus className="h-5 w-5 text-[#667085]" />
+      <Plus className="h-5 w-5 text-[#8591A6]" />
     </div>
   );
 }

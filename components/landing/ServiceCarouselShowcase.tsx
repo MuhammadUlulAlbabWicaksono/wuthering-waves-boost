@@ -438,7 +438,7 @@ export default function ServiceCarouselShowcase({
             const borderStyle = isCenter
               ? card.accent === "teal"
                 ? "border-[#2DD4BF]/50 shadow-[0_24px_60px_-20px_rgba(45,212,191,0.22)]"
-                : "border-[#D1A450]/50 shadow-[0_24px_60px_-20px_rgba(209, 164, 80,0.22)]"
+                : "border-[#D1A450]/50 shadow-[0_24px_60px_-20px_rgba(209,164,80,0.22)]"
               : "border-white/[0.08]";
 
             return (
@@ -461,7 +461,7 @@ export default function ServiceCarouselShowcase({
               >
                 {/* Top Meta Bar */}
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-mono text-xs font-bold text-[#667085] tabular-nums">
+                  <span className="font-mono text-xs font-bold text-[#8591A6] tabular-nums">
                     {card.indexLabel} / 0{total}
                   </span>
                   {card.badge ? (
@@ -508,7 +508,7 @@ export default function ServiceCarouselShowcase({
                           setActiveIndex(index);
                         }
                       }}
-                      className={`inline-flex min-h-[38px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
+                      className={`inline-flex min-h-[44px] shrink-0 whitespace-nowrap items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
                         isCenter
                           ? card.accent === "teal"
                             ? "bg-[#2DD4BF] text-[#090B10] hover:bg-[#5EEAD4]"
@@ -527,7 +527,7 @@ export default function ServiceCarouselShowcase({
         </div>
 
         {/* Dot Indicators & All Catalog Link */}
-        <div className="mt-4 flex items-center justify-center gap-2">
+        <div className="mt-2 flex items-center justify-center gap-1">
           {cards.map((card, idx) => {
             const active = idx === activeIndex;
             return (
@@ -537,12 +537,16 @@ export default function ServiceCarouselShowcase({
                 aria-label={`Tampilkan ${card.title}`}
                 aria-current={active ? "true" : undefined}
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  active
-                    ? "w-7 bg-[#D1A450]"
-                    : "w-2 bg-white/20 hover:bg-white/40"
-                }`}
-              />
+                className="group inline-flex h-11 min-w-[44px] items-center justify-center px-1.5 cursor-pointer"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-300 ${
+                    active
+                      ? "w-7 bg-[#D1A450]"
+                      : "w-2 bg-white/25 group-hover:bg-white/45"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

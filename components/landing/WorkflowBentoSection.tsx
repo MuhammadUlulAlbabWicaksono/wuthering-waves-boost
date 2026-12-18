@@ -128,7 +128,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                         className={cn(
                           "group/step flex min-w-0 flex-col items-start gap-2 rounded-xl border p-3.5 text-left transition-all duration-200 cursor-pointer",
                           isActive
-                            ? "border-[#D1A450]/60 bg-[#181E2B] shadow-[0_0_24px_-12px_rgba(209, 164, 80,0.45)]"
+                            ? "border-[#D1A450]/60 bg-[#181E2B] shadow-[0_0_24px_-12px_rgba(209,164,80,0.45)]"
                             : "border-white/[0.08] bg-[#090B10]/70 hover:border-white/[0.16] hover:bg-[#181E2B]/60",
                         )}
                       >
@@ -136,7 +136,7 @@ export default function WorkflowBentoSection({ stats }: { stats: PublicStatsDTO 
                           <span
                             className={cn(
                               "font-mono text-xs font-bold tabular-nums transition-colors",
-                              isActive ? "text-[#D1A450]" : "text-[#667085] group-hover/step:text-[#C3CBD9]",
+                              isActive ? "text-[#D1A450]" : "text-[#8591A6] group-hover/step:text-[#C3CBD9]",
                             )}
                           >
                             {step.num}

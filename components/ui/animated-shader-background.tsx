@@ -21,6 +21,8 @@ export function AnimatedShaderBackground({ className }: AnimatedShaderBackground
     if (!container) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Nonaktifkan WebGL shader di mobile (<768px) agar hemat GPU & baterai
+    if (window.innerWidth < 768) return;
 
     let renderer: THREE.WebGLRenderer | null = null;
     try {
@@ -123,17 +125,42 @@ export function AnimatedShaderBackground({ className }: AnimatedShaderBackground
     scene.add(mesh);
 
     let frameId = 0;
-    const animate = () => {
-      material.uniforms.iTime.value += 0.016;
+    let lastTime = performance.now();
+    const animate = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      // 0.96 = 0.016 * 60fps agar kecepatan konsisten di layar 60Hz maupun 120Hz
+      material.uniforms.iTime.value += dt * 0.96;
       renderer!.render(scene, camera);
       frameId = requestAnimationFrame(animate);
     };
 
+    const startLoop = () => {
+      if (reduceMotion || frameId) return;
+      lastTime = performance.now();
+      frameId = requestAnimationFrame(animate);
+    };
+
+    const stopLoop = () => {
+      if (!frameId) return;
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+
     if (reduceMotion) {
       renderer.render(scene, camera);
-    } else {
-      animate();
+    } else if (!document.hidden) {
+      startLoop();
     }
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     const handleResize = () => {
       if (!renderer) return;
@@ -151,7 +178,8 @@ export function AnimatedShaderBackground({ className }: AnimatedShaderBackground
     window.addEventListener("resize", handleResize);
 
     return () => {
-      if (frameId) cancelAnimationFrame(frameId);
+      stopLoop();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("resize", handleResize);
       if (renderer?.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
