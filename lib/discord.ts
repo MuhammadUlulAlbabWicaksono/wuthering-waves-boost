@@ -150,6 +150,7 @@ export async function notifyOrderPaidToDiscord(order: DiscordOrderPayload): Prom
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         username: "Apiao Boost Bot",
+        allowed_mentions: { parse: [] },
         embeds: [embed],
       }),
       signal: AbortSignal.timeout(5000),

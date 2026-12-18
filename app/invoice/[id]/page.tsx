@@ -617,7 +617,10 @@ export default async function InvoicePage({
 
         {/* ─── ULASAN PELANGGAN (Hanya untuk COMPLETED) ─── */}
         {order.status === 'COMPLETED' && order.rating === null && (
-          <InvoiceReviewForm orderId={order.id} reviewToken={createReviewToken(order.id)} />
+          <InvoiceReviewForm
+            orderId={order.id}
+            reviewToken={order.userId ? undefined : createReviewToken(order.id)}
+          />
         )}
 
         {order.rating !== null && (

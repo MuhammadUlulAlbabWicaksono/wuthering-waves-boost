@@ -133,14 +133,19 @@ export async function updateOrderStatusAdmin(payload: {
     return { success: false, message: 'Pesanan tidak ditemukan.' };
   }
 
-  await prisma.order.update({
-    where: { id: orderId },
-    data: {
-      status: nextStatus,
-      progress: nextProgress,
-      ...(nextStatus === 'COMPLETED' && !existing.completedAt ? { completedAt: new Date() } : {}),
-    },
-  });
+  try {
+    await prisma.order.update({
+      where: { id: orderId },
+      data: {
+        status: nextStatus,
+        progress: nextProgress,
+        ...(nextStatus === 'COMPLETED' && !existing.completedAt ? { completedAt: new Date() } : {}),
+      },
+    });
+  } catch (err) {
+    console.error('[orders] updateOrderStatusAdmin error:', err);
+    return { success: false, message: 'Gagal memperbarui status pesanan.' };
+  }
 
   revalidatePath('/');
   revalidatePath('/dashboard');
@@ -171,6 +176,9 @@ export async function assignBoosterAdmin(payload: {
 
   const boosterId = payload.boosterId ? String(payload.boosterId).trim() : null;
   if (boosterId) {
+    if (!UUID_REGEX.test(boosterId)) {
+      return { success: false, message: 'ID booster tidak valid.' };
+    }
     const booster = await prisma.booster.findUnique({ where: { id: boosterId }, select: { id: true } });
     if (!booster) {
       return { success: false, message: 'Booster tidak ditemukan.' };

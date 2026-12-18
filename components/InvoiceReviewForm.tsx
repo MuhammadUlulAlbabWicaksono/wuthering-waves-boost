@@ -11,7 +11,7 @@ export default function InvoiceReviewForm({
   reviewToken,
 }: {
   orderId: string;
-  reviewToken: string;
+  reviewToken?: string;
 }) {
   const router = useRouter();
   const [rating, setRating] = useState(5);

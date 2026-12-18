@@ -14,7 +14,13 @@ test("Validators: UUID, Email, and strict HTTPS proof URL anti-XSS checks", () =
   assert.equal(isValidEmail(`${"a".repeat(145)}@example.com`), false);
 
   assert.equal(isValidHttpsProofUrl("https://i.imgur.com/proof.webp"), true);
+  assert.equal(isValidHttpsProofUrl("https://abc123.public.blob.vercel-storage.com/proof.png"), true);
+  assert.equal(isValidHttpsProofUrl("https://cdn.discordapp.com/attachments/1/2/proof.jpg"), true);
+  assert.equal(isValidHttpsProofUrl("https://res.cloudinary.com/demo/image/upload/proof.webp"), true);
   assert.equal(isValidHttpsProofUrl("http://i.imgur.com/proof.webp"), false);
+  assert.equal(isValidHttpsProofUrl("https://evil.example.com/proof.webp"), false);
+  assert.equal(isValidHttpsProofUrl("https://i.imgur.com.evil.com/proof.webp"), false);
+  assert.equal(isValidHttpsProofUrl("https://user:pass@i.imgur.com/proof.webp"), false);
   assert.equal(isValidHttpsProofUrl("javascript:alert(1)"), false);
   assert.equal(isValidHttpsProofUrl("data:text/html,<script>alert(1)</script>"), false);
 });

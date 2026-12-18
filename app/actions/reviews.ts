@@ -1,8 +1,10 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { revalidatePath } from 'next/cache';
 import prisma from '@/lib/prisma';
 import { getAdminSession, getAuthenticatedUser } from '@/lib/auth';
+import { checkRateLimit, getClientIpFromHeaders } from '@/lib/rate-limit';
 import { verifyReviewToken } from '@/lib/review-token';
 import { UUID_REGEX, isValidHttpsProofUrl } from '@/lib/validators';
 
@@ -32,7 +34,7 @@ export async function updateOrderProofAdmin(payload: {
   if (trimmedUrl && (trimmedUrl.length > 500 || !isValidHttpsProofUrl(trimmedUrl))) {
     return {
       success: false,
-      message: 'URL bukti pengerjaan harus menggunakan protokol https:// yang valid.',
+      message: 'URL bukti pengerjaan harus menggunakan https:// dari host gambar tepercaya (Imgur, Discord CDN, Cloudinary, atau Vercel Blob).',
     };
   }
 
@@ -41,10 +43,15 @@ export async function updateOrderProofAdmin(payload: {
     return { success: false, message: 'Pesanan tidak ditemukan.' };
   }
 
-  await prisma.order.update({
-    where: { id: orderId },
-    data: { proofImageUrl: trimmedUrl || null },
-  });
+  try {
+    await prisma.order.update({
+      where: { id: orderId },
+      data: { proofImageUrl: trimmedUrl || null },
+    });
+  } catch (err) {
+    console.error('[reviews] updateOrderProofAdmin error:', err);
+    return { success: false, message: 'Gagal menyimpan URL bukti pengerjaan.' };
+  }
 
   revalidatePath('/');
   revalidatePath('/dashboard');
@@ -65,6 +72,15 @@ export async function submitOrderReview(payload: {
   reviewText?: string;
   reviewToken?: string;
 }): Promise<ReviewActionResult> {
+  const ip = getClientIpFromHeaders(await headers());
+  const rl = await checkRateLimit(`review:${ip}`, { limit: 10, windowMs: 60_000 });
+  if (!rl.allowed) {
+    return {
+      success: false,
+      message: 'Terlalu banyak percobaan pengiriman ulasan. Silakan coba lagi sebentar.',
+    };
+  }
+
   const orderId = String(payload.orderId ?? '').trim();
   if (!UUID_REGEX.test(orderId)) {
     return { success: false, message: 'ID pesanan tidak valid.' };
@@ -104,13 +120,18 @@ export async function submitOrderReview(payload: {
     return { success: false, message: 'Anda tidak memiliki izin untuk menilai pesanan ini.' };
   }
 
-  await prisma.order.update({
-    where: { id: order.id },
+  // Atomic compare-and-swap: cegah race condition (TOCTOU) penulisan ulasan ganda secara bersamaan
+  const updated = await prisma.order.updateMany({
+    where: { id: order.id, status: 'COMPLETED', rating: null },
     data: {
       rating,
       reviewText: cleanText || null,
     },
   });
+
+  if (updated.count !== 1) {
+    return { success: false, message: 'Ulasan untuk pesanan ini sudah pernah dikirim sebelumnya.' };
+  }
 
   revalidatePath('/');
   revalidatePath('/dashboard');

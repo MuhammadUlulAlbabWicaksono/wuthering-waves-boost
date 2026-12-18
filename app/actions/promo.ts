@@ -171,8 +171,12 @@ export async function upsertPromoCodeAdmin(
 
   try {
     if (payload.id) {
+      const cleanPromoId = String(payload.id).trim();
+      if (!UUID_REGEX.test(cleanPromoId)) {
+        return { success: false, message: 'ID promo tidak valid.' };
+      }
       await prisma.promoCode.update({
-        where: { id: payload.id },
+        where: { id: cleanPromoId },
         data: {
           code,
           description,
